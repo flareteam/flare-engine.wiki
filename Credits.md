@@ -114,11 +114,6 @@ Programmer - Thane "pennomi" Brimhall
 * Permadeath
 * Orthogonal tile support
 
-## Distributions
-
-* Debian/Ubuntu: Manuel A. Fernandez Montecelo and Jan-Hendrik (hennr) Peters
-* Arch Linux: miffe
-
 ## Translations
 
 * (be) Belarussian by mikhailSaTuRn
