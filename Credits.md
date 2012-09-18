@@ -1,0 +1,141 @@
+# Credits
+
+This listing is our best-faith, hard-work effort at accurate attribution, sources, and licenses for everything in Flare. If you discover an asset/contribution that is incorrectly attributed or licensed, please contact us immediately. We are happy to do everything we can to fix or remove the issue.
+
+## License
+
+Flare's source code is released under GNU GPL v3. Later versions are permitted.
+
+The engine translation data is released under both GNU GPL v3 and CC-BY-SA 3.0. Later versions are permitted.
+
+## Code
+
+Programmer - Clint Bellanger
+
+* Engine architecture
+
+Programmer - Artur "Zear" Rojek
+
+* Joystick support
+
+Programmer - Bonbadil
+
+* added Item Stacks
+* cleaned up inventory code
+
+Programmer - David Bariod
+
+* Config Menu framework
+* Checkbox Widget
+* Widget base class
+* WidgetSlider improvements
+
+Programmer - Daniel Santos
+
+* added side-steps to Avatar movement
+* unusable powers on the Action Bar are disabled
+
+Programmer - Gallaecio
+
+* Documentation updates
+* Added WidgetTabControl
+* Added multi-line support for gettext
+
+Programmer - Igor Paliychuk
+
+* extensive Config menu work
+* Transformation into enemies
+* Display unspent attribute points
+* Animated tiles support
+
+Programmer - Juan PabloTamayo "morris989"
+
+* Added MenuTalker and talker NPC option
+
+Programmer - Justin Jacobs
+
+* Handling systems without sound
+* Configurable sell prices on items
+* extensive Config menu work
+* WidgetComboBox, WidgetListBox, WidgetScrollbar
+* Threat range and combat initiation fixes
+* Write mods settings to user config folder
+* Faster load screen previews
+* NPCs can be both talkers and vendors
+* Gold autopickup
+
+Programmer - Kitano
+
+* Added GameState, Entity, Menu base classes
+* Added Animation class
+* Added confirm dialog before exiting to the Title screen.
+
+Programmer - Kyle Belanger
+
+* XP Bar
+
+Programmer - LongerDev
+
+* added no-pause option when menus are open
+* assisted in adding items to the action bar
+
+Programmer - Manuel A. Fernandez Montecelo
+
+* Mods support code
+* Added WidgetLabel to menus
+* Make Install targets
+
+Programmer - Nojan
+
+* A* Pathfinding
+
+Programmer - Pavel Kirpichyov "Cheshire"
+
+* added Mouse Movements
+* added Enemy Menu for display of monster name, level, HP
+
+Programmer - runtime-x86
+
+* Settings file I/O
+
+Programmer - Stefan Beller
+
+* Isometric rendering optimizations
+
+Programmer - Thane "pennomi" Brimhall
+
+* Various powers features
+* SDL_TTF support for FontEngine
+* GNU gettext implementation
+* Translations and mods support code
+* Floating combat text
+* Patrolling enemies
+* Configurable XP per creature and per level
+* Permadeath
+* Orthogonal tile support
+
+## Distributions
+
+* Debian/Ubuntu: Manuel A. Fernandez Montecelo and Jan-Hendrik (hennr) Peters
+* Arch Linux: miffe
+
+## Translations
+
+* (be) Belarussian by mikhailSaTuRn
+* (de) German by Thomas 'CruzR' Glamsch and Chris Oelmueller
+* (el) Greek by Yannis Anthymidis
+* (es) Spanish by Juan Pablo 'morris989' Tamayo
+* (fi) Finnish by Timo Sievänen
+* (fr) French by acieroid, Bonbadil, and Morgan Strauss
+* (gl) Galacian by Gallaecio
+* (it) Italian by Giovanni Dalla Torre and Andrea Ranaldi
+* (ja) Japanese by Paul Wortmann
+* (ru) Russian by Sergey Basalaev
+* (sk) Slovak by Miro Jánošík
+* (sv) Swedish by Andreas Berheim Brudin
+* (uk) Ukrainian by Igor Paliychuk
+
+## Special Thanks
+
+* [OpenGameArt](http://opengameart.org) especially Bart K.
+* [Tiled](http://mapeditor.org) especially Thorbjørn Lindeijer and Stefan Beller
