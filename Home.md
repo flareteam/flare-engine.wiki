@@ -6,6 +6,7 @@ General
 For Contributors
 
 * [Code Conventions](https://github.com/clintbellanger/flare-engine/wiki/Code-Conventions) - Guidelines for people interested in submitting code
+* [Translations](https://github.com/clintbellanger/flare-engine/wiki/Translations) - A guide on how to create a Flare translation
 
 For Modders
 
