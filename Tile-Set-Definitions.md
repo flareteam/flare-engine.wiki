@@ -13,12 +13,12 @@ There are five types of lines which look like this:
 **img** refers to a tile set image. All the tiles for a single tile set are packed into one image. A tilesetdef file should only have one img entry. The path of this file is assumed to be mods/[mod-name]/images/tilesets/
 
 **transparency** notifies the engine that this RGB color is the transparency color key. If omitted, the engine assumes by default that the tile set has alpha transparency (or no transparency).
- 
+
 **tile** specifies where one tile is on the image. The data is as follows:
 
     tile=[index],[left_x],[top_y],[width],[height],[offset_x],[offset_y]
 
-![tile entry diagram](http://clintbellanger.net/rpg/images/github/tilesetdef.png)
+![tile entry diagram](images/tilesetdef.png)
 
 * **index** is the unique (to this tile set) integer index for this tile. This index is used in map layers (background and object). Indexes from 1 through 1023 are allowed (0 is reserved for "empty").
 * (**left_x**,**top_y**) are the top-left coordinates of the tile.
