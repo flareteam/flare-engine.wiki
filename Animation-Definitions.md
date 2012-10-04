@@ -25,6 +25,8 @@ The first and fast way to define the animations is to setup the frames in a grid
     duration=60
     type=looped
 
+![A skeleton setup in a grid](images/animations_first.png)
+
 **Comments** begin with a # symbol. These should be on a line by themselves.
 
 **image** refers to an image containing different frames to craft an animation from it. All the frames for an animation are packed into one image. An animation definition file should only have one image entry. The path of this file is assumed to be mods/[mod-name]/images/...
