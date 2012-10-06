@@ -121,6 +121,7 @@ Programmer - Stefan Beller
 * Array to Vector refactoring
 * Sprite sheet packing
 * Various efficiency refactoring
+* Faster map changes due to improved reloading code.
 
 Programmer - Thane "pennomi" Brimhall
 
