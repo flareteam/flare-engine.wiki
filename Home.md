@@ -10,4 +10,6 @@ For Contributors
 
 For Modders
 
-* [Tile Set Definitions](https://github.com/clintbellanger/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files. 
+* [Animation Definitions](https://github.com/clintbellanger/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
+* [Tile Set Definitions](https://github.com/clintbellanger/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
+* [Power Definitions](https://github.com/clintbellanger/flare-engine/wiki/Power-Definitions) - Explanation of powers.
