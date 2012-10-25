@@ -83,7 +83,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 ## Hazard Traits
 **use_hazard** (boolean) If true, the power creates a hazard. This is used for all attacking powers.
 
-**no_attack** (boolean) If true, prevents further attacking while the power is animating. This is used in Flare for teleportation powers.
+**no_attack** (boolean) If true, the hazard won't collide with or affect other creatures.
 
 **radius** is of the effective hit circle of the power's hazard, measured in map units.
 
