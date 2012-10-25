@@ -70,7 +70,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **visual_option** defines an animation "flavor" (e.g. the blast.png graphic in Flare has both fire and ice variants).
 
-**aim_assist** (boolean) If true, use the add a y-offset to the target as defined in mods/[mod-name]/engine/misc.txt.
+**aim_assist** (boolean) If true, add a y-offset to the target as defined in mods/[mod-name]/engine/misc.txt.
 
 **speed** is the number of map units per frame the hazard(s) traverse.
 
