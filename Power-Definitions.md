@@ -4,11 +4,12 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **id** is a unique integer that a power will be referenced by. ***It must be the first component defined for each power and must be greater than 0.***
 
 **type** can be any of:
-* *effect* - has a fixed position
+* *fixed* - has a fixed position
 * *missle* - a single hazard moves towards a target
 * *repeater* - a sequence of hazards move towards a target
 * *spawn* - spawns a creature
 * *transform* - player transforms into a creatue
+* *effect* - a status effect that is attached to the target (e.g. shield, bleed, slow, etc)
 
 **name** is the display name
 
@@ -139,32 +140,34 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **target_neighbor** is a range in map tiles. From the initial target, a random tile is picked from within that range as the new target.
 
 ## Buffs & Debuffs
-**buff_heal** (boolean) If true, power will restore HP based on Mental damage stat.
-
-**buff_shield** (boolean) If true, power will create a shield with HP based on Mental damage stat.
+**buff** (boolean) If true, allows a fixed power to also cast an effect (not used, might be removed).
 
 **buff_teleport** (boolean) If true, power is a teleport spell.
 
-**buff_immunity** (boolean) If true, power will clear and grant immunity to all negative status effects.
-
-**buff_restore_hp** is a fixed amount of HP to restore.
-
-**buff_restore_mp** is a fixed amount of MP to restore.
-
 **manual_untransform** (boolean) If true, allows manual player untransformation for transform powers.
-
-**bleed_duration** is the number of frames the target will bleed.
-
-**stun_duration** is the number of frames the target will be stunned.
-
-**slow_duration** is the number of frames the target will be slowed.
-
-**immobilize_duration** is the number of frames the target will be immobilized.
 
 **transform_duration** is the number of frames the target will be transformed.
 
-**haste_duration** is the number of frames the target will have increased speed.
+## Effects
+**post_effect** is the id an effect to apply to the target.
 
-**hot_duration** is the number of frames the target will have healing over time.
+**effect_type** can be any of:
+* *heal* - Restore HP based on Mental damage stat.
+* *shield* - Create a damage absorbing barrier based on Mental damage stat.
+* *hpot* - HP restored per second
+* *mpot* - MP restored per second
+* *haste* - Twice movement speed
+* *immunity* - Removes & prevents bleed, slow, stun, and immobilize
+* *bleed* - Damage per second
+* *slow* - Half movement speed
+* *stun* - Can't move or attack. Being attacked breaks stun.
+* *immobilize* - Can't move.
+* *forced_move* - Makes the target move in one direction at a certain speed.
 
-**hot_value** is how much HP/second will be healed over time.
+**effect_duration** is the number of frames the effect will last for.
+
+**effect_magnitude** is how strong the effect is. Effect types that support this are:
+* *hpot*
+* *mpot*
+* *bleed*
+* *forced_move*
