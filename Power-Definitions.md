@@ -9,7 +9,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 * *repeater* - a sequence of hazards move towards a target
 * *spawn* - spawns a creature
 * *transform* - player transforms into a creatue
-* *effect* - a status effect that is attached to the target (e.g. shield, bleed, slow, etc)
+* *effect* - a status effect that is attached to the target. It is never cast by itself, but is called from another power as a **post_effect**.
 
 **name** is the display name
 
@@ -36,6 +36,16 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **count** can either be:
 * the number of instances of a missle (e.g. 3 arrows for Flare's Multishot)
 * the length of a repeater (e.g. 10 chunks of ice for Flare's Freeze)
+
+**post_effect** is the id an effect to apply to the target of a power, along with the magnitude and duration. For example, Blood Strike has `post_effect=200,1,150`. This means it applies power id 200 (Bleed in flare-game), with a magnitude of 1, for a duration of 150 frames (5 seconds).
+
+**passive** (boolean) If true, the power is automatically activated if unlocked
+
+**passive_trigger** makes a passive power only activate under these certain conditions:
+* *on_block* - When the caster is in a blocking state (hero only)
+* *on_hit* - When the caster is hit
+* *on_halfdeath* - When the caster's HP drops below 50%
+* *on_joincombat* - When the caster enters combat (enemy only)
 
 ## Usage Requirements
 **requires_physical_weapon** (boolean) If true, a melee weapon is needed.
@@ -149,25 +159,29 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **transform_duration** is the number of frames the target will be transformed.
 
 ## Effects
-**post_effect** is the id an effect to apply to the target.
+**effect_additive** (boolean) If true, the effect's magnitude is cumulative of all identical effects. This is used for `bouns_*` effect types.
 
 **effect_type** can be any of:
 * *heal* - Restore HP based on Mental damage stat.
 * *shield* - Create a damage absorbing barrier based on Mental damage stat.
 * *hpot* - HP restored per second
 * *mpot* - MP restored per second
-* *haste* - Twice movement speed
 * *immunity* - Removes & prevents bleed, slow, stun, and immobilize
-* *bleed* - Damage per second
-* *slow* - Half movement speed
+* *damage* - Damage per second
 * *stun* - Can't move or attack. Being attacked breaks stun.
-* *immobilize* - Can't move.
 * *forced_move* - Makes the target move in one direction at a certain speed.
-
-**effect_duration** is the number of frames the effect will last for.
-
-**effect_magnitude** is how strong the effect is. Effect types that support this are:
-* *hpot*
-* *mpot*
-* *bleed*
-* *forced_move*
+* *speed* - Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
+* *hp* - Increase HP
+* *hp_regen* - Increase HP regeneration
+* *mp* - Increase MP
+* *mp_regen* - Increase HP regeneration
+* *accuracy* - Increase Accuracy %
+* *avoidance* - Increase Avoidance %
+* *crit* - Increase Crit %
+* *offense* - Increase Offense
+* *defense* - Increase Defense
+* *physical* - Increase Physical
+* *mental* - Increase Mental
+* *xp* - Increase XP gain rate %
+* *gold* - Increase Gold drop amount %
+* *[element]_resist* - Increase Resistance % to [element], where [element] is any found in engine/elements.txt. Example: `fire_resist`
