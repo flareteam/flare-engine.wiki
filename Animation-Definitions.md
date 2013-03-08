@@ -69,6 +69,14 @@ The run section from above has a duration of 3x8=24 ticks, so nearly a second.
 animation exactly backwards, so the duration of a **back_forth** animation is exactly twice as many ticks
 as in a **play_once** animation.
 
+### Creating the image using the montage tool
+
+Let's say I have 8 directions, 24 total frames of animation, and each frame is 128x128 pixel size.
+The montage command I use is something like this:
+
+    montage -background "transparent" -geometry 128x128 -tile 24x8 *.png output.png
+
+
 ## Get ready for shipping your game!
 
 ### Why not to ship the development version.
