@@ -161,17 +161,17 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **id**, _integer_, A uniq id of the item used for reference.
 
-**name**, _string_, 
+**name**, _string_, Item name displayed on long and short tool tips.
 
-**flavor**, _string_, 
+**flavor**, _string_, Optional flavor text describing the item
 
-**level**, _integer_, 
+**level**, _integer_, Rough estimate of quality, used in loot algorithm
 
-**icon**, _integer_, 
+**icon**, _integer_, Icon index on small sprite sheet.
 
-**quality**, _[low, high, epic]_, Defines the item quality
+**quality**, _[low, high, epic]_, Defines the item quality; corresponds to item name color
 
-**item_type**, _string_, 
+**item_type**, _string_, Equipment slot _[artifact, head, chest, hands, legs, feets, main, off, ring]_ or base item type _[gem, consumable]_
 
 **dmg_melee**, _[min (integer), max (integer)]_, Defines the item melee damage, if only _min_ is specified the melee damage is fixed.
  
