@@ -35,19 +35,19 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar.
 
-**new_state**, _[swing, shoot, cast, block, instant]_,
+**new_state**, _[swing, shoot, cast, block, instant]_, When power is used, hero or enemy will change to this state.
 
-**face**, _bool_, Power will make source (hero or enemy) to face the target location.
+**face**, _bool_, Power will make hero or enemy to face the target location.
 
 **source_type**, _[hero, neutral, enemy]_,
 
-**beacon**, _bool_, 
+**beacon**, _bool_, True if enemy is calling its allies.
 
-**count**, _integer_, The count of hazards to spawn for this power.
+**count**, _integer_, The count of hazards/effect or spawns to be created by this power.
 
-**passive**, _bool_,
+**passive**, _bool_, If power is unlocked when the hero or enemy spawns it will be automatically activated.
 
-**passive_trigger**, _[on_block, on_hit, on_halfdeath, on_joincombat, on_death]_
+**passive_trigger**, _[on_block, on_hit, on_halfdeath, on_joincombat, on_death]_, This will only activate a passive power under a certain condition.
 
 **requires_physical_weapon**, _bool_,
 
@@ -63,13 +63,13 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **requires_los**, _bool_, Requires a line-of-sight to target
 
-**requires_empty_target**, _bool_, 
+**requires_empty_target**, _bool_, The power can only be cast when target tile is empty.
 
 **requires_item**, _item_id_, Requires a specific item in inventory
 
 **requires_equipped_item**, _item_id_, Requires a specific item to be equipped on hero
 
-**requires_targeting**, _bool_,
+**requires_targeting**, _bool_, Power is only used when targeting using click-to-target
 
 **cooldown**, _duration_, Cooldown duration of the power
 
@@ -77,19 +77,19 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **soundfx**, _string_, Sound effect when used
 
-**directional**, _bool_,
+**directional**, _bool_, The animation sprite sheet contains options for 8 directions, one per row. 
 
-**visual_random**, _integer_,
+**visual_random**, _integer_, The animation sprite sheet contains rows of random options
 
-**visual_option**, _integer_,
+**visual_option**, _integer_, The animation sprite sheet containers rows of similar effects, use a specific option.
 
-**aim_assist**, _bool_,
+**aim_assist**, _bool_, 
 
-**speed**, _integer_, 
+**speed**, _integer_, The speed of missile hazard, the unit is defined as map units per frame.
 
-**lifespan**, _duration_,
+**lifespan**, _duration_, How long the hazard/animation lasts.
 
-**floor**, _bool_, 
+**floor**, _bool_, The hazard is drawn between the background and the object layer.
 
 **complete_animation**, _bool_, 
 
@@ -101,7 +101,7 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **base_damage**, _[melee, ranged, ment]_,
 
-**damage_multiplier**, _integer_, 
+**damage_multiplier**, _integer_, Percentages of base damage done by power (eg. 200 doubles damage and 50 halves it)
 
 **starting_pos**, _[source, target, melee]_,
 
@@ -115,9 +115,9 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **range**, _integer_, 
 
-**hp_steal**, _integer_, HP that power steals from hero when used.
+**hp_steal**, _integer_, Percentages of damage done into HP regain.
 
-**mp_steal**, _integer_, MP that power steals from hero when used.
+**mp_steal**, _integer_, Percentages of damages done into MP regain.
 
 **missile_angle**, _integer_, 
 
