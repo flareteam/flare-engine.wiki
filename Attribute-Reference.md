@@ -130,7 +130,7 @@ _[val1 (item_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 
 
 **buff_teleport**, _bool_,
 
-**post_effect**, id, magnitude, duration_,
+**post_effect**, _[id, magnitude (integer), dur (duration)]_,
 
 **effect_type**, _string_,
 
