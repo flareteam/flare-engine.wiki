@@ -191,24 +191,24 @@ _[val1 (string), ...]_, comma separated list of _n_ values
  
 **loot_animation**, _string_, Specifies the loot animation for the item.
 
-**power**, _power_id_, Adds a specific power to the item.
+**power**, _power_id_, Adds a specific power to the item which makes it usable as a power and can be placed in action bar.
 
 **power_mod**, _integer_, 
 
 **power_desc**, _string_, A string describing the additional power.
 
-**price**, _integer_, The amount of currency the item costs.
+**price**, _integer_, The amount of currency the item costs, if set to 0 the item cannot be sold.
 
-**sell_price**, _integer_, The amount of currency the item is sold for.
+**sell_price**, _integer_, The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor_ratio.
 
-**max_quantity**, _integer_, 
+**max_quantity**, _integer_, Max count per stack.
 
-**rand_loot**, _integer_, 
+**rand_loot**, _integer_, Max amount appearing in loot stack.
 
-**rand_vendor**, _integer_, 
+**rand_vendor**, _integer_, Max amount appearing in vendor stack.
 
-**pickup_status**, _string_, Set a campaign status when item is picked up.
+**pickup_status**, _string_, Set a campaign status when item is picked up, this is used for quest items.
 
-**stepfx**, _string_, 
+**stepfx**, _string_, Sound effect when walking, this applies only to armors.
 
 **class**, _[classname (string), ...]_, A comma separated list of classes the item belongs too.  
