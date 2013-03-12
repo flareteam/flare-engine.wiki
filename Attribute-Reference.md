@@ -26,9 +26,9 @@ _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 4
 
 **description**, _string_, Description of the power
 
-**tag**, _string_,
+**tag**, _string_, A uniq name for the power which is used to reference the power from item.bonus attribute.
 
-**icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar
+**icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar.
 
 **new_state**, _[swing, shoot, cast, block, instant]_,
 
