@@ -20,74 +20,125 @@ _duration_, durations can be specified in frames, seconds and milliseconds with 
 
 **description**, _string_, Description of the power
 
-**tag**,
+**tag**, _string_,
 
-**icon**, The icon to visually represent the power eg. in skill tree or actionbar
+**icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar
 
-**new_state**, One of the following values: swing, shoot, cast, block, instant
+**new_state**, _[swing, shoot, cast, block, instant]_,
 
-**face**,
+**face**, _bool_,
 
-**source_type**, One of the following values: hero, neutral, enemy
+**source_type**, _[hero, neutral, enemy]_,
 
-**beacon**,
+**beacon**, _bool_, 
 
-**count**,
+**count**, _integer_,
 
-**passive**,
+**passive**, _bool_,
 
-**passive_trigger**, One of following values: on_block, on_hit, on_halfdeath, on_joincombat, on_death
+**passive_trigger**, _[on_block, on_hit, on_halfdeath, on_joincombat, on_death]_
 
-**requires_physical_weapon**,
-**requires_mental_weapon**,
-**requires_offense_weapon**,
-**requires_mp**,
-**requires_hp**,
-**sacrifice**,
-**requires_los**,
-**requires_empty_target**,
-**requires_item**,
-**requires_equipped_item**,
-**requires_targeting**,
-**cooldown**,
-**animation**,
-**soundfx**,
-**directional**,
-**visual_random**,
-**visual_option**,
-**aim_assist**,
-**speed**,
-**lifespan**,
-**floor**,
-**complete_animation**,
-**use_hazard**,
-**no_attack**,
-**radius**,
-**base_damage**, One of following values: melee, ranged, ment
-**damage_multiplier**,
-**starting_pos**, [source,target,melee]
-**multitarget**,
-**trait_armor_penetration**,
-**trait_crits_impaird**,
-**trait_elemental**,
-**range**,
-**hp_steal**,
-**mp_steal**,
-**missile_angle**,
-**angle_variance**,
-**speed_variance**,
-**delay**,
-**transform_duration**,
-**mutual_untransform**,
-**buff**,
-**buff_teleport**,
-**post_effect**, id,magnitude,duration
-**effect_type**,
-**effect_additive**,
-**effect_render_above**,
-**post_power**,
-**wall_power**,
-**allow_power_mod**,
-**spawn_type**,
-**target_neighbour**,
+**requires_physical_weapon**, _bool_,
+
+**requires_mental_weapon**, _bool_,
+
+**requires_offense_weapon**, _bool_,
+
+**requires_mp**, _integer_, Restrict power usage to a specified MP level
+
+**requires_hp**, _integer_, Restrict power usage to a specified HP level
+
+**sacrifice**, _bool_,
+
+**requires_los**, _bool_, Requires a line-of-sight to target
+
+**requires_empty_target**, _bool_, 
+
+**requires_item**, _item_id_, Requires a specific item in inventory
+
+**requires_equipped_item**, _item_id, Requires a specific item to be equipped
+
+**requires_targeting**, _bool_,
+
+**cooldown**, _duration_, Cooldown duration of the power
+
+**animation**, _string_, 
+
+**soundfx**, _string_, Sound effect when used
+
+**directional**, _bool_,
+
+**visual_random**, _integer_,
+
+**visual_option**, _integer_,
+
+**aim_assist**, _bool_,
+
+**speed**, _integer_, 
+
+**lifespan**, _duration_,
+
+**floor**, _bool_, 
+
+**complete_animation**, _bool_, 
+
+**use_hazard**, _bool_,
+
+**no_attack**, _bool_,
+
+**radius**, _integer_, Radius in pixels
+
+**base_damage**, _[melee, ranged, ment]_,
+
+**damage_multiplier**, _integer_, 
+
+**starting_pos**, _[source, target, melee]_,
+
+**multitarget**, _bool_, 
+
+**trait_armor_penetration**, _bool_,
+
+**trait_crits_impaired**, _integer_,
+
+**trait_elemental**, ,
+
+**range**, _integer_, 
+
+**hp_steal**, _integer_, HP that power steals from hero when used.
+
+**mp_steal**, _integer_, MP that power steals from hero when used.
+
+**missile_angle**, _integer_, 
+
+**angle_variance**, _integer_, 
+
+**speed_variance**, _integer_, 
+
+**delay**, _duration_, 
+
+**transform_duration**, _integer_,
+
+**mutual_untransform**, _bool_,
+
+**buff**, _bool_, 
+
+**buff_teleport**, _bool_,
+
+**post_effect**, id, magnitude, duration_,
+
+**effect_type**, _string_,
+
+**effect_additive**, _bool_,
+
+**effect_render_above**, _bool_, 
+
+**post_power**, _power_id_, 
+
+**wall_power**, _power_id_, 
+
+**allow_power_mod**, _bool_, 
+
+**spawn_type**, _string_, 
+
+**target_neighbour**, _integer_,
 
