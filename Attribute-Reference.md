@@ -15,9 +15,9 @@ _duration_, durations can be specified in frames, seconds and milliseconds with 
 
 _[val1 | val2]_, this describes a list of fixed string values for attribute
 
-_[val1 (item_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
+_[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
 
-### Power Attributes
+#### Power Attributes
 **id**, _integer_, A uniq id of the power used for reference.
 
 **type**, _[fixed, missile, repeater, spawn, transform, effect]_, Defines the type of the power.
