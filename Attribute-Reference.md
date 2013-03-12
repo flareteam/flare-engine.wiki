@@ -17,6 +17,7 @@ _[val1 | val2]_, this describes a list of fixed string values for attribute
 
 _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
 
+_[val1 (string), ...]_, comma separated list of _n_ values
 
 ***
 
