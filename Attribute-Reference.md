@@ -3,7 +3,7 @@ Attribute descriptions are in the following format: attributename, _valuetype_, 
 
 Here follows a list of defined attribute valuetypes used in the reference documentation:
 
-_bool_, A string value of _true_ or _false_
+_bool_, a string value of _true_ or _false_
 
 _integer_, a signed integer value
 
