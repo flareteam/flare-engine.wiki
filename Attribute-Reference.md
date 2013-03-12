@@ -62,7 +62,7 @@ _[val1 (item_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 
 
 **requires_item**, _item_id_, Requires a specific item in inventory
 
-**requires_equipped_item**, _item_id, Requires a specific item to be equipped
+**requires_equipped_item**, _item_id_, Requires a specific item to be equipped
 
 **requires_targeting**, _bool_,
 
