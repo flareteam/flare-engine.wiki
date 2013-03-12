@@ -18,6 +18,8 @@ _[val1 | val2]_, this describes a list of fixed string values for attribute
 _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
 
 
+***
+
 
 #### Power Attributes
 **id**, _integer_, A uniq id of the power used for reference.
@@ -151,6 +153,8 @@ _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 4
 **target_neighbour**, _integer_,
 
 
+***
+
 
 #### Item Attributes
 
@@ -180,10 +184,30 @@ _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 4
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, ex `bonus=HP regen,50`
 
-****, __, 
+**soundfx**, _string_, Sound effect for the specific item. 
 
-****, __, 
-****, __, 
-****, __, 
+**gfx**, _string_, Graphics for the specific item.
+ 
+**loot_animation**, _string_, Specifies the loot animation for the item.
 
+**power**, _power_id_, Adds a specific power to the item.
 
+**power_mod**, _integer_, 
+
+**power_desc**, _string_, A string describing the additional power.
+
+**price**, _integer_, The amount of currency the item costs.
+
+**sell_price**, _integer_, The amount of currency the item is sold for.
+
+**max_quantity**, _integer_, 
+
+**rand_loot**, _integer_, 
+
+**rand_vendor**, _integer_, 
+
+**pickup_status**, _string_, Set a campaign status when item is picked up.
+
+**stepfx**, _string_, 
+
+**class**, _[classname (string), ...]_, A comma separated list of classes the item belongs too.  
