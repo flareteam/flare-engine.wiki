@@ -37,7 +37,7 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **new_state**, _[swing, shoot, cast, block, instant]_,
 
-**face**, _bool_,
+**face**, _bool_, Power will make source (hero or enemy) to face the target location.
 
 **source_type**, _[hero, neutral, enemy]_,
 
