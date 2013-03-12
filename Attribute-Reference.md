@@ -1,9 +1,9 @@
 ### Attribute valuetypes
 Here follows a valuetype definition used in this attribute reference.
 
-_[val1, val2]_, this describes a list of fixed string values for attribute
+_[val1 | val2]_, this describes a list of fixed string values for attribute
 
-_val1 (item_id), val2 (duration), val3_ (integer), comma seperated values ex: 43,4s,200
+_[val1 (item_id), val2 (duration), val3_ (integer)]_, comma seperated values ex: 43,4s,200
 
 _bool_, should be _true_ or _false_
 
