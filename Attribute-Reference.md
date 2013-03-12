@@ -43,7 +43,7 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **beacon**, _bool_, 
 
-**count**, _integer_,
+**count**, _integer_, The count of hazards to spawn for this power.
 
 **passive**, _bool_,
 
@@ -93,7 +93,7 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **complete_animation**, _bool_, 
 
-**use_hazard**, _bool_,
+**use_hazard**, _bool_, Power uses hazard.
 
 **no_attack**, _bool_,
 
@@ -125,7 +125,7 @@ _[val1 (string), ...]_, comma separated list of _n_ values
 
 **speed_variance**, _integer_, 
 
-**delay**, _duration_, 
+**delay**, _duration_, Optional delay for hazards created.
 
 **transform_duration**, _integer_,
 
