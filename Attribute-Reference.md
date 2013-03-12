@@ -17,6 +17,8 @@ _[val1 | val2]_, this describes a list of fixed string values for attribute
 
 _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
 
+
+
 #### Power Attributes
 **id**, _integer_, A uniq id of the power used for reference.
 
@@ -147,4 +149,41 @@ _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 4
 **spawn_type**, _string_, 
 
 **target_neighbour**, _integer_,
+
+
+
+#### Item Attributes
+
+**id**, _integer_, A uniq id of the item used for reference.
+
+**name**, _string_, 
+
+**flavor**, _string_, 
+
+**level**, _integer_, 
+
+**icon**, _integer_, 
+
+**quality**, _[low, high, epic]_, Defines the item quality
+
+**item_type**, _string_, 
+
+**dmg_melee**, _[min (integer), max (integer)]_, Defines the item melee damage, if only _min_ is specified the melee damage is fixed.
+ 
+**dmg_ranged**, _[min (integer), max (integer)]_, Defines the item ranged damage, if only _min_ is specified the ranged damage is fixed. 
+
+**dmg_ment**, _[min (integer), max (intger)]_, Defines the item mental damage, if only _min_ is specified the mental damage is fixed.
+ 
+**abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only _min_ is specified the absorb value is fixed.
+
+**req**, _[[p,m,o,d], amount (integer)]_, Make item require specfic stat level ex. `req=p,6` will require hero to have level 6 in phys stats for the item to be used.
+
+**bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, ex `bonus=HP regen,50`
+
+****, __, 
+
+****, __, 
+****, __, 
+****, __, 
+
 
