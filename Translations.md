@@ -10,7 +10,7 @@ The data translation files are at:
 
     /mods/[modname]/languages/data.pot
 
-Note that not all mods have a translation file (example: mods that only update graphics). But once the basic engine text is translated, these are the next files to translate.
+Once the basic engine text is translated, these data files are the next files to translate. Note that not all mods have a translation file (example: mods that only update graphics).
 
 In these language folders you'll see translations of these pot files. Each language has its own .po file. Example:
 
