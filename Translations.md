@@ -65,6 +65,10 @@ If you're already familiar with GitHub you could fork the engine or game and sen
 
 Otherwise it's fine to email your new .po file(s) to the engine maintainer (Clint Bellanger) or the specific game maintainers.
 
+Please include your name or preferred nickname to be included in the credits.
+
+Note that we're only accepting human-translated text. Please don't submit a translation that was simply run through machine translation.
+
 ## Tools
 
 Here is a list of .po file editing tools, if you don't want to use a plain text editor.
