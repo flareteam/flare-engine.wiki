@@ -73,4 +73,7 @@ Note that we're only accepting human-translated text. Please don't submit a tran
 
 Here is a list of .po file editing tools, if you don't want to use a plain text editor.
 
-(TODO)
+* [Poedit](http://www.poedit.net/) - simple cross-platform editor of gettext catalogs.
+* [Virtaal](http://translate.sourceforge.net/wiki/virtaal/index) - easy translation tool that supports many localization formats.
+* [GTranslator](http://projects.gnome.org/gtranslator/) - powerful translation tool integrated with GNOME desktop.
+* [Lokalize](http://www.kde.org/applications/development/lokalize/) - editor of gettext catalogs integrated with KDE desktop.
