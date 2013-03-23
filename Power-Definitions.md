@@ -150,7 +150,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **target_neighbor** is a range in map tiles. From the initial target, a random tile is picked from within that range as the new target.
 
 ## Buffs & Debuffs
-**buff** (boolean) If true, allows a fixed power to also cast an effect (not used, might be removed).
+**buff** (boolean) If true, allows a fixed power to also cast an effect.
 
 **buff_teleport** (boolean) If true, power is a teleport spell.
 
