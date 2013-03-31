@@ -25,10 +25,6 @@ Programmer - Bonbadil
 * added Item Stacks
 * cleaned up inventory code
 
-Programmer - Chris Oelmueller
-
-* GetText extractor updates
-
 Programmer - [Clint Bellanger](http://clintbellanger.net)
 
 * Engine architecture
