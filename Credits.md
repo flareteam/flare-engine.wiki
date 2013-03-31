@@ -51,6 +51,12 @@ Programmer - Gallaecio
 * Added WidgetTabControl
 * Added multi-line support for gettext
 
+Programmer - Henrik Andersson
+
+* Sound Manager
+* NPC Action Menu
+* Save/config file prefixes
+
 Programmer - Igor Paliychuk
 
 * extensive Config menu work
@@ -60,6 +66,11 @@ Programmer - Igor Paliychuk
 * Menu configuration
 * Powers Menu redesign
 * Configurable equipment slots
+* Allow low quality textures during gameplay
+
+Programmer - Joseph Bleu
+
+* Add cooldown_hit to prevent stunlocking
 
 Programmer - Juan PabloTamayo "morris989"
 
@@ -80,6 +91,10 @@ Programmer - Justin Jacobs
 * Menu and Label alignment config options
 * Vendor buyback tab
 * Shared stash
+* Effects Manager
+* Gold, XP, and Item Find bonuses
+* Per-enemy loot tables
+* Accept key to interact with the environment
 
 Programmer - Kitano
 
@@ -122,6 +137,7 @@ Programmer - Stefan Beller
 * Sprite sheet packing
 * Various efficiency refactoring
 * Faster map changes due to improved reloading code.
+* Animation Manager
 
 Programmer - Thane "pennomi" Brimhall
 
