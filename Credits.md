@@ -155,20 +155,24 @@ Programmer - Thane "pennomi" Brimhall
 
 ## Translations
 
-* (be) Belarussian by mikhailSaTuRn
-* (de) German by Thomas 'CruzR' Glamsch and Chris Oelmueller
+* (be) Belarussian by Mikhail Karalevich
+* (cs) Czech by Nikita Vanku (Zaraka)
+* (de) German by Thomas 'CruzR' Glamsch, Chris Oelmueller, and Stefan Beller
 * (el) Greek by Yannis Anthymidis
-* (es) Spanish by Juan Pablo 'morris989' Tamayo
+* (es) Spanish by Juan Pablo 'morris989' Tamayo and Carlos Sanchez
 * (fi) Finnish by Timo Sievänen
-* (fr) French by acieroid, Bonbadil, and Morgan Strauss
-* (gl) Galacian by Gallaecio
+* (fr) French by Quentin 'acieroid' Stievenart, Bonbadil, Morgan Strauss, and Christoph J. Thompson
+* (gl) Galacian by Adrian Chaves Fernandez (Gallaecio)
 * (it) Italian by Giovanni Dalla Torre and Andrea Ranaldi
 * (ja) Japanese by Paul Wortmann
+* (nb) Norwegian Bokmal by Hans Joachim Desserud
 * (nl) Dutch by Bas Doodeman
-* (ru) Russian by Sergey Basalaev
+* (pl) Polish by Pawel Puszczynski
+* (ru) Russian by Sergey Basalaev and Evgen Pavlov
 * (sk) Slovak by Miro Jánošík
 * (sv) Swedish by Andreas Berheim Brudin
 * (uk) Ukrainian by Igor Paliychuk
+
 
 ## Special Thanks
 
