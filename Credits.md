@@ -114,6 +114,11 @@ Programmer - Manuel A. Fernandez Montecelo
 * Added WidgetLabel to menus
 * Make Install targets
 
+Programmer - Matthew Krohn
+
+* Add configurable hero titles
+* Add powers that consume HP
+
 Programmer - Nojan
 
 * A* Pathfinding
