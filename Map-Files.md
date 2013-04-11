@@ -1,4 +1,4 @@
-Maps files are used to produce a meaningful map out of the tileset [Tile Set Definitions].
+Maps files are used to produce a meaningful map out of the tileset [[Tile Set Definitions]].
 
 It's best to use map editor [Tiled](http://www.mapeditor.org/) for this task.
 The map editor can directly export flare maps via an export plugin. So it is easy to generate the maps visually and then export it to flares own ini style format to save maps.
