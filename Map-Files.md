@@ -54,12 +54,10 @@ An event should have these key/value pairs:
 *     "on_clear"    when all enemies on the map are dead, it is only run once.
 *     "run_once"    will be removed after it is run once.
 *     "stash"       will open the stash, which is available for all characters.
-
-
  * ```location=int,int,int,int``` Defines the location of this event on the map in tile coordinates. The event will be triggered if the hero enters this area.
  * ```hotspot="location" or int,int,int,int``` The hotspot is the area, which can be clicked with the mouse to trigger the event.
  * ```tooltip=string``` When hovering the mouse over the hotspot, this text is displayed.
- * ```cooldown=int with suffix such as sec, ms, min```
+ * ```cooldown=string``` Usually just an int to specify the cooldown in frames, but can also have a trailing "s" or "ms" to specify in seconds and milliseconds.
 
 Usual events are triggered if the hero enters the location or the hotspot area is clicked. However you can specifiy additional requirements to be met, to have an event triggered:
 
