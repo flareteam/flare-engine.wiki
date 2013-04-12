@@ -50,10 +50,10 @@ events are executed and can alter the map, the hero or enemies (their position o
 An event should have these key/value pairs:
 
  * ```type=string``` any string. Special handling if the string is one of
-*     "on_load"
-*     "on_clear"
-*     "run_once"
-*     "stash"
+*     "on_load"     the event will be executed on map load, it is only run once.
+*     "on_clear"    when all enemies on the map are dead, it is only run once.
+*     "run_once"    will be removed after it is run once.
+*     "stash"       will open the stash, which is available for all characters.
 
 
  * ```location=int,int,int,int``` Defines the location of this event on the map in tile coordinates. The event will be triggered if the hero enters this area.
@@ -61,8 +61,34 @@ An event should have these key/value pairs:
  * ```tooltip=string``` When hovering the mouse over the hotspot, this text is displayed.
  * ```cooldown=int with suffix such as sec, ms, min```
 
+Usual events are triggered if the hero enters the location or the hotspot area is clicked. However you can specifiy additional requirements to be met, to have an event triggered:
+
+ * ```requires_status=string, .....``` at least one status to be required, add more separated by commas.
+ * ```requires_not=string, .....``` at least one status which must not be set, add more separated by commas.
+ * ```requires_item=int, ..... ``` at least one item id, add more items to be required separated by commas.
+ * ```requires_level=int```
+ * ```requires_not_level=int```
+
  * ```power_path=(int srcx, int srcy, int dstx, int dsty) or (int, int, "hero")``` If this attribute is present the power emitted by this event will start at the point (srcx, srcy) and end either at the hero or at the specified point (dstx, dsty)
  * ```power_damage=int, int``` describing min and max of damage
+
+ * ```set_status=string```
+ * ```unset_status=string```
+ * ```intermap```
+ * ```intramap```
+ * ```mapmod```
+ * ```soundfx```
+ * ```loot```
+ * ```msg```
+ * ```shakycam```
+ * ```remove_item```
+ * ```reward_xp```
+ * ```spawn```
+ * ```power```
+ * ```stash```
+ * ```npc```
+ * ```music```
+ * ```cutscene```
 
 
 
