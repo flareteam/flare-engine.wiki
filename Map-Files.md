@@ -63,31 +63,37 @@ An event should have these key/value pairs:
 
 Usual events are triggered if the hero enters the location or the hotspot area is clicked. However you can specifiy additional requirements to be met, to have an event triggered:
 
- * ```requires_status=string, .....``` at least one status to be required, add more separated by commas.
- * ```requires_not=string, .....``` at least one status which must not be set, add more separated by commas.
- * ```requires_item=int, ..... ``` at least one item id, add more items to be required separated by commas.
- * ```requires_level=int```
- * ```requires_not_level=int```
+ * ```requires_status=string, ...``` at least one status to be required, add more separated by commas.
+ * ```requires_not=string, ...``` at least one status which must not be set, add more separated by commas.
+ * ```requires_item=int, ... ``` at least one item id, add more items to be required separated by commas.
+ * ```requires_level=int``` The hero must be at least this level. (This level included)
+ * ```requires_not_level=int``` The hero must not have this level or above (This level is included)
 
+An event can deal damage to the hero, this is done via:
+
+ * ```power=int``` a valid power to be used. The starting position of the power is the event position, but can be modified by power_path. The destination is also the event position, but can also be changed by power_path.
  * ```power_path=(int srcx, int srcy, int dstx, int dsty) or (int, int, "hero")``` If this attribute is present the power emitted by this event will start at the point (srcx, srcy) and end either at the hero or at the specified point (dstx, dsty)
  * ```power_damage=int, int``` describing min and max of damage
 
- * ```set_status=string```
- * ```unset_status=string```
- * ```intermap```
- * ```intramap```
+The following event components will affect the situation of the hero:
+
+ * ```set_status=string``` This adds the specified string to the save file of the hero.
+ * ```unset_status=string``` This removes the specified string from the save file of the hero.
+ * ```intermap=string, int, int``` This warps the player to another map defined by the first string. The position on that map is specified by the integers as (x,y)
+ * ```intramap=int, int``` This warps the player to another position on the same map. Positition is given as (x,y) in tile coordinates.
+ * ```remove_item=int, ...``` A list of item ids to be removed. Each item id will remove one item of that kind.
+ * ```reward_xp=int``` Add the amount of experience to the heros experience.
+
+Various event components:
+
  * ```mapmod```
- * ```soundfx```
  * ```loot```
- * ```msg```
- * ```shakycam```
- * ```remove_item```
- * ```reward_xp```
- * ```spawn```
- * ```power```
- * ```stash```
  * ```npc```
+ * ```shakycam```
+ * ```msg```
+ * ```soundfx```
  * ```music```
+ * ```spawn```
  * ```cutscene```
 
 
