@@ -39,7 +39,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **post_effect** is the id an effect to apply to the target of a power, along with the magnitude and duration. For example, Blood Strike has `post_effect=200,1,150`. This means it applies power id 200 (Bleed in flare-game), with a magnitude of 1, for a duration of 150 frames (5 seconds).
 
-**passive** (boolean) If true, the power is automatically activated if unlocked
+**passive** (boolean) If true, the power is automatically activated if unlocked. Also requires buff=true for a player passive power.
 
 **passive_trigger** makes a passive power only activate under these certain conditions:
 * *on_block* - When the caster is in a blocking state (hero only)
@@ -164,9 +164,9 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 ## Buffs & Debuffs
 **buff** (boolean) If true, allows a fixed power to also cast an effect.
 
-**buff_party** (boolean) If true, allows a fixed power to also cast an effect on party members.
+**buff_party** (boolean) If true, allows a fixed power to also cast an effect on party members. Combine with passive=true for a passive power affecting party members.
 
-**buff_party_power_id** is the id of a spawn power. If specified, it means that buff_party only affects party members created by that spawn power.
+**buff_party_power_id** is the id of a spawn power. If specified, it means that buff_party only affects party members created by that spawn power. Combine with passive=true and buff_party=true for a passive power which only effects specific party members.
 
 **buff_teleport** (boolean) If true, power is a teleport spell.
 
