@@ -122,6 +122,16 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **range** is the maximum number of map units away from the caster the power will reach.
 
+**target_party** (boolean) If true, that hazard would effect party members and not enemies.
+
+**target_categories** allows a comma separated list of categories to be specified. If specified, the hazard only affects enemies which have the same category.
+
+**modifier_accuracy** allows the aggressors accuracy to be adjusted for the hazard hit change. In the format modifier_accuracy=mode,value,ignore avoidance. The mode can be any of the values multiply, add or absolute. Multiply causes the base accuracy to be multiplies by the specified amount, where 100 causes no change. Add causes the specified amount to be added to the base accuracy. Absolute causes the base accuracy to be replaced by the specified amount. The value in "ignore avoidance" is a boolean and determines whether the opponents avoidance stat is ignored. A modifier specified as modifier_accuracy=absolute,50,1 would mean that the hazard would have a 50% chance of hitting the target.
+
+**modifier_critical** Same as modifier_accuracy except that it affects the critical hit rate and has no "ignore" boolean. Has the format modifier_critical=mode,value
+
+**modifier_damage** Same as modifier_accuracy except that it allows both a minimum and maximum value to be specified. The maximum is only used if the mode specified is "absolute", however an integer is always expected by the parser. for any other mode, only the minimum is used as the adjustment value. The format is modifier_damage=mode,value(min),max value,ignore absorb. A modifier specified as modifier_damage=add,10,0,1 would mean that 10 would be added to the base damage and that the targets absorb value would be ignored.
+
 ## Steal effects
 **hp_steal** is a percentage of the damage done, returned as HP to the caster.
 
@@ -149,8 +159,14 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **target_neighbor** is a range in map tiles. From the initial target, a random tile is picked from within that range as the new target.
 
+**spawn_limit** controls the total number of creatures which may be spawned by a summon power. It has the format spawn_limit=mode,qty,every,stat. "mode" can be any of the values fixed, stat or unlimited. Fixed mode means that there is a fixed number of creatures allowed (requires qty to be specified), unlimited mode means that there is no limit (requires nothing more than the mode) and stat mode means that the maximum number is linked to the players stats (requires all parameters). For stat mode, the "qty" and "every" values control the number of summons for each stat point and the stat value determines which stat is used (physical, mental, offense or defense). A limit specified as spawn_limit=stat,1,2,mental would mean that there can be 1 creature spawned for every 2 points in the mental stat.
+
 ## Buffs & Debuffs
 **buff** (boolean) If true, allows a fixed power to also cast an effect.
+
+**buff_party** (boolean) If true, allows a fixed power to also cast an effect on party members.
+
+**buff_party_power_id** is the id of a spawn power. If specified, it means that buff_party only affects party members created by that spawn power.
 
 **buff_teleport** (boolean) If true, power is a teleport spell.
 
@@ -185,3 +201,5 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 * *xp* - Increase XP gain rate %
 * *gold* - Increase Gold drop amount %
 * *[element]_resist* - Increase Resistance % to [element], where [element] is any found in engine/elements.txt. Example: `fire_resist`
+* *convert* - Causes an enemy or an ally to switch allegiance
+* *death_sentence* - Causes sudden death at the end of the effect duration
