@@ -5,7 +5,7 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **type** can be any of:
 * *fixed* - has a fixed position
-* *missle* - a single hazard moves towards a target
+* *missile* - a single hazard moves towards a target
 * *repeater* - a sequence of hazards move towards a target
 * *spawn* - spawns a creature
 * *transform* - player transforms into a creatue
