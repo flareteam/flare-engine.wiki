@@ -203,3 +203,4 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 * *[element]_resist* - Increase Resistance % to [element], where [element] is any found in engine/elements.txt. Example: `fire_resist`
 * *convert* - Causes an enemy or an ally to switch allegiance
 * *death_sentence* - Causes sudden death at the end of the effect duration
+* *fear* - Causes enemies to run away
