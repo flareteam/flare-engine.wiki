@@ -103,8 +103,6 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 * *ranged*
 * *ment*
 
-**damage_multiplier** is a percentage (default: 100%) of the total damage that would be done (power damage + weapon damage).
-
 **starting_pos** can be any of:
 * *source* - starts at the caster's position
 * *target* - starts at the selected target
@@ -113,6 +111,8 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 **multitarget** allows the power to affect more than one creature with a single hazard.
 
 **trait_armor_penetration** (boolean) If true, hazard ignores armor absorption.
+
+**trait_avoidance_ignore** (boolean) If true, hazard ignores target avoidance.
 
 **trait_crits_impaired** adds an additional percentage chance to get a critical hit when the target has impaired movement (immobilize/slow).
 
@@ -126,11 +126,11 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **target_categories** allows a comma separated list of categories to be specified. If specified, the hazard only affects enemies which have the same category.
 
-**modifier_accuracy** allows the aggressors accuracy to be adjusted for the hazard hit change. In the format modifier_accuracy=mode,value,ignore avoidance. The mode can be any of the values multiply, add or absolute. Multiply causes the base accuracy to be multiplies by the specified amount, where 100 causes no change. Add causes the specified amount to be added to the base accuracy. Absolute causes the base accuracy to be replaced by the specified amount. The value in "ignore avoidance" is a boolean and determines whether the opponents avoidance stat is ignored. A modifier specified as modifier_accuracy=absolute,50,1 would mean that the hazard would have a 50% chance of hitting the target.
+**modifier_accuracy** allows the aggressors accuracy to be adjusted for the hazard hit change. In the format modifier_accuracy=mode,value. The mode can be any of the values 'multiply', 'add' or 'absolute'. 'multiply' causes the base accuracy to be multiplied by the specified amount, where 100 causes no change. 'add' causes the specified amount to be added to the base accuracy. 'absolute' causes the base accuracy to be replaced by the specified amount.
 
-**modifier_critical** Same as modifier_accuracy except that it affects the critical hit rate and has no "ignore" boolean. Has the format modifier_critical=mode,value
+**modifier_critical** Same as modifier_accuracy except that it affects the critical hit rate. Has the format modifier_critical=mode,value
 
-**modifier_damage** Same as modifier_accuracy except that it allows both a minimum and maximum value to be specified. The maximum is only used if the mode specified is "absolute", however an integer is always expected by the parser. for any other mode, only the minimum is used as the adjustment value. The format is modifier_damage=mode,value(min),max value,ignore absorb. A modifier specified as modifier_damage=add,10,0,1 would mean that 10 would be added to the base damage and that the targets absorb value would be ignored.
+**modifier_damage** Same as modifier_accuracy except that it allows both a minimum and maximum value to be specified. The maximum is only used if the mode specified is "absolute", however an integer is always expected by the parser. for any other mode, only the minimum is used as the adjustment value. The format is modifier_damage=mode,value(min),max value.
 
 ## Steal effects
 **hp_steal** is a percentage of the damage done, returned as HP to the caster.
