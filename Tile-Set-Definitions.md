@@ -20,7 +20,7 @@ There are five types of lines which look like this:
 
 ![tile entry diagram](images/tilesetdef.png)
 
-* **index** is the unique (to this tile set) integer index for this tile. This index is used in map layers (background and object). Indexes from 1 through 1023 are allowed (0 is reserved for "empty").
+* **index** is the unique (to this tile set) integer index for this tile. This index is used in map layers (background and object). Indexes start at 1 (0 is reserved for "empty").
 * (**left_x**,**top_y**) are the top-left coordinates of the tile.
 * (**width**,**height**) are the dimensions of the tile.
 * (**offset_x**,**offset_y**) describes the drawing offset of the tile, relative to (left_x,top_y). These can be negative. The offset point of the tile matches the exact center point of the grid square. E.g. in a typical 64x32 isometric tile, the offset is 32,16.
