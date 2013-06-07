@@ -233,7 +233,7 @@ Description of maps/
 
 **event.tooltip**, _string_, Tooltip for event
 
-**power_path**, _[hero:[x,y]]_, Event power path
+**event.power_path**, _[hero:[x,y]]_, Event power path
 
 **event.power_damage**, _min(integer), max(integer)_, Range of power damage
 
