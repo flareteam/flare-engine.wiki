@@ -33,7 +33,7 @@ Description of engine/combat_text.txt
 
 **duration**, _integer_, Duration of the combat text.
 
-**duration**, _integer_, Motion speed of the combat text.
+**speed**, _integer_, Motion speed of the combat text.
 
 
 
