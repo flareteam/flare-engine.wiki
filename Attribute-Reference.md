@@ -79,7 +79,7 @@ Description about the class and it usage, items/items.txt...
 
 **icon**, _integer_, 
 
-**quality**, _[low, high, epic]_, Item quality, corresponds to item color.
+**quality**, _[low:high:epic]_, Item quality, corresponds to item color.
 
 **item_type**, _string_, Equipment slot [artifact, head, chest, hands, legs, feets, main, off, ring] or base item type [gem, consumable]
 
@@ -91,7 +91,7 @@ Description about the class and it usage, items/items.txt...
 
 **abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only min is specified the absorb value is fixed.
 
-**req**, _[[p,m,o,d], amount (integer)]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats 
+**req**, _[[p:m:o:d], amount (integer)]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats 
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
@@ -178,12 +178,120 @@ Description of engine/loot.txt
 
 
 ***
+#### Map
+Description of maps/
+
+**title**, _string_, Title of map
+
+**width**, _integer_, Width of map
+
+**height**, _integer_, Height of map
+
+**tileset**, _string_, Tileset to use for map
+
+**music**, _string_, Background music to use for map
+
+**location**, _[x(integer), y(integer), direction(integer))_, Spawn point location in map
+
+**layer.type**, _string_, Map layer type.
+
+**layer.format**, _string_, Format for map layer, must be 'dec'
+
+**layer.data**, _raw_, Raw map layer data
+
+**enemy.type**, _string_, Enemy type
+
+**enemy.location**, _[x(integer), y(integer)]_, Location of enemy
+
+**enemy.direction**, _integer_, Direction of enemy
+
+**enemy.waypoint**, _[x(integer), y(integer)]_, Enemy waypoint
+
+**enemy.wander_area**, _[x(integer),y(integer),w(integer),h(integer)]_, Wander area for the enemy.
+
+**enemygroup.type**, _string_, Type of enemy group
+
+**enemygroup.level**, _[min(integer), max(integer)]_, Defines the level range of enemies in group.
+
+**enemygroup.location**, _[x(integer), y(integer), x2(integer), y2(integer)]_, Location area for enemygroup
+
+**number**, _[min(integer), max(integer]_, Defines the range of enemies in group
+
+**chance**, _integer_, Percentage of chance
+
+**npc.type**, _string_, Type of NPC
+
+**npc.location**, _[x(integer), y(integer)]_, Location of NPC
+
+**event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
+
+**event.location**, _[x,y,w,h]_, Defines the location area for the event.
+
+**event.hotspot**, _[[x,y,w,h]:location]_, Event uses location as hotspot or defined by rect.
+
+**event.cooldown**, _duration_, Duration for event cooldown.
+
+**event.tooltip**, _string_, Tooltip for event
+
+**power_path**, _[hero:[x,y]]_, Event power path
+
+**event.power_damage**, _min(integer), max(integer)_, Range of power damage
+
+**event.intermap**, _[map(string),x(integer),y(integer)]_, Jump to specific map at location specified.
+
+**event.intramap**, _[x(integer),y(integer)]_, Jump to specific position within current map.
+
+**event.mapmod**, _[string,int,int,int],.._, Modify map tiles
+
+**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Play a sound at optional location
+
+**event.loot**, _[string,x(integer),y(integer),drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
+
+**event.msg**, _string_, Adds a message to be displayed for the event.
+
+**event.shakycam**, _integer_, 
+
+**event.requires_status**, _string,..._, Event requires list of statuses
+
+**event.requires_not**, _string,..._, Event requires not list of statuses
+
+**event.requires_level**, _integer_, Event requires hero level
+
+**event.requires_not_level**, _integer_, Event requires not hero level
+
+**event.requires_item**, _integer,..._, Event requires specific item
+
+**event.set_status**, _string,..._, Sets specified statuses
+
+**event.unset_status**, _string,..._, Unsets specified statuses
+
+**event.remove_item**, _integer,..._, Removes specified itesm from hero inventory
+
+**event.reward_xp**, _integer_, Reward hero with specified amount of experience points.
+
+**event.power**, _power_id_, Specify power coupled with event.
+
+**event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
+
+**event.stash**, _string_, 
+
+**event.npc**, _string_, 
+
+**event.music**, _string_, Change background music to specified file.
+
+**event.cutscene**, _string_, Show specified cutscene.
+
+**event.repeat**, _string_, 
+
+
+
+***
 #### Power
 Description about powers...
 
 **id**, _integer_, Uniq identifier for the power definition.
 
-**fixed**, _[missile, repeater, spawn, transform, effect]_, Defines the type of power definiton
+**fixed**, _[missile:repeater:spawn:transform:effect]_, Defines the type of power definiton
 
 **name**, _string_, The name of the power
 
@@ -193,11 +301,11 @@ Description about powers...
 
 **icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar.
 
-**new_state**, _[swing, shoot, cast, block, instant]_, When power is used, hero or enemy will change to this state.
+**new_state**, _[swing:shoot:cast:block:instant]_, When power is used, hero or enemy will change to this state.
 
 **face**, _bool_, Power will make hero or enemy to face the target location.
 
-**source_type**, _[hero, neutral, enemy]_, 
+**source_type**, _[hero:neutral:enemy]_, 
 
 **beacon**, _bool_, True if enemy is calling its allies.
 
@@ -205,7 +313,7 @@ Description about powers...
 
 **passive**, _bool_, If power is unlocked when the hero or enemy spawns it will be automatically activated.
 
-**passive_trigger**, _[on_block, on_hit, on_halfdeath, on_joincombat, on_death]_, This will only activate a passive power under a certain condition.
+**passive_trigger**, _[on_block:on_hit:on_halfdeath:on_joincombat:on_death]_, This will only activate a passive power under a certain condition.
 
 **requires_physical_weapon**, _bool_, Requires a physical weapon
 
@@ -257,7 +365,7 @@ Description about powers...
 
 **radius**, _integer_, Radius in pixels
 
-**base_damage**, _[melee, ranged, ment]_, 
+**base_damage**, _[melee:ranged:ment]_, 
 
 **starting_pos**, _[source, target, melee]_, Start position for hazard
 
@@ -309,14 +417,14 @@ Description about powers...
 
 **target_neighbor**, _int_, Neigbor target.
 
-**spawn_limit**, _[fixed,stat,unlimited],stat[physical, mental,offense,defens]_, .
+**spawn_limit**, _[fixed:stat:unlimited],stat[physical:mental:offense:defens]_, 
 
 **target_party**, _bool_, 
 
 **target_categories**, _string,..._, 
 
-**modifier_accuracy**, _[multiply, add, absolute], integer_, 
+**modifier_accuracy**, _[multiply:add:absolute], integer_, 
 
-**modifier_damage**, _[multiply, add, absolute], integer_, 
+**modifier_damage**, _[multiply:add:absolute], integer_, 
 
-**modifier_critical**, _[multiply, add, absolute], integer_, 
+**modifier_critical**, _[multiply:add:absolute], integer_, 
