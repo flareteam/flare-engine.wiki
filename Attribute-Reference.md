@@ -13,7 +13,7 @@ _xyz_id_, specifies an id reference of type xyz
 
 _duration_, durations can be specified in frames, seconds and milliseconds with integer suffix s, ms, f eg. 20s, 20000ms
 
-_[val1 | val2]_, this describes a list of fixed string values for attribute
+_[val1 : val2]_, this describes a list of fixed string values for attribute
 
 _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 43,4s,200
 
