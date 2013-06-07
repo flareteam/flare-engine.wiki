@@ -1,5 +1,5 @@
 ### Attribute description
-Attribute descriptions are in the following format: attributename, _valuetype_, short attribute description
+Attribute descriptions are in the following format: section.attributename, _valuetype_, short attribute description
 
 Here follows a list of defined attribute valuetypes used in the reference documentation:
 
@@ -91,7 +91,7 @@ Description about the class and it usage, items/items.txt...
 
 **abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only min is specified the absorb value is fixed.
 
-**req**, _[[p:m:o:d], amount (integer)]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats 
+**req**, _[ [p:m:o:d], amount (integer) ]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats 
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
@@ -215,9 +215,9 @@ Description of maps/
 
 **enemygroup.location**, _[x(integer), y(integer), x2(integer), y2(integer)]_, Location area for enemygroup
 
-**number**, _[min(integer), max(integer]_, Defines the range of enemies in group
+**enemygroup.number**, _[min(integer), max(integer]_, Defines the range of enemies in group
 
-**chance**, _integer_, Percentage of chance
+**enemygroup.chance**, _integer_, Percentage of chance
 
 **npc.type**, _string_, Type of NPC
 
@@ -227,7 +227,7 @@ Description of maps/
 
 **event.location**, _[x,y,w,h]_, Defines the location area for the event.
 
-**event.hotspot**, _[[x,y,w,h]:location]_, Event uses location as hotspot or defined by rect.
+**event.hotspot**, _[ [x, y, w, h] : location ]_, Event uses location as hotspot or defined by rect.
 
 **event.cooldown**, _duration_, Duration for event cooldown.
 
