@@ -10,6 +10,7 @@ Ways to discuss a desired code change:
 
 * Email me (clintbellanger@gmail.com)
 * Open an Issue
+* Join us on IRC (#flarerpg at freenode)
 
 ## Pull Requests
 
