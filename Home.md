@@ -14,3 +14,4 @@ For Modders
 * [Tile Set Definitions](https://github.com/clintbellanger/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
 * [Power Definitions](https://github.com/clintbellanger/flare-engine/wiki/Power-Definitions) - Explanation of powers.
 * [Attribute Reference](https://github.com/clintbellanger/flare-engine/wiki/Attribute-Reference) - Minimalistic reference of entities attributes.
+* [Converting items to CSV](https://github.com/clintbellanger/flare-engine/wiki/Converting-items-to-CSV) - A possibly easier way of working with lots of items
