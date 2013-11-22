@@ -6,8 +6,8 @@ You need **sudo** permissions to build Flare.
 
 This is the easiest way to get the latest code and data. It skips using git. So this is useful if you want to build the game once to try the latest version, but not if you want to stay up to date. (See the Optional section below on using git instead.)
 
-* https://github.com/clintbellanger/flare-engine use the "Download" button on the bottom of the sidebar.
-* https://github.com/clintbellanger/flare-game use the "Download" button on the bottom of the sidebar.
+* https://github.com/clintbellanger/flare-engine use the "Download" button on the bottom of the sidebar. Direct link https://github.com/clintbellanger/flare-engine/archive/master.zip
+* https://github.com/clintbellanger/flare-game use the "Download" button on the bottom of the sidebar. Direct link https://github.com/clintbellanger/flare-game/archive/master.zip
 
 Then uncompress both of these files somewhere temporary and easy to get back to. Like maybe your home folder.
 You should end up with one folder called "flare-engine" and one called "flare-game".
