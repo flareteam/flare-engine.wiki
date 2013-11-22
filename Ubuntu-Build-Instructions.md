@@ -14,9 +14,6 @@ You should end up with one folder called "flare-engine" and one called "flare-ga
 
 ## Step 2: Install the requirements
 
-Full engine building instructions can be found here:
-https://github.com/clintbellanger/flare-engine/blob/master/INSTALL.engine
-
 You're on Ubuntu so you want to run these commands on the terminal.
 
     sudo apt-get install libsdl1.2-dev libsdl-image1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev
@@ -57,3 +54,9 @@ After you've cloned flare, you can update to the latest dev version by using git
     git pull
 
 Do the same inside the flare-game folder. This command grabs just the changes since your last update. Now repeat step 3 above to rebuild the engine.
+
+***
+
+See the INSTALL.engine file for general build instructions.
+
+https://github.com/clintbellanger/flare-engine/blob/master/INSTALL.engine
