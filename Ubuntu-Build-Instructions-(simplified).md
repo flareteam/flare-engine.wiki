@@ -30,11 +30,7 @@ The second line installs tools to compile C++ projects, if they aren't already i
 In a terminal, navigate to wherever you've uncompressed the flare-engine folder.
 Run these commands inside the flare-engine folder. Notice that the cmake command is followed by a space and a period!
 
-   cmake .
-   make
+    cmake .
+    make
 
-Now hopefully you have a flare executable file.
-
-Copy and paste this flare executable inside the flare-game folder.
-
-Now Flare is ready to run.
+Now hopefully you have a flare executable file. Copy and paste this flare executable inside the flare-game folder. Now Flare is ready to run.
