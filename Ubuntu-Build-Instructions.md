@@ -20,7 +20,7 @@ https://github.com/clintbellanger/flare-engine/blob/master/INSTALL.engine
 You're on Ubuntu so you want to run these commands on the terminal.
 
     sudo apt-get install libsdl1.2-dev libsdl-image1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev
-    sudo apt-get install cmake make g++ git
+    sudo apt-get install cmake make g++
 	
 The first line installs SDL, an open-source C++ library for games.
 The second line installs tools to compile C++ projects, if they aren't already installed.
