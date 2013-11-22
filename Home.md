@@ -3,6 +3,10 @@ General
 * [Credits](https://github.com/clintbellanger/flare-engine/wiki/Credits) - Attribution for the Flare engine
 * [Directories](https://github.com/clintbellanger/flare-engine/wiki/Directories) - Where save games, config files, and game data exists
 
+For Players
+
+* [Ubuntu Build Instructions](https://github.com/clintbellanger/flare-engine/wiki/Ubuntu-Build-Instructions) - Simplified instructions on building the latest Flare on Ubuntu.
+
 For Contributors
 
 * [Code Conventions](https://github.com/clintbellanger/flare-engine/wiki/Code-Conventions) - Guidelines for people interested in submitting code
