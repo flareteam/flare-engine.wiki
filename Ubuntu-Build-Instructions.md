@@ -34,3 +34,26 @@ Run these commands inside the flare-engine folder. Notice that the cmake command
     make
 
 Now hopefully you have a flare executable file. Copy and paste this flare executable inside the flare-game folder. Now Flare is ready to run.
+
+## Optional: Stay up to date with git
+
+Step 1 above is the easiest way to build flare because you don't have to install or learn git. But if you want to stay up to date with the latest builds, here's how to do it.
+
+Install the git tool in Ubuntu:
+
+    sudo apt-get install git
+
+Next, use git to clone flare. This makes a full copy of the project on your local machine.
+
+    git clone https://github.com/clintbellanger/flare-engine.git
+    git clone https://github.com/clintbellanger/flare-game.git
+
+These commands will create the flare-engine and flare-game folders in your current working directory and download the data. This is a larger download than step 1 above because it's getting the history of the project, not just the latest snapshot.
+
+Now you have flare-engine and flare-game folders just as in step 1. Steps 2 and 3 above are the same.
+
+After you've cloned flare, you can update to the latest dev version by using git again. Navigate to inside the flare-engine folder and use this command:
+
+    git pull
+
+Do the same inside the flare-game folder. This command grabs just the changes since your last update. Now repeat step 3 above to rebuild the engine.
