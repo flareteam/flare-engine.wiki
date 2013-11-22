@@ -43,12 +43,12 @@ Install the git tool in Ubuntu:
 
     sudo apt-get install git
 
-Next, use git to clone flare. This makes a full copy of the project on your local machine.
+Next, use git to clone flare. This makes a full copy of the project on your local machine. These commands will create the flare-engine and flare-game folders in your current working directory and download the data. So make sure to run these in the parent folder where you want flare-engine and flare-game to stay.
 
     git clone https://github.com/clintbellanger/flare-engine.git
     git clone https://github.com/clintbellanger/flare-game.git
 
-These commands will create the flare-engine and flare-game folders in your current working directory and download the data. This is a larger download than step 1 above because it's getting the history of the project, not just the latest snapshot.
+Warning: this is a larger download than step 1 above because it's getting the history of the project, not just the latest snapshot.
 
 Now you have flare-engine and flare-game folders just as in step 1. Steps 2 and 3 above are the same.
 
