@@ -1,10 +1,10 @@
 Simplified instructions for building Flare from source on Ubuntu.
 
-This skips using git/github. So this is useful if you want to build the game once to try the latest version, but not if you want to stay up to date.
-
 You need **sudo** permissions to build Flare.
 
 ## Step 1: Download the code and data
+
+This is the easiest way to get the latest code and data. It skips using git/github. So this is useful if you want to build the game once to try the latest version, but not if you want to stay up to date. (See the Optional section below on using git instead.)
 
 * https://github.com/clintbellanger/flare-engine use the "Download" button on the bottom of the sidebar.
 * https://github.com/clintbellanger/flare-game use the "Download" button on the bottom of the sidebar.
