@@ -14,7 +14,7 @@ You should end up with one folder called "flare-engine" and one called "flare-ga
 
 ## Step 2: Install the requirements
 
-Engine building instructions can be found here:
+Full engine building instructions can be found here:
 https://github.com/clintbellanger/flare-engine/blob/master/INSTALL.engine
 
 You're on Ubuntu so you want to run these commands on the terminal.
