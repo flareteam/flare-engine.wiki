@@ -20,6 +20,10 @@ Programmer - Artur "Zear" Rojek
 
 * Joystick support
 
+Programmer - blazindragon
+
+* Colorblind mode options
+
 Programmer - Bonbadil
 
 * added Item Stacks
@@ -64,10 +68,14 @@ Programmer - Igor Paliychuk
 * Powers Menu redesign
 * Configurable equipment slots
 * Allow low quality textures during gameplay
+* Keyboard based menu navigation
+* EventManager coding
+* Upgrade powers
 
 Programmer - Joseph Bleu
 
 * Add cooldown_hit to prevent stunlocking
+* Keyboard based menu navigation
 
 Programmer - Juan PabloTamayo "morris989"
 
@@ -92,6 +100,10 @@ Programmer - Justin Jacobs
 * Gold, XP, and Item Find bonuses
 * Per-enemy loot tables
 * Accept key to interact with the environment
+* Configurable death penalty
+* Chance_Flee behavior
+* Stackable currency
+* EventManager coding
 
 Programmer - Kitano
 
@@ -132,6 +144,12 @@ Programmer - runtime-x86
 
 * Settings file I/O
 
+Programmer - Ryan Dansie
+
+* Minions support
+* Power specific stat modifiers
+* Upgrade powers
+
 Programmer - Stefan Beller
 
 * Isometric rendering optimizations
@@ -140,6 +158,9 @@ Programmer - Stefan Beller
 * Various efficiency refactoring
 * Faster map changes due to improved reloading code.
 * Animation Manager
+* Cutscene support
+* Floating point based movement
+* Event triggers
 
 Programmer - Thane "pennomi" Brimhall
 
