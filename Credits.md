@@ -178,22 +178,23 @@ Programmer - Thane "pennomi" Brimhall
 
 * (be) Belarussian by Mikhail Karalevich
 * (cs) Czech by Nikita Vanku (Zaraka)
-* (de) German by Thomas 'CruzR' Glamsch, Chris Oelmueller, and Stefan Beller
-* (el) Greek by Yannis Anthymidis
+* (de) German by Thomas 'CruzR' Glamsch, Chris Oelmueller, Stefan Beller, and Wuzzy2
+* (el) Greek by Yannis Anthymidis and Michael Papageorgiou
 * (es) Spanish by Juan Pablo 'morris989' Tamayo and Carlos Sanchez
 * (fi) Finnish by Timo Sievänen
 * (fr) French by Quentin 'acieroid' Stievenart, Bonbadil, Morgan Strauss, and Christoph J. Thompson
+* (gd) Scottish Gaelic by gunchleoc
 * (gl) Galacian by Adrian Chaves Fernandez (Gallaecio)
 * (it) Italian by Giovanni Dalla Torre and Andrea Ranaldi
 * (ja) Japanese by Paul Wortmann
 * (nb) Norwegian Bokmal by Hans Joachim Desserud
 * (nl) Dutch by Bas Doodeman
-* (pl) Polish by Pawel Puszczynski
+* (pl) Polish by Paweł Puszczyński
 * (ru) Russian by Sergey Basalaev and Evgen Pavlov
 * (sk) Slovak by Miro Jánošík
 * (sv) Swedish by Andreas Berheim Brudin
 * (uk) Ukrainian by Igor Paliychuk
-
+* (zh) Chinese by lonsine
 
 ## Special Thanks
 
