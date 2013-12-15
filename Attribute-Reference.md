@@ -47,6 +47,78 @@ Describing enemies files in enemies/
 
 **categories**, _string,..._, Comma separated list of enemy categories
 
+**event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
+
+**event.location**, _[x,y,w,h]_, Defines the location area for the event.
+
+**event.hotspot**, _[ [x, y, w, h] : location ]_, Event uses location as hotspot or defined by rect.
+
+**event.cooldown**, _duration_, Duration for event cooldown.
+
+**event.reachable_from**, _[x,y,w,h]_, If the hero is inside this rectangle, they can activate the event.
+
+**event.tooltip**, _string_, Tooltip for event
+
+**event.power_path**, _[hero:[x,y]]_, Event power path
+
+**event.power_damage**, _min(integer), max(integer)_, Range of power damage
+
+**event.intermap**, _[map(string),x(integer),y(integer)]_, Jump to specific map at location specified.
+
+**event.intramap**, _[x(integer),y(integer)]_, Jump to specific position within current map.
+
+**event.mapmod**, _[string,int,int,int],.._, Modify map tiles
+
+**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Play a sound at optional location
+
+**event.loot**, _[string,x(integer),y(integer),drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
+
+**event.msg**, _string_, Adds a message to be displayed for the event.
+
+**event.shakycam**, _integer_, 
+
+**event.requires_status**, _string,..._, Event requires list of statuses
+
+**event.requires_not**, _string,..._, Event requires not list of statuses
+
+**event.requires_level**, _integer_, Event requires hero level
+
+**event.requires_not_level**, _integer_, Event requires not hero level
+
+**event.requires_currency**, _integer_, Event requires atleast this much currency
+
+**event.requires_item**, _integer,..._, Event requires specific item
+
+**event.set_status**, _string,..._, Sets specified statuses
+
+**event.unset_status**, _string,..._, Unsets specified statuses
+
+**event.remove_currency**, _integer_, Removes specified amount of currency from hero inventory
+
+**event.remove_item**, _integer,..._, Removes specified item from hero inventory
+
+**event.reward_xp**, _integer_, Reward hero with specified amount of experience points.
+
+**event.reward_currency**, _integer_, Reward hero with specified amount of currency.
+
+**event.reward_item**, _x(integer),y(integer)_, Reward hero with y number of item x.
+
+**event.restore**, _string_, Restore the hero's HP, MP, and/or status.
+
+**event.power**, _power_id_, Specify power coupled with event.
+
+**event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
+
+**event.stash**, _string_, 
+
+**event.npc**, _string_, 
+
+**event.music**, _string_, Change background music to specified file.
+
+**event.cutscene**, _string_, Show specified cutscene.
+
+**event.repeat**, _string_, 
+
 
 
 ***
@@ -62,6 +134,8 @@ Description of cutscenes in cutscenes/
 **scene.soundfx**, _string_, A sound that will be played
 
 **scale_gfx**, _bool_, The graphics will be scaled to fit screen width
+
+**caption_margins**, _[x,y]_, Percentage-based margins for the caption text based on screen size
 
 
 
@@ -91,7 +165,7 @@ Description about the class and it usage, items/items.txt...
 
 **abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only min is specified the absorb value is fixed.
 
-**req**, _[ [p:m:o:d], amount (integer) ]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats 
+**req**, _[ [p:m:o:d], amount (integer) ]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
@@ -161,19 +235,13 @@ Description of engine/loot.txt
 
 **tooltip_margin**, _integer_, 
 
-**autopickup_range**, _integer_, Define the range for autopickup feature
-
-**autopickup_currency**, _integer_, Enable autopickup for currency
+**autopickup_currency**, _boolean_, Enable autopickup for currency
 
 **currenct_name**, _string_, Define the name of currency in game
 
 **vendor_ratio**, _integer_, Prices ratio for vendors
 
-**currency_range**, _filename (string),low (integer), high (integer)_, 
-
 **sfx_loot**, _string_, Sound effect for dropping loot.
-
-**sfx_currency**, _string_, Sound effect for dropping currency.
 
 
 
@@ -209,79 +277,39 @@ Description of maps/
 
 **enemy.wander_area**, _[x(integer),y(integer),w(integer),h(integer)]_, Wander area for the enemy.
 
+**enemy.requires_status**, _string_, Status required for enemy load
+
+**enemy.requires_not_status**, _string_, Status required to be missing for enemy load
+
 **enemygroup.type**, _string_, Type of enemy group
 
 **enemygroup.level**, _[min(integer), max(integer)]_, Defines the level range of enemies in group.
 
 **enemygroup.location**, _[x(integer), y(integer), x2(integer), y2(integer)]_, Location area for enemygroup
 
-**enemygroup.number**, _[min(integer), max(integer]_, Defines the range of enemies in group
+**enemygroup.number**, _[min(integer), max(integer]_, Defines the range of enemies in group. If only one number is given, it's the exact amount.
 
 **enemygroup.chance**, _integer_, Percentage of chance
 
 **npc.type**, _string_, Type of NPC
 
+**npc.requires_status**, _string_, Status required for NPC load. There can be multiple states, separated by comma
+
+**npc.requires_not**, _string_, Status required to be missing for NPC load. There can be multiple states, separated by comma
+
 **npc.location**, _[x(integer), y(integer)]_, Location of NPC
 
-**event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
+**name**, _string_, Uniq identifier for the effect definition.
 
-**event.location**, _[x,y,w,h]_, Defines the location area for the event.
+**type**, _string_, Defines the type of effect
 
-**event.hotspot**, _[ [x, y, w, h] : location ]_, Event uses location as hotspot or defined by rect.
+**icon**, _integer_, The icon to visually represent the effect in the status area
 
-**event.cooldown**, _duration_, Duration for event cooldown.
+**animation**, _string_, The name of effect animation.
 
-**event.tooltip**, _string_, Tooltip for event
+**additive**, _bool_, Effect is additive
 
-**event.power_path**, _[hero:[x,y]]_, Event power path
-
-**event.power_damage**, _min(integer), max(integer)_, Range of power damage
-
-**event.intermap**, _[map(string),x(integer),y(integer)]_, Jump to specific map at location specified.
-
-**event.intramap**, _[x(integer),y(integer)]_, Jump to specific position within current map.
-
-**event.mapmod**, _[string,int,int,int],.._, Modify map tiles
-
-**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Play a sound at optional location
-
-**event.loot**, _[string,x(integer),y(integer),drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
-
-**event.msg**, _string_, Adds a message to be displayed for the event.
-
-**event.shakycam**, _integer_, 
-
-**event.requires_status**, _string,..._, Event requires list of statuses
-
-**event.requires_not**, _string,..._, Event requires not list of statuses
-
-**event.requires_level**, _integer_, Event requires hero level
-
-**event.requires_not_level**, _integer_, Event requires not hero level
-
-**event.requires_item**, _integer,..._, Event requires specific item
-
-**event.set_status**, _string,..._, Sets specified statuses
-
-**event.unset_status**, _string,..._, Unsets specified statuses
-
-**event.remove_item**, _integer,..._, Removes specified itesm from hero inventory
-
-**event.reward_xp**, _integer_, Reward hero with specified amount of experience points.
-
-**event.power**, _power_id_, Specify power coupled with event.
-
-**event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
-
-**event.stash**, _string_, 
-
-**event.npc**, _string_, 
-
-**event.music**, _string_, Change background music to specified file.
-
-**event.cutscene**, _string_, Show specified cutscene.
-
-**event.repeat**, _string_, 
+**render_above**, _bool_, Effect is rendered above
 
 
 
@@ -291,17 +319,15 @@ Description about powers...
 
 **id**, _integer_, Uniq identifier for the power definition.
 
-**fixed**, _[missile:repeater:spawn:transform:effect]_, Defines the type of power definiton
+**type**, _[fixed:missile:repeater:spawn:transform]_, Defines the type of power definiton
 
 **name**, _string_, The name of the power
 
 **description**, _string_, Description of the power
 
-**tag**, _string_, A uniq name for the power which is used to reference the power as item bonus within item definition.
-
 **icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar.
 
-**new_state**, _[swing:shoot:cast:block:instant]_, When power is used, hero or enemy will change to this state.
+**new_state**, _string_, When power is used, hero or enemy will change to this state. Must be one of the states [block, instant, user defined]
 
 **face**, _bool_, Power will make hero or enemy to face the target location.
 
@@ -314,12 +340,6 @@ Description about powers...
 **passive**, _bool_, If power is unlocked when the hero or enemy spawns it will be automatically activated.
 
 **passive_trigger**, _[on_block:on_hit:on_halfdeath:on_joincombat:on_death]_, This will only activate a passive power under a certain condition.
-
-**requires_physical_weapon**, _bool_, Requires a physical weapon
-
-**requires_mental_weapon**, _bool_, Requires a mental weapon
-
-**requires_offense_weapon**, _bool_, Requires a offense weapon.
 
 **requires_mp**, _integer_, Restrict power usage to a specified MP level.
 
@@ -401,12 +421,6 @@ Description about powers...
 
 **post_effect**, _[effect_id, magnitude (integer), duration (integer)]_, Post effect.
 
-**effect_type**, _string_, Effect type name.
-
-**effect_additive**, _bool_, Effect is additive
-
-**effect_render_above**, _bool_, Effect is rendered above
-
 **post_power**, _power_id_, Post power
 
 **wall_power**, _power_id_, Wall power
@@ -428,3 +442,6 @@ Description about powers...
 **modifier_damage**, _[multiply:add:absolute], integer_, 
 
 **modifier_critical**, _[multiply:add:absolute], integer_, 
+
+
+
