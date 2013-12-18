@@ -71,6 +71,7 @@ Programmer - Igor Paliychuk
 * Keyboard based menu navigation
 * EventManager coding
 * Upgrade powers
+* Render abstraction refactoring
 
 Programmer - Joseph Bleu
 
@@ -110,6 +111,10 @@ Programmer - Kitano
 * Added GameState, Entity, Menu base classes
 * Added Animation class
 * Added confirm dialog before exiting to the Title screen.
+
+Programmer - Kurt Rinnert
+
+* Main design of rendering abstraction layer
 
 Programmer - Kyle Belanger
 
