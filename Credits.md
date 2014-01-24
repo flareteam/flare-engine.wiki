@@ -57,6 +57,7 @@ Programmer - Henrik Andersson
 * Sound Manager
 * NPC Action Menu
 * Save/config file prefixes
+* Cutscene support
 
 Programmer - Igor Paliychuk
 
@@ -163,7 +164,6 @@ Programmer - Stefan Beller
 * Various efficiency refactoring
 * Faster map changes due to improved reloading code.
 * Animation Manager
-* Cutscene support
 * Floating point based movement
 * Event triggers
 
