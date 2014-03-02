@@ -47,9 +47,11 @@ Describing enemies files in enemies/
 
 **categories**, _string,..._, Comma separated list of enemy categories
 
+**quest_loot**, requires_status, requires_not_status, id Enemy will drop Quest item on death.
+
 ***
-#### Events
-Describing events (npc and map)
+#### events
+Describing events
 
 **event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
 
@@ -446,5 +448,4 @@ Description about powers...
 **modifier_damage**, _[multiply:add:absolute], integer_, 
 
 **modifier_critical**, _[multiply:add:absolute], integer_, 
-
 
