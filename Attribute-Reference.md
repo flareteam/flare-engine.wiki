@@ -49,7 +49,7 @@ Describing enemies files in enemies/
 
 **quest_loot**, [requires_status, requires_not_status, id] Enemy will drop Quest item on death.
 
-**loot**, [id, percent_chance, [count_min, count_max] ] Enemy will drop these items on death.
+**loot**, [id, percent_chance, [count_min, count_max] ] Enemy will drop these items on death. id 0 means currency. The keyword "currency" can also be used.
 
 ***
 #### events
