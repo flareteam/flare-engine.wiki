@@ -49,6 +49,8 @@ Describing enemies files in enemies/
 
 **quest_loot**, [requires_status, requires_not_status, id] Enemy will drop Quest item on death.
 
+**loot**, [id, percent_chance, [count_min, count_max] ] Enemy will drop these items on death.
+
 ***
 #### events
 Describing events
@@ -448,4 +450,3 @@ Description about powers...
 **modifier_damage**, _[multiply:add:absolute], integer_, 
 
 **modifier_critical**, _[multiply:add:absolute], integer_, 
-
