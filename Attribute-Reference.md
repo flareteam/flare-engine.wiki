@@ -47,7 +47,7 @@ Describing enemies files in enemies/
 
 **categories**, _string,..._, Comma separated list of enemy categories
 
-**quest_loot**, requires_status, requires_not_status, id Enemy will drop Quest item on death.
+**quest_loot**, [requires_status, requires_not_status, id] Enemy will drop Quest item on death.
 
 ***
 #### events
