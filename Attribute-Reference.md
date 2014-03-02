@@ -47,6 +47,10 @@ Describing enemies files in enemies/
 
 **categories**, _string,..._, Comma separated list of enemy categories
 
+***
+#### Events
+Describing events (npc and map)
+
 **event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
 
 **event.location**, _[x,y,w,h]_, Defines the location area for the event.
@@ -442,6 +446,5 @@ Description about powers...
 **modifier_damage**, _[multiply:add:absolute], integer_, 
 
 **modifier_critical**, _[multiply:add:absolute], integer_, 
-
 
 
