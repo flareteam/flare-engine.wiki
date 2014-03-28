@@ -19,9 +19,49 @@ _[val1 (xyz_id), val2 (duration), val3 (integer)]_, comma seperated values ex: 4
 
 _[val1 (string), ...]_, comma separated list of _n_ values
 
+_float_, a floating point number
+
+_alignment_, can be any of: topleft, top, topright, left, center, right, bottomleft, bottom, bottomright
+
+_label_, specified as: "hidden" or as: x (integer), y (integer), justify (string), valign (string), style (string); justify can be [left:center:right]; valign can be [top:center:bottom]; style is any font style defined in engine/font_settings.txt
+
 ***
-#### Avatar
-Description of engine/hero_options.txt
+#### Animation
+Description of animations in animations/
+
+**image**, _string_, Filename of sprite-sheet image.
+
+**position**, _integer_, Number of frames to the right to use as the first frame. Unpacked animations only.
+
+**frames**, _integer_, The total number of frames
+
+**duration**, _integer_, The duration of each frame.
+
+**type**, _[play_once, back_forth, looped]_, How to loop (or not loop) this animation.
+
+**render_size**, _w (integer), h (integer)_, Width and height of animation.
+
+**render_offset**, _x (integer), y (integer)_, Render x/y offset.
+
+**active_frame**, _[all:frame (integer), ...]_, A list of frames marked as "active". Also, "all" can be used to mark all frames as active.
+
+**frame**, _index (integer), direction (integer), x (integer), y (integer), w (integer), h (integer), x offset (integer), y offset (integer)_, A single frame of a compressed animation.
+
+
+
+***
+#### Avatar: Step sounds
+Description of items/step_sounds.txt
+
+**id**, _string_, An identifier name for a set of step sounds.
+
+**step**, _string_, Filename of a step sound effect.
+
+
+
+***
+#### Avatar: Hero layers
+Description of engine/hero_layers.txt
 
 **layer**, _direction (integer), string, ...]_, Defines the hero avatar sprite layer
 
@@ -38,6 +78,20 @@ Description of engine/combat_text.txt
 
 
 ***
+#### CursorManager
+Description of engine/mouse_cursor.txt
+
+**normal**, _string_, Filename of an image for the normal cursor.
+
+**interact**, _string_, Filename of an image for the object interaction cursor.
+
+**talk**, _string_, Filename of an image for the NPC interaction cursor.
+
+**attack**, _string_, Filename of an image for the cursor when attacking enemies.
+
+
+
+***
 #### enemies
 Describing enemies files in enemies/
 
@@ -46,14 +100,6 @@ Describing enemies files in enemies/
 **rarity**, _[common,uncommon,rare]_, Enemy rarity
 
 **categories**, _string,..._, Comma separated list of enemy categories
-
-**quest_loot**, [requires_status, requires_not_status, id] Enemy will drop Quest item on death.
-
-**loot**, [id, percent_chance, [count_min, count_max] ] Enemy will drop these items on death. id 0 means currency. The keyword "currency" can also be used.
-
-***
-#### events
-Describing events
 
 **event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
 
@@ -83,7 +129,7 @@ Describing events
 
 **event.msg**, _string_, Adds a message to be displayed for the event.
 
-**event.shakycam**, _integer_, 
+**event.shakycam**, _integer_, Makes the camera shake for this duration.
 
 **event.requires_status**, _string,..._, Event requires list of statuses
 
@@ -117,15 +163,31 @@ Describing events
 
 **event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
 
-**event.stash**, _string_, 
+**event.stash**, _string_, Opens the Stash menu.
 
-**event.npc**, _string_, 
+**event.npc**, _string_, Filename of an NPC to start dialog with.
 
 **event.music**, _string_, Change background music to specified file.
 
 **event.cutscene**, _string_, Show specified cutscene.
 
-**event.repeat**, _string_, 
+**event.repeat**, _string_, Allows the event to be triggered again.
+
+
+
+***
+#### FontEngine: Font settings
+Description of engine/font_settings.txt
+
+**$STYLE.default, $STYLE.$LANGUAGE**, _filename (string), point size (integer), blending (boolean)_, Filename, point size, and blend mode of the font to use for this language. $STYLE can be something like "font_normal" or "font_bold". $LANGUAGE can be a 2-letter region code.
+
+**menu_normal, menu_bonus, menu_penalty, widget_normal, widget_disabled**, _r (integer), g (integer), b (integer)_, Colors for menus and widgets
+
+**combat_givedmg, combat_takedmg, combat_crit, combat_buff, combat_miss**, _r (integer), g (integer), b (integer)_, Colors for combat text
+
+**requirements_not_met, item_bonus, item_penalty, item_flavor**, _r (integer), g (integer), b (integer)_, Colors for tooltips
+
+**item_$QUALITY**, _r (integer), g (integer), b (integer)_, Colors for item quality. $QUALITY should match qualities used in items/items.txt
 
 
 
@@ -148,6 +210,120 @@ Description of cutscenes in cutscenes/
 
 
 ***
+#### GameStateLoad
+Description of menus/gameload.txt
+
+**action_button**, _x (integer), y (integer)_, Position of the "New Game"/"Load Game" button.
+
+**alternate_button**, _x (integer), y (integer)_, Position of the "Delete Save" button.
+
+**portrait**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the portrait image.
+
+**gameslot**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the first game slot.
+
+**preview**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the preview area in the first game slot. Only 'h' is used?
+
+**name**, _label_, The label for the hero's name. Position is relative to game slot position.
+
+**level**, _label_, The label for the hero's level. Position is relative to game slot position.
+
+**map**, _label_, The label for the hero's current location. Position is relative to game slot position.
+
+**loading_label**, _label_, The label for the "Entering game world..."/"Loading saved game..." text.
+
+**sprite**, _x (integer), y (integer)_, Position for the avatar preview image in each slot
+
+
+
+***
+#### GameStateNew: Layout
+Description of menus/gamenew.txt
+
+**button_prev**, _x (integer), y (integer)_, Position of button to choose the previous preset hero.
+
+**button_next**, _x (integer), y (integer)_, Position of button to choose the next preset hero.
+
+**button_permadeath**, _x (integer), y (integer)_, Position of checkbox for toggling permadeath.
+
+**name_input**, _x (integer), y (integer)_, Position of the hero name textbox.
+
+**portrait_label**, _label_, Label for the "Choose a Portrait" text.
+
+**name_label**, _label_, Label for the "Choose a Name" text.
+
+**permadeath_label**, _label_, Label for the "Permadeath?" text.
+
+**class_label**, _label_, Label for the "Choose a Class" text.
+
+**portrait**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the portrait image.
+
+**class_list**, _x (integer), y (integer)_, Position of the class list.
+
+**show_classlist**, _boolean_, Allows hiding the class list.
+
+
+
+***
+#### GameStateNew: Hero options
+Description of engine/hero_options.txt
+
+**option**, _base (string), head (string), portrait (string), name (string)_, A default body, head, portrait, and name for a hero.
+
+
+
+***
+#### GameStatePlay: Titles
+Description of engine/titles.txt
+
+**title.title**, _string_, The displayed title.
+
+**title.level**, _integer_, Requires level.
+
+**title.power**, _integer_, Requires power.
+
+**title.requires_status**, _string_, Requires status.
+
+**title.requires_not_status**, _string_, Requires not status.
+
+**title.primary_stat**, _[physical, mental, offense, defense, physoff, physment, physdef, mentoff, offdef, mentdef]_, Required primary stat.
+
+
+
+***
+#### GameStateTitle
+Description of menus/gametitle.txt
+
+**logo**, _filename (string), x (integer), y (integer), align (alignment)_, Filename and position of the main logo image.
+
+**play_pos**, _x (integer), y (integer), align (alignment)_, Position of the "Play Game" button.
+
+**config_pos**, _x (integer), y (integer), align (alignment)_, Position of the "Configuration" button.
+
+**credits_pos**, _x (integer), y (integer), align (alignment)_, Position of the "Credits" button.
+
+**exit_pos**, _x (integer), y (integer), align (alignment)_, Position of the "Exit Game" button.
+
+
+
+***
+#### GameSwitcher: Default music
+Description of engine/default_music.txt
+
+**music**, _string_, Filename of a music file to play during game states that don't already have music.
+
+
+
+***
+#### GameSwitcher: FPS counter
+Description of menus/fps.txt
+
+**position**, _x (integer), y (integer), align (alignment)_, Position of the fps counter.
+
+**color**, _r (integer), g (integer), b (integer)_, Color of the fps counter text.
+
+
+
+***
 #### Item
 Description about the class and it usage, items/items.txt...
 
@@ -155,15 +331,19 @@ Description about the class and it usage, items/items.txt...
 
 **name**, _string_, Item name displayed on long and short tooltips.
 
-**flavor**, _string_, 
+**flavor**, _string_, A description of the item.
 
-**level**, _integer_, 
+**level**, _integer_, The item's level. Has no gameplay impact. (Deprecated?)
 
-**icon**, _integer_, 
+**icon**, _integer_, An id for the icon to display for this item.
+
+**book**, _string_, A book file to open when this item is activated.
 
 **quality**, _[low:high:epic]_, Item quality, corresponds to item color.
 
 **item_type**, _string_, Equipment slot [artifact, head, chest, hands, legs, feets, main, off, ring] or base item type [gem, consumable]
+
+**equip_flags**, _flag (string), ..._, A comma separated list of flags to set when this item is equipped. See engine/equip_flags.txt.
 
 **dmg_melee**, _[min (integer), max (integer)]_, Defines the item melee damage, if only min is specified the melee damage is fixed.
 
@@ -181,7 +361,7 @@ Description about the class and it usage, items/items.txt...
 
 **gfx**, _string_, Graphics for the specific item.
 
-**loot_animation**, _string_, Specifies the loot animation for the item.
+**loot_animation**, _filename (string), min quantity (int), max quantity (int)_, Specifies the loot animation for the item. The max quantity, or both quantity values, may be omitted.
 
 **power**, _power_id_, Adds a specific power to the item which makes it usable as a power and can be placed in action bar.
 
@@ -237,11 +417,7 @@ Definition of a item sets, items/sets.txt...
 #### Loot
 Description of engine/loot.txt
 
-**loot_animation**, _x(int), y(int), w(int), h(int)_, 
-
-**loot_animation_offset**, _x (integer), y (integer)_, 
-
-**tooltip_margin**, _integer_, 
+**tooltip_margin**, _integer_, Vertical offset of the loot tooltip from the loot itself.
 
 **autopickup_currency**, _boolean_, Enable autopickup for currency
 
@@ -275,7 +451,7 @@ Description of maps/
 
 **layer.data**, _raw_, Raw map layer data
 
-**enemy.type**, _string_, Enemy type
+**enemy.type**, _string_, Filename of an enemy definition.
 
 **enemy.location**, _[x(integer), y(integer)]_, Location of enemy
 
@@ -289,7 +465,7 @@ Description of maps/
 
 **enemy.requires_not_status**, _string_, Status required to be missing for enemy load
 
-**enemygroup.type**, _string_, Type of enemy group
+**enemygroup.type**, _string_, The category of enemies that will spawn in this group.
 
 **enemygroup.level**, _[min(integer), max(integer)]_, Defines the level range of enemies in group.
 
@@ -299,7 +475,7 @@ Description of maps/
 
 **enemygroup.chance**, _integer_, Percentage of chance
 
-**npc.type**, _string_, Type of NPC
+**npc.type**, _string_, Filename of an NPC definition.
 
 **npc.requires_status**, _string_, Status required for NPC load. There can be multiple states, separated by comma
 
@@ -307,23 +483,483 @@ Description of maps/
 
 **npc.location**, _[x(integer), y(integer)]_, Location of NPC
 
+
+
+***
+#### MenuActionBar
+Description of menus/actionbar.txt
+
+**slot1**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 1.
+
+**slot2**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 2.
+
+**slot3**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 3.
+
+**slot4**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 4.
+
+**slot5**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 5.
+
+**slot6**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 6.
+
+**slot7**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 7.
+
+**slot8**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 8.
+
+**slot9**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 9.
+
+**slot10**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 10.
+
+**slot_M1**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 11.
+
+**slot_M2**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 12.
+
+**char_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Character menu button.
+
+**inv_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Inventory menu button.
+
+**powers_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Powers menu button.
+
+**log_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Log menu button.
+
+**numberArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing slots 1-10.
+
+**mouseArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing slots M1 and M2.
+
+**menuArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing the menu buttons.
+
+
+
+***
+#### MenuActiveEffects
+Description of menus/activeeffects.txt
+
+**orientation**, _boolean_, True is vertical orientation; False is horizontal orientation.
+
+
+
+***
+#### MenuBook
+Description of books in books/
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**background**, _string_, Filename for the background image.
+
+**image.image_pos**, _x (integer), y (integer)_, Position of the image.
+
+**image.image**, _string_, Filename of the image.
+
+**text.text_pos**, _x (integer), y (integer), w (integer), [left:center:right]_, Position of the text.
+
+**text.text_font**, _r (integer), g (integer), b (integer), style (string)_, Font color and style.
+
+**text.text**, _string_, The text to be displayed.
+
+
+
+***
+#### MenuCharacter
+Description of menus/character.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**label_title**, _label_, Position of the "Character" text.
+
+**upgrade_physical**, _x (integer), y (integer)_, Position of the button used to add a stat point to Physical.
+
+**upgrade_mental**, _x (integer), y (integer)_, Position of the button used to add a stat point to Mental.
+
+**upgrade_offense**, _x (integer), y (integer)_, Position of the button used to add a stat point to Offense.
+
+**upgrade_defense**, _x (integer), y (integer)_, Position of the button used to add a stat point to Defense.
+
+**statlist**, _x (integer), y (integer)_, Position of the scrollbox containing non-primary stats.
+
+**statlist_rows**, _integer_, The height of the statlist in rows.
+
+**statlist_scrollbar_offset**, _integer_, Right margin in pixels for the statlist's scrollbar.
+
+**label_name**, _label_, Position of the "Name" text.
+
+**label_level**, _label_, Position of the "Level" text.
+
+**label_physical**, _label_, Position of the "Physical" text.
+
+**label_mental**, _label_, Position of the "Mental" text.
+
+**label_offense**, _label_, Position of the "Offense" text.
+
+**label_defense**, _label_, Position of the "Defense" text.
+
+**name**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's name and dimensions of the tooltip hotspot.
+
+**level**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's level and dimensions of the tooltip hotspot.
+
+**physical**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's physical stat and dimensions of the tooltip hotspot.
+
+**mental**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's mental stat and dimensions of the tooltip hotspot.
+
+**offense**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's offense stat and dimensions of the tooltip hotspot.
+
+**defense**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's defense stat and dimensions of the tooltip hotspot.
+
+**upspent**, _label_, Position of the label showing the number of unspent stat points.
+
+**show_upgrade_physical**, _boolean_, Hide the Physical upgrade button if set to false.
+
+**show_upgrade_mental**, _boolean_, Hide the Mental upgrade button if set to false.
+
+**show_upgrade_offense**, _boolean_, Hide the Offense upgrade button if set to false.
+
+**show_upgrade_defense**, _boolean_, Hide the Defense upgrade button if set to false.
+
+**show_maxhp**, _boolean_, Hide the "Max HP" stat in the statlist if set to false.
+
+**show_hpregen**, _boolean_, Hide the "HP Regen" stat in the statlist if set to false.
+
+**show_maxmp**, _boolean_, Hide the "Max MP" stat in the statlist if set to false.
+
+**show_mpregen**, _boolean_, Hide the "MP Regen" stat in the statlist if set to false.
+
+**show_accuracy**, _boolean_, Hide the "Accuracy" stat in the statlist if set to false.
+
+**show_avoidance**, _boolean_, Hide the "Avoidance" stat in the statlist if set to false.
+
+**show_melee**, _boolean_, Hide the "Melee Damage" stat in the statlist if set to false.
+
+**show_ranged**, _boolean_, Hide the "Ranged Damage" stat in the statlist if set to false.
+
+**show_mental**, _boolean_, Hide the "Mental Damage" stat in the statlist if set to false.
+
+**show_crit**, _boolean_, Hide the "Crit" stat in the statlist if set to false.
+
+**show_absorb**, _boolean_, Hide the "Absorb" stat in the statlist if set to false.
+
+**show_poise**, _boolean_, Hide the "Poise" stat in the statlist if set to false.
+
+**show_bonus_xp**, _boolean_, Hide the "Bonus XP" stat in the statlist if set to false.
+
+**show_bonus_currency**, _boolean_, Hide the "Bonus Gold" stat in the statlist if set to false.
+
+**show_bonus_itemfind**, _boolean_, Hide the "Bonus Item Find" stat in the statlist if set to false.
+
+**show_bonus_stealth**, _boolean_, Hide the "Stealth" stat in the statlist if set to false.
+
+**show_resists**, _boolean_, Hide the elemental "Resistance" stats in the statlist if set to false.
+
+
+
+***
+#### Menu
+Description of menus in menus/
+
+**pos**, _x (integer), y (integer), w (integer), h (integer)_, Menu position and dimensions
+
+**align**, _alignment_, Position relative to screen edges
+
+**soundfx_open**, _string_, Filename of a sound to play when opening this menu.
+
+**soundfx_close**, _string_, Filename of a sound to play when closing this menu.
+
+
+
+***
+#### MenuEnemy
+Description of menus/enemy.txt
+
+**bar_pos**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the health bar.
+
+**text_pos**, _label_, Position of the "$ENEMY level $LEVEL" text. Optional.
+
+
+
+***
+#### MenuInventory
+Description of menus/inventory.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**equipment_slot**, _x (integer), y (integer), size (integer), slot_type (string)_, Position and item type of an equipment slot.
+
+**slot_name**, _string_, The displayed name of the last defined equipment slot.
+
+**carried_area**, _x (integer), y (integer)_, Position of the first normal inventory slot.
+
+**carried_cols**, _integer_, The number of columns for the normal inventory.
+
+**carried_rows**, _integer_, The number of rows for the normal inventory.
+
+**label_title**, _label_, Position of the "Inventory" label.
+
+**currency**, _label_, Position of the label that displays the total currency being carried.
+
+**help**, _x (integer), y (integer), w (integer), h (integer)_, A mouse-over area that displays some help text for inventory shortcuts.
+
+
+
+***
+#### MenuLog
+Description of menus/log.txt
+
+**label_title**, _label_, Position of the "Log" text.
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**tab_area**, _x (integer), y (integer), w (integer), h (integer)_, The position of the row of tabs, followed by the dimensions of the log text area.
+
+
+
+***
+#### MenuMiniMap
+Description of menus/minimap.txt
+
+**map_pos**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the map.
+
+**text_pos**, _label_, Position of the text label with the map name.
+
+
+
+***
+#### MenuNPCActions/Description of menus/npc.txt
+
+
+**background_color**, _r (integer), g (integer), b (integer), a (integer)_, Color and alpha of the menu's background.
+
+**topic_normal_color**, _r (integer), g (integer), b (integer)_, The normal color of a generic topic text.
+
+**topic_hilight_color**, _r (integer), g (integer), b (integer)_, The color of generic topic text when it's hovered over or selected.
+
+**vendor_normal_color**, _r (integer), g (integer), b (integer)_, The normal color of the vendor option text.
+
+**vendor_hilight_color**, _r (integer), g (integer), b (integer)_, The color of vendor option text when it's hovered over or selected.
+
+**cancel_normal_color**, _r (integer), g (integer), b (integer)_, The normal color of the option to close the menu.
+
+**cancel_hilight_color**, _r (integer), g (integer), b (integer)_, The color of the option to close the menu when it's hovered over or selected.
+
+
+
+***
+#### MenuPowers
+Description of menus/powers.txt
+
+**header.tab_title**, _string_, Title to display for a tree page. Use only if tabs &gt; 1.
+
+**header.tab_tree**, _string_, Filename of a background image to use for a tree page. Pair this with tab_title. Use only if tabs &gt; 1.
+
+**header.label_title**, _label_, Position of the "Powers" text.
+
+**header.unspent_points**, _label_, Position of the text that displays the amount of unused power points.
+
+**header.close**, _x (integer), y (integer)_, Position of the close button.
+
+**header.tab_area**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the tree pages.
+
+**header.tabs**, _integer_, The total number of tree pages.
+
+**power.id**, _integer_, A power id from powers/powers.txt for this slot.
+
+**power.tab**, _integer_, Tab index to place this power on, starting from 0.
+
+**power.position**, _x (integer), y (integer)_, Position of this power icon.
+
+**power.requires_physoff**, _integer_, Power requires Physical and Offense stat of this value.
+
+**power.requires_physdef**, _integer_, Power requires Physical and Defense stat of this value.
+
+**power.requires_mentoff**, _integer_, Power requires Mental and Offense stat of this value.
+
+**power.requires_mentdef**, _integer_, Power requires Mental and Defense stat of this value.
+
+**power.requires_defense**, _integer_, Power requires Defense stat of this value.
+
+**power.requires_offense**, _integer_, Power requires Offense stat of this value.
+
+**power.requires_physical**, _integer_, Power requires Physical stat of this value.
+
+**power.requires_mental**, _integer_, Power requires Mental stat of this value.
+
+**power.requires_point**, _boolean_, Power requires a power point to unlock.
+
+**power.requires_level**, _integer_, Power requires at least this level for the hero.
+
+**power.requires_power**, _integer_, Power requires another power id.
+
+**power.visible_requires_status**, _string_, Hide the power if we don't have this campaign status.
+
+**power.visible_requires_status**, _string_, Hide the power if we have this campaign status.
+
+**power.upgrades**, _id (integer), ..._, A list of upgrade power ids that this power slot can upgrade to. Each of these powers should have a matching upgrade section.
+
+**upgrade.id**, _integer_, A power id from powers/powers.txt for this upgrade.
+
+**upgrade.requires_physoff**, _integer_, Upgrade requires Physical and Offense stat of this value.
+
+**upgrade.requires_physdef**, _integer_, Upgrade requires Physical and Defense stat of this value.
+
+**upgrade.requires_mentoff**, _integer_, Upgrade requires Mental and Offense stat of this value.
+
+**upgrade.requires_mentdef**, _integer_, Upgrade requires Mental and Defense stat of this value.
+
+**upgrade.requires_defense**, _integer_, Upgrade requires Defense stat of this value.
+
+**upgrade.requires_offense**, _integer_, Upgrade requires Offense stat of this value.
+
+**upgrade.requires_physical**, _integer_, Upgrade requires Physical stat of this value.
+
+**upgrade.requires_mental**, _integer_, Upgrade requires Mental stat of this value.
+
+**upgrade.requires_point**, _boolean_, Upgrade requires a power point to unlock.
+
+**upgrade.requires_level**, _integer_, Upgrade requires at least this level for the hero.
+
+**upgrade.requires_power**, _integer_, Upgrade requires another power id.
+
+**upgrade.visible_requires_status**, _string_, Hide the upgrade if we don't have this campaign status.
+
+**upgrade.visible_requires_not_status**, _string_, Hide the upgrade if we have this campaign status.
+
+
+
+***
+#### MenuStash
+Description of menus/stash.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**slots_area**, _x (integer), y (integer)_, Position of the top-left slot.
+
+**stash_cols**, _integer_, The number of columns for the grid of slots.
+
+**stash_rows**, _integer_, The number of rows for the grid of slots.
+
+**label_title**, _label_, Position of the "Stash" label.
+
+**currency**, _label_, Position of the label displaying the amount of currency stored in the stash.
+
+
+
+***
+#### MenuStatBar
+Description of menus/hp.txt, menus/mp.txt, menus/xp.txt
+
+**bar_pos**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the bar graphics.
+
+**text_pos**, _label_, Position of the "$CURRENT/$TOTAL" text.
+
+**orientation**, _boolean_, True is vertical orientation; false is horizontal.
+
+**bar_gfx**, _string_, Filename of the image to use for the "fill" of the bar.
+
+**bar_gfx_background**, _string_, Filename of the image to use for the base of the bar.
+
+
+
+***
+#### MenuTalker
+Description of menus/talker.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**advance**, _x (integer), y (integer)_, Position of the button to advance dialog.
+
+**dialogbox**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the text box graphics.
+
+**dialogtext**, _x (integer), y (integer), w (integer), h (integer)_, Rectangle where the dialog text is placed.
+
+**text_offset**, _x (integer), y (integer)_, Margins for the left/right and top/bottom of the dialog text.
+
+**portrait_he**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the NPC portrait graphics.
+
+**portrait_you**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the player's portrait graphics.
+
+**font_who**, _string_, Font style to use for the name of the currently talking person.
+
+**font_dialog**, _string_, Font style to use for the dialog text.
+
+
+
+***
+#### MenuVendor
+Description of menus/vendor.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**slots_area**, _x (integer), y (integer)_, Position of the top-left slot.
+
+**vendor_cols**, _integer_, The number of columns in the grid of slots.
+
+**vendor_rows**, _integer_, The number of rows in the grid of slots.
+
+**label_title**, _label_, The position of the text that displays the NPC's name.
+
+
+
+***
+#### NPC
+Description of NPCs in npcs/
+
+**dialog.him, dialog.her**, _string_, A line of dialog from the NPC.
+
+**dialog.you**, _string_, A line of dialog from the player.
+
+**dialog.voice**, _string_, Filename of a voice sound file to play.
+
+**dialog.topic**, _string_, The name of this dialog topic. Displayed when picking a dialog tree.
+
+**dialog.group**, _string_, Dialog group.
+
+**dialog.allow_movement**, _boolean_, Restrict the player's mvoement during dialog.
+
+**name**, _string_, NPC's name.
+
+**level**, _[hero, level (integer)]_, NPC's level. Can be "hero" to match the player's level.
+
+**gfx**, _string_, Filename of an animation definition.
+
+**talker**, _boolean_, Allows this NPC to be talked to.
+
+**portrait**, _string_, Filename of a portrait image.
+
+**vendor**, _string_, Allows this NPC to buy/sell items.
+
+**constant_stock**, _item (integer), ..._, A list of items this vendor has for sale.
+
+**status_stock**, _status (string), item (integer), ..._, A list of items this vendor will have for sale if the required status is met.
+
+**vox_intro**, _string_, Filename of a sound file to play when initially interacting with the NPC.
+
+
+
+***
+#### NPCManager
+Description of engine/tooltips.txt
+
+**npc_tooltip_margin**, _integer_, Vertical offset for NPC labels.
+
+
+
+***
+#### Effects
+Description of powers/effects.txt
+
 **name**, _string_, Uniq identifier for the effect definition.
 
 **type**, _string_, Defines the type of effect
 
 **icon**, _integer_, The icon to visually represent the effect in the status area
 
-**animation**, _string_, The name of effect animation.
+**animation**, _string_, The filename of effect animation.
 
-**additive**, _bool_, Effect is additive
+**additive**, _bool_, Effect is cumulative
 
 **render_above**, _bool_, Effect is rendered above
 
 
 
 ***
-#### Power
-Description about powers...
+#### Powers
+Description of powers/powers.txt
 
 **id**, _integer_, Uniq identifier for the power definition.
 
@@ -339,7 +975,7 @@ Description about powers...
 
 **face**, _bool_, Power will make hero or enemy to face the target location.
 
-**source_type**, _[hero:neutral:enemy]_, 
+**source_type**, _[hero:neutral:enemy]_, Determines which entities the power can effect.
 
 **beacon**, _bool_, True if enemy is calling its allies.
 
@@ -349,11 +985,13 @@ Description about powers...
 
 **passive_trigger**, _[on_block:on_hit:on_halfdeath:on_joincombat:on_death]_, This will only activate a passive power under a certain condition.
 
+**requires_flags**, _flag (string), ..._, A comma separated list of equip flags that are required to use this power. See engine/equip_flags.txt
+
 **requires_mp**, _integer_, Restrict power usage to a specified MP level.
 
 **requires_hp**, _integer_, Restrict power usage to a specified HP level.
 
-**sacrifice**, _bool_, 
+**sacrifice**, _bool_, If the power has requires_hp, allow it to kill the caster.
 
 **requires_los**, _bool_, Requires a line-of-sight to target.
 
@@ -367,7 +1005,7 @@ Description about powers...
 
 **cooldown**, _duration_, Specify the duration for cooldown of the power.
 
-**animation**, _string_, The name of power animation.
+**animation**, _string_, The filename of the power animation.
 
 **soundfx**, _string_, Sound effect to play when use of power.
 
@@ -385,11 +1023,11 @@ Description about powers...
 
 **floor**, _bool_, The hazard is drawn between the background and the object layer.
 
-**complete_animation**, _bool_, 
+**complete_animation**, _bool_, For hazards; Play the entire animation, even if the hazard has hit a target.
 
 **use_hazard**, _bool_, Power uses hazard.
 
-**no_attack**, _bool_, 
+**no_attack**, _bool_, Hazard won't affect other entities.
 
 **radius**, _integer_, Radius in pixels
 
@@ -397,13 +1035,21 @@ Description about powers...
 
 **starting_pos**, _[source, target, melee]_, Start position for hazard
 
-**multitarget**, _bool_, 
+**multitarget**, _bool_, Allows a hazard power to hit more than one entity.
 
-**trait_armor_penetration**, _bool_, 
+**trait_armor_penetration**, _bool_, Ignores the target's Absorbtion stat
 
-**trait_avoidance_ignore**, _bool_, 
+**trait_avoidance_ignore**, _bool_, Ignores the target's Avoidance stat
 
-**trait_crits_impaired**, _bool_, 
+**trait_crits_impaired**, _integer_, Increases critical hit percentage for slowed/immobile targets
+
+**trait_elemental**, _string_, Damage done is elemental. See engine/elements.txt
+
+**target_range**, _float_, 
+
+**hp_steal**, _integer_, Percentage of damage to steal into HP
+
+**mp_steal**, _integer_, Percentage of damage to steal into MP
 
 **missile_angle**, _integer_, Angle of missile
 
@@ -415,38 +1061,397 @@ Description about powers...
 
 **transform_duration**, _duration_, Duration for transform
 
-**transform_duration**, _bool_, Force manual untranform
+**manual_untransform**, _bool_, Force manual untranform
 
 **keep_equipment**, _bool_, Keep  equipment while transformed
 
-**buff**, _bool_, 
+**buff**, _bool_, Power is cast upon the caster.
 
-**buff_teleport**, _bool_, 
+**buff_teleport**, _bool_, Power is a teleportation power.
 
-**buff_part**, _bool_, 
+**buff_part**, _bool_, Power is cast upon party members
 
-**buff_part_power_id**, _bool_, 
+**buff_part_power_id**, _integer_, Buffs a power id for all party members
 
 **post_effect**, _[effect_id, magnitude (integer), duration (integer)]_, Post effect.
 
-**post_power**, _power_id_, Post power
+**post_power**, _power_id_, Trigger a power if the hazard did damage.
 
-**wall_power**, _power_id_, Wall power
+**wall_power**, _power_id_, Trigger a power if the hazard hit a wall.
 
 **allow_power_mod**, _bool_, Allow power modifiers
 
 **spawn_type**, _string_, Type of spawn.
 
-**target_neighbor**, _int_, Neigbor target.
+**target_neighbor**, _int_, Target is changed to an adjacent tile within a radius.
 
 **spawn_limit**, _[fixed:stat:unlimited],stat[physical:mental:offense:defens]_, 
 
-**target_party**, _bool_, 
+**spawn_level**, _[default:fixed:stat:level],stat[physical:mental:offense:defens]_, 
 
-**target_categories**, _string,..._, 
+**target_party**, _bool_, Hazard will only affect party members.
 
-**modifier_accuracy**, _[multiply:add:absolute], integer_, 
+**target_categories**, _string,..._, Hazard will only affect enemies in these categories.
 
-**modifier_damage**, _[multiply:add:absolute], integer_, 
+**modifier_accuracy**, _[multiply:add:absolute], integer_, Changes this power's accuracy.
 
-**modifier_critical**, _[multiply:add:absolute], integer_, 
+**modifier_damage**, _[multiply:add:absolute], integer_, Changes this power's damage.
+
+**modifier_critical**, _[multiply:add:absolute], integer_, Changes the chance that this power will land a critical hit.
+
+
+
+***
+#### Settings: Tileset config
+Description of engine/tileset_config.txt
+
+**tile_size**, _w (integet), h (integer)_, The width and height of a tile.
+
+**orientation**, _[isometric, orthogonal]_, The perspective of tiles; isometric or orthogonal.
+
+
+
+***
+#### Settings: Misc
+Description of engine/misc.txt
+
+**save_hpmp**, _boolean_, When saving the game, keep the hero's current HP and MP.
+
+**corpse_timeout**, _integer_, Duration that a corpse can exist on the map.
+
+**sell_without_vendor**, _boolean_, Allows selling items when not at a vendor via CTRL-Click.
+
+**aim_assist**, _integer_, The pixel offset for powers that use aim_assist.
+
+**window_title**, _string_, Sets the text in the window's titlebar.
+
+**game_prefix**, _string_, A string that's prepended to save filenames to prevent conflicts between mods.
+
+**sound_falloff**, _integer_, The maximum radius in tiles that any single sound is audible.
+
+**party_exp_percentage**, _integer_, The percentage of XP given to allies.
+
+**enable_ally_collision**, _boolean_, Allows allies to block the player's path.
+
+**enable_ally_collision_ai**, _boolean_, Allows allies to block the path of other AI creatures.
+
+**currency_id**, _integer_, An item id that will be used as currency.
+
+**interact_range**, _float_, Distance where the player can interact with objects and NPCs.
+
+**menus_pause**, _boolean_, Opening any menu will pause the game.
+
+
+
+***
+#### Settings: Resolution
+Description of engine/resolutions.txt
+
+**menu_frame_width**, _integer_, Width of frame for New Game, Configuration, etc. menus.
+
+**menu_frame_width**, _integer_, Height of frame for New Game, Configuration, etc. menus.
+
+**icon_size**, _integer_, Size of icons.
+
+**required_width**, _integer_, Minimum window/screen resolution width.
+
+**required_width**, _integer_, Minimum window/screen resolution height.
+
+
+
+***
+#### Settings: Gameplay
+Description of engine/gameplay.txt
+
+**enable_playgame**, _boolean_, Enables the "Play Game" button on the main menu.
+
+
+
+***
+#### Settings: Combat
+Description of engine/combat.txt
+
+**max_absorb_percent**, _integer_, Maximum percentage of damage that can be absorbed.
+
+**max_resist_percent**, _integer_, Maximum percentage of elemental damage that can be resisted.
+
+**max_block_percent**, _integer_, Maximum percentage of damage that can be blocked.
+
+**max_avoidance_percent**, _integer_, Maximum percentage chance that hazards can be avoided.
+
+**min_absorb_percent**, _integer_, Minimum percentage of damage that can be absorbed.
+
+**min_resist_percent**, _integer_, Minimum percentage of elemental damage that can be resisted.
+
+**min_block_percent**, _integer_, Minimum percentage of damage that can be blocked.
+
+**min_avoidance_percent**, _integer_, Minimum percentage chance that hazards can be avoided.
+
+
+
+***
+#### Settings: Elements
+Description of engine/elements.txt
+
+**name**, _string_, An identifier for this element.
+
+**dscription**, _string_, The displayed name of this element.
+
+
+
+***
+#### Settings: Equip flags
+Description of engine/equip_flags.txt
+
+**name**, _string_, An identifier for this equip flag.
+
+**dscription**, _string_, The displayed name of this equip flag.
+
+
+
+***
+#### Settings: Classes
+Description of engine/classes.txt
+
+**name**, _string_, The displayed name of this class.
+
+**description**, _string_, A description of this class.
+
+**currency**, _integer_, The amount of currency this class will start with.
+
+**equipment**, _item (integer), ..._, A list of items that are equipped when starting with this class.
+
+**physical**, _integer_, Class starts with this physical stat.
+
+**mental**, _integer_, Class starts with this mental stat.
+
+**offense**, _integer_, Class starts with this offense stat.
+
+**defense**, _integer_, Class starts with this defense stat.
+
+**actionbar**, _power (integer), ..._, A list of powers to place in the action bar for the class.
+
+**powers**, _power (integer), ..._, A list of powers that are unlocked when starting this class.
+
+**campaign**, _status (string), ..._, A list of campaign statuses that are set when starting this class.
+
+
+
+***
+#### Settings: Death penalty
+Description of engine/death_penalty.txt
+
+**enable**, _boolean_, Enable the death penalty.
+
+**permadeath**, _boolean_, Force permadeath for all new saves.
+
+**currency**, _integer_, Remove this percentage of currency.
+
+**xp_total**, _integer_, Remove this percentage of total XP.
+
+**xp_current_level**, _integer_, Remove this percentage of the XP gained since the last level.
+
+**random_item**, _integer_, Removes a random item from the player's inventory.
+
+
+
+***
+#### StatBlock: Core stats
+Description of engine/stats.txt and enemies in enemies/
+
+**speed**, _float_, Movement speed
+
+**$STATNAME**, _integer_, The starting value for this stat.
+
+**$STATNAME_per_level**, _integer_, The value for this stat added per level.
+
+**$STATNAME_per_physical**, _integer_, The value for this stat added per Physical.
+
+**$STATNAME_per_mental**, _integer_, The value for this stat added per Mental.
+
+**$STATNAME_per_offense**, _integer_, The value for this stat added per Offense.
+
+**$STATNAME_per_defense**, _integer_, The value for this stat added per Defense.
+
+**vulnerable_$ELEMENT**, _integer_, Percentage weakness to this element.
+
+
+
+***
+#### StatBlock: Sound effects
+Description of heroes in engine/avatar/ and enemies in enemies/
+
+**sfx_phys**, _string_, Filename of sound effect for physical attack.
+
+**sfx_ment**, _string_, Filename of sound effect for mental attack.
+
+**sfx_hit**, _string_, Filename of sound effect for being hit.
+
+**sfx_die**, _string_, Filename of sound effect for dying.
+
+**sfx_critdie**, _string_, Filename of sound effect for dying to a critical hit.
+
+**sfx_block**, _string_, Filename of sound effect for blocking an incoming hit.
+
+**sfx_levelup**, _string_, Filename of sound effect for leveling up.
+
+
+
+***
+#### StatBlock: Enemies
+Description of enemies in enemies/
+
+**name**, _string_, Name
+
+**humanoid**, _boolean_, This creature gives human traits when transformed into, such as the ability to talk with NPCs.
+
+**level**, _integer_, Level
+
+**xp**, _integer_, XP awarded upon death.
+
+**loot**, _[currency:item (integer)], chance (integer), min (integer), max (integer)_, Possible loot that can be dropped on death.
+
+**defeat_status**, _string_, Campaign status to set upon death.
+
+**convert_status**, _string_, Campaign status to set upon being converted to a player ally.
+
+**first_defeat_loot**, _integer_, Drops this item upon first death.
+
+**quest_loot**, _[requires status (string), requires not status (string), item (integer)_, Drops this item when campaign status is met.
+
+**cooldown**, _integer_, Cooldown between attacks.
+
+**flying**, _boolean_, Creature can move over gaps/water.
+
+**intangible**, _boolean_, Creature can move through walls.
+
+**facing**, _boolean_, Creature can turn to face their target.
+
+**waypoint_pause**, _integer_, Duration to wait at each waypoint.
+
+**turn_delay**, _integer_, Duration it takes for this creature to turn and face their target.
+
+**chance_pursue**, _integer_, Percentage change that the creature will chase their target.
+
+**chance_flee**, _integer_, Percentage chance that the creature will run away from their target.
+
+**chance_melee_phys**, _integer_, Percentage chance that the creature will use their physical melee power.
+
+**chance_melee_ment**, _integer_, Percentage chance that the creature will use their mental melee power.
+
+**chance_ranged_phys**, _integer_, Percentage chance that the creature will use their physical ranged power.
+
+**chance_ranged_ment**, _integer_, Percentage chance that the creature will use their mental ranged power.
+
+**power_melee_phys**, _integer_, Power index for the physical melee power.
+
+**power_melee_ment**, _integer_, Power index for the mental melee power.
+
+**power_ranged_phys**, _integer_, Power index for the physical ranged power.
+
+**power_ranged_ment**, _integer_, Power index for the mental ranged power.
+
+**power_beacon**, _integer_, Power index of a "beacon" power used to aggro nearby creatures.
+
+**cooldown_melee_phys**, _duration_, Cooldown after using the physical melee power.
+
+**cooldown_melee_ment**, _duration_, Cooldown after using the mental melee power.
+
+**cooldown_ranged_phys**, _duration_, Cooldown after using the physical ranged power.
+
+**cooldown_ranged_ment**, _duration_, Cooldown after using the mental ranged power.
+
+**power_on_hit**, _integer_, Power index that is triggered when hit.
+
+**power_on_death**, _integer_, Power index that is triggered when dead.
+
+**power_on_half_dead**, _integer_, Power index that is triggered when at half health.
+
+**power_on_debuff**, _integer_, Power index that is triggered when under a negative status effect.
+
+**power_on_join_combat**, _integer_, Power index that is triggered when initiating combat.
+
+**chance_on_hit**, _integer_, Percentage chance that power_on_hit will be triggered.
+
+**chance_on_death**, _integer_, Percentage chance that power_on_death will be triggered.
+
+**chance_on_half_dead**, _integer_, Percentage chance that power_on_half_dead will be triggered.
+
+**chance_on_debuff**, _integer_, Percentage chance that power_on_debuff will be triggered.
+
+**chance_on_join_combat**, _integer_, Percentage chance that power_on_join_combat will be triggered.
+
+**cooldown_hit**, _integer_, Duration of cooldown after being hit.
+
+**passive_powers**, _power (integer), ..._, A list of passive powers this creature has.
+
+**melee_range**, _float_, Minimum distance from target required to use melee powers.
+
+**threat_range**, _float_, Radius of the area this creature will be able to start chasing the hero.
+
+**passive_attacker**, _boolean_, Won't initiate combat until attacked.
+
+**melee_weapon_power**, _integer_, Power index of a melee power that can be affected by power mod.
+
+**mental_weapon_power**, _integer_, Power index of a mental power that can be affected by power mod.
+
+**ranged_weapon_power**, _integer_, Power index of a ranged power that can be affected by power mod.
+
+**animations**, _string_, Filename of an animation definition.
+
+**supress_hp**, _boolean_, Hides the enemy HP bar for this creature.
+
+**categories**, _category (string), ..._, Categories that this enemy belongs to.
+
+
+
+***
+#### StatBlock: Hero stats
+Description of engine/stats.txt
+
+**max_points_per_stat**, _integer_, Maximum points for each primary stat.
+
+**sfx_step**, _string_, An id for a set of step sound effects. See items/step_sounds.txt.
+
+**stat_points_per_level**, _integer_, The amount of stat points awarded each level.
+
+**power_points_per_level**, _integer_, The amount of power points awarded each level.
+
+**cooldown_hit**, _integer_, Cooldown after being hit.
+
+
+
+***
+#### StatBlock: XP table
+Description of engine/xp_table.txt
+
+**$LEVEL**, _integer_, The amount of XP required for this level.
+
+
+
+***
+#### TileSet
+Description of tilesets in tilesets/
+
+**img**, _string_, Filename of a tile sheet image.
+
+**tile**, _index (integer), x (integer), y (integer), w (integer), h (integer), x offset (integer), y offset (integer)_, A single tile definition.
+
+**transparency**, _r (integer), g (integer), b (integer)_, An RGB color to key out and treat as transparent.
+
+**animation**, _tile index (integer), x (integer), y (integer), duration (integer), ..._, An animation for a tile.
+
+
+
+***
+#### WidgetTooltip
+Description of engine/tooltips.txt
+
+**tooltip_offset**, _integer_, Offset in pixels from the origin point (usually mouse cursor).
+
+**tooltip_width**, _integer_, Maximum width of tooltip in pixels.
+
+**tooltip_margin**, _integer_, Padding between the text and the tooltip borders.
+
+
+
