@@ -92,14 +92,20 @@ Description of engine/mouse_cursor.txt
 
 
 ***
-#### enemies
-Describing enemies files in enemies/
+#### EnemyGroupManager
+Description of enemies in enemies/
 
 **level**, _integer_, Level of the enemy
 
 **rarity**, _[common,uncommon,rare]_, Enemy rarity
 
 **categories**, _string,..._, Comma separated list of enemy categories
+
+
+
+***
+#### EventManager
+Description of events in maps/ and npcs/
 
 **event.type**, _[on_trigger:on_mapexit:on_leave:on_load:on_clear]_, Type of map event.
 
@@ -324,7 +330,7 @@ Description of menus/fps.txt
 
 
 ***
-#### Item
+#### ItemManager: Items
 Description about the class and it usage, items/items.txt...
 
 **id**, _integer_, An uniq id of the item used as reference from other classes.
@@ -388,7 +394,7 @@ Description about the class and it usage, items/items.txt...
 
 
 ***
-#### Item Type
+#### ItemManager: Types
 Definition of a item types, items/types.txt...
 
 **name**, _string_, Item type name.
@@ -398,7 +404,7 @@ Definition of a item types, items/types.txt...
 
 
 ***
-#### Item Set
+#### ItemManager: Sets
 Definition of a item sets, items/sets.txt...
 
 **id**, _integer_, A uniq id for the item set.
@@ -720,8 +726,8 @@ Description of menus/minimap.txt
 
 
 ***
-#### MenuNPCActions/Description of menus/npc.txt
-
+#### MenuNPCActions
+Description of menus/npc.txt
 
 **background_color**, _r (integer), g (integer), b (integer), a (integer)_, Color and alpha of the menu's background.
 
@@ -1452,6 +1458,5 @@ Description of engine/tooltips.txt
 **tooltip_width**, _integer_, Maximum width of tooltip in pixels.
 
 **tooltip_margin**, _integer_, Padding between the text and the tooltip borders.
-
 
 
