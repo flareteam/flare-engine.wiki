@@ -1108,6 +1108,18 @@ Description of powers/powers.txt
 
 
 ***
+#### QuestLog
+Description of quest files in quests/
+
+**quest.requires_status**, _string_, Quest requires this campaign status
+
+**quest.requires_not_status**, _string_, Quest requires not having this campaign status.
+
+**quest.quest_text**, _string_, Text that gets displayed in the Quest log when this quest is active.
+
+
+
+***
 #### Settings: Tileset config
 Description of engine/tileset_config.txt
 
