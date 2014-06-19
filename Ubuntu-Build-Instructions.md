@@ -16,7 +16,7 @@ You should end up with one folder called "flare-engine" and one called "flare-ga
 
 You're on Ubuntu so you want to run these commands on the terminal.
 
-    sudo apt-get install libsdl1.2-dev libsdl-image1.2-dev libsdl-mixer1.2-dev libsdl-ttf2.0-dev
+    sudo apt-get install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
     sudo apt-get install cmake make g++
 	
 The first line installs SDL, an open-source C++ library for games.
