@@ -25,6 +25,7 @@ _alignment_, can be any of: topleft, top, topright, left, center, right, bottoml
 
 _label_, specified as: "hidden" or as: x (integer), y (integer), justify (string), valign (string), style (string); justify can be [left:center:right]; valign can be [top:center:bottom]; style is any font style defined in engine/font_settings.txt
 
+
 ***
 #### Animation
 Description of animations in animations/
@@ -71,7 +72,7 @@ Description of engine/hero_layers.txt
 #### CombatText
 Description of engine/combat_text.txt
 
-**duration**, _integer_, Duration of the combat text.
+**duration**, _duration_, Duration of the combat text.
 
 **speed**, _integer_, Motion speed of the combat text.
 
@@ -135,7 +136,7 @@ Description of events in maps/ and npcs/
 
 **event.msg**, _string_, Adds a message to be displayed for the event.
 
-**event.shakycam**, _integer_, Makes the camera shake for this duration.
+**event.shakycam**, _duration_, Makes the camera shake for this duration.
 
 **event.requires_status**, _string,..._, Event requires list of statuses
 
@@ -205,7 +206,7 @@ Description of cutscenes in cutscenes/
 
 **scene.image**, _string_, An image that will be shown.
 
-**scene.pause**, _integer_, Pause before next component
+**scene.pause**, _duration_, Pause before next component
 
 **scene.soundfx**, _string_, A sound that will be played
 
@@ -457,29 +458,25 @@ Description of maps/
 
 **layer.data**, _raw_, Raw map layer data
 
-**enemy.type**, _string_, Filename of an enemy definition.
-
-**enemy.location**, _[x(integer), y(integer)]_, Location of enemy
-
-**enemy.direction**, _integer_, Direction of enemy
-
-**enemy.waypoint**, _[x(integer), y(integer)]_, Enemy waypoint
-
-**enemy.wander_area**, _[x(integer),y(integer),w(integer),h(integer)]_, Wander area for the enemy.
-
-**enemy.requires_status**, _string_, Status required for enemy load
-
-**enemy.requires_not_status**, _string_, Status required to be missing for enemy load
-
 **enemygroup.type**, _string_, The category of enemies that will spawn in this group.
 
-**enemygroup.level**, _[min(integer), max(integer)]_, Defines the level range of enemies in group.
+**enemygroup.level**, _[min(integer), max(integer)]_, Defines the level range of enemies in group. If only one number is given, it's the exact level.
 
 **enemygroup.location**, _[x(integer), y(integer), x2(integer), y2(integer)]_, Location area for enemygroup
 
 **enemygroup.number**, _[min(integer), max(integer]_, Defines the range of enemies in group. If only one number is given, it's the exact amount.
 
 **enemygroup.chance**, _integer_, Percentage of chance
+
+**enemygroup.direction**, _integer_, Direction of enemies
+
+**enemygroup.waypoint**, _[x(integer), y(integer)]_, Enemy waypoint; single enemy only; negates wander_radius
+
+**enemygroup.wander_radius**, _integer_, The radius (in tiles) that an enemy will wander around randomly; negates waypoints
+
+**enemygroup.requires_status**, _string_, Status required for loading enemies
+
+**enemygroup.requires_not_status**, _string_, Status required to be missing for loading enemies
 
 **npc.type**, _string_, Filename of an NPC definition.
 
@@ -1079,7 +1076,7 @@ Description of powers/powers.txt
 
 **buff_part_power_id**, _integer_, Buffs a power id for all party members
 
-**post_effect**, _[effect_id, magnitude (integer), duration (integer)]_, Post effect.
+**post_effect**, _[effect_id, magnitude (integer), duration (duration)]_, Post effect.
 
 **post_power**, _power_id_, Trigger a power if the hazard did damage.
 
@@ -1135,7 +1132,7 @@ Description of engine/misc.txt
 
 **save_hpmp**, _boolean_, When saving the game, keep the hero's current HP and MP.
 
-**corpse_timeout**, _integer_, Duration that a corpse can exist on the map.
+**corpse_timeout**, _duration_, Duration that a corpse can exist on the map.
 
 **sell_without_vendor**, _boolean_, Allows selling items when not at a vendor via CTRL-Click.
 
@@ -1345,9 +1342,9 @@ Description of enemies in enemies/
 
 **facing**, _boolean_, Creature can turn to face their target.
 
-**waypoint_pause**, _integer_, Duration to wait at each waypoint.
+**waypoint_pause**, _duration_, Duration to wait at each waypoint.
 
-**turn_delay**, _integer_, Duration it takes for this creature to turn and face their target.
+**turn_delay**, _duration_, Duration it takes for this creature to turn and face their target.
 
 **chance_pursue**, _integer_, Percentage change that the creature will chase their target.
 
@@ -1399,7 +1396,7 @@ Description of enemies in enemies/
 
 **chance_on_join_combat**, _integer_, Percentage chance that power_on_join_combat will be triggered.
 
-**cooldown_hit**, _integer_, Duration of cooldown after being hit.
+**cooldown_hit**, _duration_, Duration of cooldown after being hit.
 
 **passive_powers**, _power (integer), ..._, A list of passive powers this creature has.
 
@@ -1435,8 +1432,6 @@ Description of engine/stats.txt
 
 **power_points_per_level**, _integer_, The amount of power points awarded each level.
 
-**cooldown_hit**, _integer_, Cooldown after being hit.
-
 
 
 ***
@@ -1457,7 +1452,7 @@ Description of tilesets in tilesets/
 
 **transparency**, _r (integer), g (integer), b (integer)_, An RGB color to key out and treat as transparent.
 
-**animation**, _tile index (integer), x (integer), y (integer), duration (integer), ..._, An animation for a tile.
+**animation**, _tile index (integer), x (integer), y (integer), duration (duration), ..._, An animation for a tile.
 
 
 
@@ -1470,5 +1465,6 @@ Description of engine/tooltips.txt
 **tooltip_width**, _integer_, Maximum width of tooltip in pixels.
 
 **tooltip_margin**, _integer_, Padding between the text and the tooltip borders.
+
 
 
