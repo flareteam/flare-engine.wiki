@@ -179,6 +179,10 @@ Programmer - Thane "pennomi" Brimhall
 * Permadeath
 * Orthogonal tile support
 
+Programmer - Andrew Engelbrecht
+
+* Patch for recognizing very brief inputs
+
 ## Translations
 
 * (be) Belarussian by Mikhail Karalevich
