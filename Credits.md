@@ -10,6 +10,10 @@ The engine translation data is released under both GNU GPL v3 and CC-BY-SA 3.0. 
 
 ## Code
 
+Programmer - Andrew Engelbrecht
+
+* Patch for recognizing brief inputs
+
 Programmer - [Anton Golov](http://jesyspa.blogspot.com/)
 
 * Forward declarations in header files
@@ -178,10 +182,6 @@ Programmer - Thane "pennomi" Brimhall
 * Configurable XP per creature and per level
 * Permadeath
 * Orthogonal tile support
-
-Programmer - Andrew Engelbrecht
-
-* Patch for recognizing very brief inputs
 
 ## Translations
 
