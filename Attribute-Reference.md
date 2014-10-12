@@ -76,6 +76,8 @@ Description of engine/combat_text.txt
 
 **speed**, _integer_, Motion speed of the combat text.
 
+**offset**, _integer_, The vertical offset for the combat text's starting position.
+
 
 
 ***
@@ -132,7 +134,7 @@ Description of events in maps/ and npcs/
 
 **event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Play a sound at optional location
 
-**event.loot**, _[string,x(integer),y(integer),drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
+**event.loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
 
 **event.msg**, _string_, Adds a message to be displayed for the event.
 
@@ -170,7 +172,7 @@ Description of events in maps/ and npcs/
 
 **event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
 
-**event.stash**, _string_, Opens the Stash menu.
+**event.stash**, _boolean_, Opens the Stash menu.
 
 **event.npc**, _string_, Filename of an NPC to start dialog with.
 
@@ -178,7 +180,9 @@ Description of events in maps/ and npcs/
 
 **event.cutscene**, _string_, Show specified cutscene.
 
-**event.repeat**, _string_, Allows the event to be triggered again.
+**event.repeat**, _boolean_, Allows the event to be triggered again.
+
+**event.save_game**, _boolean_, Saves the game when the event is triggered. The respawn position is set to where the player is standing.
 
 
 
@@ -202,6 +206,10 @@ Description of engine/font_settings.txt
 #### Cutscene
 Description of cutscenes in cutscenes/
 
+**scale_gfx**, _bool_, The graphics will be scaled to fit screen width
+
+**caption_margins**, _[x,y]_, Percentage-based margins for the caption text based on screen size
+
 **scene.caption**, _string_, A caption that will be shown.
 
 **scene.image**, _string_, An image that will be shown.
@@ -209,10 +217,6 @@ Description of cutscenes in cutscenes/
 **scene.pause**, _duration_, Pause before next component
 
 **scene.soundfx**, _string_, A sound that will be played
-
-**scale_gfx**, _bool_, The graphics will be scaled to fit screen width
-
-**caption_margins**, _[x,y]_, Percentage-based margins for the caption text based on screen size
 
 
 
@@ -372,7 +376,7 @@ Description about the class and it usage, items/items.txt...
 
 **power**, _power_id_, Adds a specific power to the item which makes it usable as a power and can be placed in action bar.
 
-**power_mod**, _integer_, Power modifier of item.
+**replace_power**, _old (integer), new (integer)_, Replaces the old power id with the new power id in the action bar when equipped.
 
 **power_desc**, _string_, A string describing the additional power.
 
@@ -391,6 +395,8 @@ Description about the class and it usage, items/items.txt...
 **stepfx**, _string_, Sound effect when walking, this applies only to armors.
 
 **class**, _[classname (string), ...]_, A comma separated list of classes the item belongs too.
+
+**disable_slots**, _type (string), ..._, A comma separated list of slot types to disable when this item is equipped.
 
 
 
@@ -434,6 +440,10 @@ Description of engine/loot.txt
 
 **sfx_loot**, _string_, Sound effect for dropping loot.
 
+**drop_max**, _integer_, The maximum number of random item stacks that can drop at once
+
+**drop_radius**, _integer_, The distance (in tiles) away from the origin that loot can drop
+
 
 
 ***
@@ -451,6 +461,10 @@ Description of maps/
 **music**, _string_, Background music to use for map
 
 **location**, _[x(integer), y(integer), direction(integer))_, Spawn point location in map
+
+**tilewidth**, _integer_, Inherited from Tiled map file. Unused by engine.
+
+**tileheight**, _integer_, Inherited from Tiled map file. Unused by engine.
 
 **layer.type**, _string_, Map layer type.
 
@@ -663,6 +677,28 @@ Description of menus in menus/
 **soundfx_open**, _string_, Filename of a sound to play when opening this menu.
 
 **soundfx_close**, _string_, Filename of a sound to play when closing this menu.
+
+
+
+***
+#### MenuDevConsole
+Description of menus/devconsole.txt
+
+**close**, _x (integer), y (integer)_, Position of the close button.
+
+**label_title**, _label_, Position of the "Developer Console" label.
+
+**confirm**, _x (integer), y (integer)_, Position of the "Execute" button.
+
+**input**, _x (integer), y (integer)_, Position of the command entry widget.
+
+**history**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the command history.
+
+
+
+***
+#### MenuDevHUD
+Description of menus/devhud.txt
 
 
 
@@ -916,8 +952,6 @@ Description of NPCs in npcs/
 
 **name**, _string_, NPC's name.
 
-**level**, _[hero, level (integer)]_, NPC's level. Can be "hero" to match the player's level.
-
 **gfx**, _string_, Filename of an animation definition.
 
 **talker**, _boolean_, Allows this NPC to be talked to.
@@ -954,7 +988,7 @@ Description of powers/effects.txt
 
 **animation**, _string_, The filename of effect animation.
 
-**additive**, _bool_, Effect is cumulative
+**can_stack**, _bool_, Allows multiple instances of this effect
 
 **render_above**, _bool_, Effect is rendered above
 
@@ -988,6 +1022,8 @@ Description of powers/powers.txt
 
 **passive_trigger**, _[on_block:on_hit:on_halfdeath:on_joincombat:on_death]_, This will only activate a passive power under a certain condition.
 
+**meta_power**, _boolean_, If true, this power can not be used on it's own. Instead, it should be replaced via an item with a replace_power entry.
+
 **requires_flags**, _flag (string), ..._, A comma separated list of equip flags that are required to use this power. See engine/equip_flags.txt
 
 **requires_mp**, _integer_, Restrict power usage to a specified MP level.
@@ -1000,9 +1036,9 @@ Description of powers/powers.txt
 
 **requires_empty_target**, _bool_, The power can only be cast when target tile is empty.
 
-**requires_item**, _item_id_, Requires a specific item in inventory.
+**requires_item**, _item_id, quantity (integer)_, Requires a specific item of a specific quantity in inventory.
 
-**requires_equipped_item**, _item_id_, Requires a specific item to be equipped on hero.
+**requires_equipped_item**, _item_id, quantity (integer) _, Requires a specific item of a specific quantity to be equipped on hero.
 
 **requires_targeting**, _bool_, Power is only used when targeting using click-to-target.
 
@@ -1066,7 +1102,9 @@ Description of powers/powers.txt
 
 **manual_untransform**, _bool_, Force manual untranform
 
-**keep_equipment**, _bool_, Keep  equipment while transformed
+**keep_equipment**, _bool_, Keep equipment while transformed
+
+**untransform_on_hit**, _bool_, Force untransform when the player is hit
 
 **buff**, _bool_, Power is cast upon the caster.
 
@@ -1081,8 +1119,6 @@ Description of powers/powers.txt
 **post_power**, _power_id_, Trigger a power if the hazard did damage.
 
 **wall_power**, _power_id_, Trigger a power if the hazard hit a wall.
-
-**allow_power_mod**, _bool_, Allow power modifiers
 
 **spawn_type**, _string_, Type of spawn.
 
@@ -1101,6 +1137,8 @@ Description of powers/powers.txt
 **modifier_damage**, _[multiply:add:absolute], integer_, Changes this power's damage.
 
 **modifier_critical**, _[multiply:add:absolute], integer_, Changes the chance that this power will land a critical hit.
+
+**loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Give the player this loot when the power is used
 
 
 
@@ -1140,7 +1178,7 @@ Description of engine/misc.txt
 
 **window_title**, _string_, Sets the text in the window's titlebar.
 
-**game_prefix**, _string_, A string that's prepended to save filenames to prevent conflicts between mods.
+**save_prefix**, _string_, A string that's prepended to save filenames to prevent conflicts between mods.
 
 **sound_falloff**, _integer_, The maximum radius in tiles that any single sound is audible.
 
@@ -1155,6 +1193,10 @@ Description of engine/misc.txt
 **interact_range**, _float_, Distance where the player can interact with objects and NPCs.
 
 **menus_pause**, _boolean_, Opening any menu will pause the game.
+
+**save_onload**, _boolean_, Save the game upon changing maps.
+
+**save_onexit**, _boolean_, Save the game upon quitting to the title screen or desktop.
 
 
 
@@ -1405,12 +1447,6 @@ Description of enemies in enemies/
 **threat_range**, _float_, Radius of the area this creature will be able to start chasing the hero.
 
 **passive_attacker**, _boolean_, Won't initiate combat until attacked.
-
-**melee_weapon_power**, _integer_, Power index of a melee power that can be affected by power mod.
-
-**mental_weapon_power**, _integer_, Power index of a mental power that can be affected by power mod.
-
-**ranged_weapon_power**, _integer_, Power index of a ranged power that can be affected by power mod.
 
 **animations**, _string_, Filename of an animation definition.
 
