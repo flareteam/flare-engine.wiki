@@ -152,6 +152,8 @@ Description of events in maps/ and npcs/
 
 **event.requires_item**, _integer,..._, Event requires specific item
 
+**event.requires_class**, _string_, Event requires this base class
+
 **event.set_status**, _string,..._, Sets specified statuses
 
 **event.unset_status**, _string,..._, Unsets specified statuses
@@ -199,6 +201,156 @@ Description of engine/font_settings.txt
 **requirements_not_met, item_bonus, item_penalty, item_flavor**, _r (integer), g (integer), b (integer)_, Colors for tooltips
 
 **item_$QUALITY**, _r (integer), g (integer), b (integer)_, Colors for item quality. $QUALITY should match qualities used in items/items.txt
+
+
+
+***
+#### GameStateConfigBase
+Description of menus/config.txt
+
+**listbox_scrollbar_offset**, _integer_, Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
+
+**music_volume**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Music Volume" slider relative to the frame.
+
+**sound_volume**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Sound Volume" slider relative to the frame.
+
+**language**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Language" list box relative to the frame.
+
+**combat_text**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show combat text" checkbox relative to the frame.
+
+**show_fps**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show FPS" checkbox relative to the frame.
+
+**show_hotkeys**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show Hotkey Labels" checkbox relative to the frame.
+
+**colorblind**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Colorblind Mode" checkbox relative to the frame.
+
+**hardware_cursor**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Hardware mouse cursor" checkbox relative to the frame.
+
+**dev_mode**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Developer Mode" checkbox relative to the frame.
+
+**show_target**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show targeting animation" checkbox relative to the frame.
+
+**loot_tooltips**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Always show loot labels" checkbox relative to the frame.
+
+**activemods**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Active Mods" list box relative to the frame.
+
+**inactivemods**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Available Mods" list box relative to the frame.
+
+**activemods_shiftup**, _x (integer), y (integer)_, Position of the button to shift mods up in "Active Mods" relative to the frame.
+
+**activemods_shiftdown**, _x (integer), y (integer)_, Position of the button to shift mods down in "Active Mods" relative to the frame.
+
+**activemods_deactivate**, _x (integer), y (integer)_, Position of the "Disable" button relative to the frame.
+
+**inactivemods_activate**, _x (integer), y (integer)_, Position of the "Enable" button relative to the frame.
+
+
+
+***
+#### GameStateConfigDesktop
+Description of menus/config.txt
+
+**resolution**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Resolution" list box relative to the frame.
+
+**fullscreen**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Full Screen Mode" checkbox relative to the frame.
+
+**mouse_move**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Move hero using mouse" checkbox relative to the frame.
+
+**hwsurface**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Hardware surfaces" checkbox relative to the frame.
+
+**doublebuf**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Double buffering" checkbox relative to the frame.
+
+**change_gamma**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Allow changing gamma" checkbox relative to the frame.
+
+**gamma**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Gamma" slider relative to the frame.
+
+**hws_note**, _x (integer), y (integer)_, Position of the "Disable for performance" label (next to Hardware surfaces) relative to the frame.
+
+**dbuf_note**, _x (integer), y (integer)_, Position of the "Disable for performance" label (next to Double buffering) relative to the frame.
+
+**test_note**, _x (integer), y (integer)_, Position of the "Experimental" label relative to the frame.
+
+**enable_joystick**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Use joystick" checkbox relative to the frame.
+
+**joystick_device**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Joystick" list box relative to the frame.
+
+**mouse_aim**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Mouse aim" checkbox relative to the frame.
+
+**no_mouse**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Do not use mouse" checkbox relative to the frame.
+
+**joystick_deadzone**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Joystick Deadzone" slider relative to the frame.
+
+**handheld_note**, _x (integer), y (integer)_, Position of the "For handheld devices" label relative to the frame.
+
+**secondary_offset**, _x (integer), y (integer)_, Offset of the second (and third) columns of keybinds.
+
+**keybinds_bg_color**, _r (integer), g (integer), b (integer)_, Background color for the keybindings scrollbox.
+
+**scrollpane**, _x (integer), y (integer), w (integer), h (integer)_, Position of the keybinding scrollbox relative to the frame.
+
+**scrollpane_contents**, _integer_, The vertical size of the keybinding scrollbox's contents.
+
+**cancel**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Cancel" keybind relative to the keybinding scrollbox.
+
+**accept**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Accept" keybind relative to the keybinding scrollbox.
+
+**up**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Up" keybind relative to the keybinding scrollbox.
+
+**down**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Down" keybind relative to the keybinding scrollbox.
+
+**left**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Left" keybind relative to the keybinding scrollbox.
+
+**right**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Right" keybind relative to the keybinding scrollbox.
+
+**bar1**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar1" keybind relative to the keybinding scrollbox.
+
+**bar2**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar2" keybind relative to the keybinding scrollbox.
+
+**bar3**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar3" keybind relative to the keybinding scrollbox.
+
+**bar4**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar4" keybind relative to the keybinding scrollbox.
+
+**bar5**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar5" keybind relative to the keybinding scrollbox.
+
+**bar6**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar6" keybind relative to the keybinding scrollbox.
+
+**bar7**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar7" keybind relative to the keybinding scrollbox.
+
+**Bar8**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar8" keybind relative to the keybinding scrollbox.
+
+**bar9**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar9" keybind relative to the keybinding scrollbox.
+
+**bar0**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Bar0" keybind relative to the keybinding scrollbox.
+
+**main1**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Main1" keybind relative to the keybinding scrollbox.
+
+**main2**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Main2" keybind relative to the keybinding scrollbox.
+
+**character**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Character" keybind relative to the keybinding scrollbox.
+
+**inventory**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Inventory" keybind relative to the keybinding scrollbox.
+
+**powers**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Powers" keybind relative to the keybinding scrollbox.
+
+**log**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Log" keybind relative to the keybinding scrollbox.
+
+**ctrl**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Ctrl" keybind relative to the keybinding scrollbox.
+
+**shift**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Shift" keybind relative to the keybinding scrollbox.
+
+**alt**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Alt" keybind relative to the keybinding scrollbox.
+
+**delete**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Delete" keybind relative to the keybinding scrollbox.
+
+**actionbar**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "ActionBar Accept" keybind relative to the keybinding scrollbox.
+
+**actionbar_back**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "ActionBar Left" keybind relative to the keybinding scrollbox.
+
+**actionbar_forward**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "ActionBar Right" keybind relative to the keybinding scrollbox.
+
+**actionbar_use**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "ActionBar Use" keybind relative to the keybinding scrollbox.
+
+**developer_menu**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Developer Menu" keybind relative to the keybinding scrollbox.
 
 
 
@@ -364,7 +516,9 @@ Description about the class and it usage, items/items.txt...
 
 **abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only min is specified the absorb value is fixed.
 
-**req**, _[ [p:m:o:d], amount (integer) ]_, Make item require specific stat level ex. req=p,6 will require hero to have level 6 in physical stats
+**requires_stat**, _[ [physical:mental:offense:defense], amount (integer) ]_, Make item require specific stat level ex. requires_stat=physical,6 will require hero to have level 6 in physical stats
+
+**requires_class**, _string_, The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
@@ -394,8 +548,6 @@ Description about the class and it usage, items/items.txt...
 
 **stepfx**, _string_, Sound effect when walking, this applies only to armors.
 
-**class**, _[classname (string), ...]_, A comma separated list of classes the item belongs too.
-
 **disable_slots**, _type (string), ..._, A comma separated list of slot types to disable when this item is equipped.
 
 
@@ -418,7 +570,7 @@ Definition of a item sets, items/sets.txt...
 
 **name**, _string_, Name of the item set.
 
-**name**, _[item_id,...]_, List of item id's that is part of the set.
+**items**, _[item_id,...]_, List of item id's that is part of the set.
 
 **color**, _color_, A specific of color for the set.
 
@@ -779,28 +931,34 @@ Description of menus/npc.txt
 
 
 ***
-#### MenuPowers
+#### MenuPowers: Menu layout
 Description of menus/powers.txt
 
-**header.tab_title**, _string_, Title to display for a tree page. Use only if tabs &gt; 1.
+**label_title**, _label_, Position of the "Powers" text.
 
-**header.tab_tree**, _string_, Filename of a background image to use for a tree page. Pair this with tab_title. Use only if tabs &gt; 1.
+**unspent_points**, _label_, Position of the text that displays the amount of unused power points.
 
-**header.label_title**, _label_, Position of the "Powers" text.
+**close**, _x (integer), y (integer)_, Position of the close button.
 
-**header.unspent_points**, _label_, Position of the text that displays the amount of unused power points.
+**tab_area**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the tree pages.
 
-**header.close**, _x (integer), y (integer)_, Position of the close button.
 
-**header.tab_area**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the tree pages.
 
-**header.tabs**, _integer_, The total number of tree pages.
+***
+#### MenuPowers: Power tree layout
+Description of powers/trees/
+
+**background**, _string_, Filename of the default background image
+
+**tab.title**, _string_, The name of this power tree tab
+
+**tab.background**, _string_, Filename of the background image for this tab's power tree
 
 **power.id**, _integer_, A power id from powers/powers.txt for this slot.
 
 **power.tab**, _integer_, Tab index to place this power on, starting from 0.
 
-**power.position**, _x (integer), y (integer)_, Position of this power icon.
+**power.position**, _x (integer), y (integer)_, Position of this power icon; relative to MenuPowers "pos".
 
 **power.requires_physoff**, _integer_, Power requires Physical and Offense stat of this value.
 
@@ -1292,6 +1450,8 @@ Description of engine/classes.txt
 
 **campaign**, _status (string), ..._, A list of campaign statuses that are set when starting this class.
 
+**power_tree**, _string_, Power tree that will be loaded by MenuPowers
+
 
 
 ***
@@ -1410,14 +1570,6 @@ Description of enemies in enemies/
 
 **power_beacon**, _integer_, Power index of a "beacon" power used to aggro nearby creatures.
 
-**cooldown_melee_phys**, _duration_, Cooldown after using the physical melee power.
-
-**cooldown_melee_ment**, _duration_, Cooldown after using the mental melee power.
-
-**cooldown_ranged_phys**, _duration_, Cooldown after using the physical ranged power.
-
-**cooldown_ranged_ment**, _duration_, Cooldown after using the mental ranged power.
-
 **power_on_hit**, _integer_, Power index that is triggered when hit.
 
 **power_on_death**, _integer_, Power index that is triggered when dead.
@@ -1446,7 +1598,7 @@ Description of enemies in enemies/
 
 **threat_range**, _float_, Radius of the area this creature will be able to start chasing the hero.
 
-**passive_attacker**, _boolean_, Won't initiate combat until attacked.
+**combat_style**, _[default:aggressive:passive]_, How the creature will enter combat. Default is within range of the hero; Aggressive is always in combat; Passive must be attacked to enter combat.
 
 **animations**, _string_, Filename of an animation definition.
 
