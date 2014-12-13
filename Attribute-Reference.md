@@ -11,7 +11,7 @@ _string_, a string value
 
 _xyz_id_, specifies an id reference of type xyz
 
-_duration_, durations can be specified in frames, seconds and milliseconds with integer suffix s, ms, f eg. 20s, 20000ms
+_duration_, durations can be specified in seconds and milliseconds with integer suffix s, ms (eg. 20s, 20000ms)
 
 _[val1 : val2]_, this describes a list of fixed string values for attribute
 
@@ -36,7 +36,7 @@ Description of animations in animations/
 
 **frames**, _integer_, The total number of frames
 
-**duration**, _integer_, The duration of each frame.
+**duration**, _integer_, The duration of the entire animation in 'ms' or 's'.
 
 **type**, _[play_once, back_forth, looped]_, How to loop (or not loop) this animation.
 
@@ -72,7 +72,7 @@ Description of engine/hero_layers.txt
 #### CombatText
 Description of engine/combat_text.txt
 
-**duration**, _duration_, Duration of the combat text.
+**duration**, _duration_, Duration of the combat text in 'ms' or 's'.
 
 **speed**, _integer_, Motion speed of the combat text.
 
@@ -116,7 +116,7 @@ Description of events in maps/ and npcs/
 
 **event.hotspot**, _[ [x, y, w, h] : location ]_, Event uses location as hotspot or defined by rect.
 
-**event.cooldown**, _duration_, Duration for event cooldown.
+**event.cooldown**, _duration_, Duration for event cooldown in 'ms' or 's'.
 
 **event.reachable_from**, _[x,y,w,h]_, If the hero is inside this rectangle, they can activate the event.
 
@@ -132,17 +132,17 @@ Description of events in maps/ and npcs/
 
 **event.mapmod**, _[string,int,int,int],.._, Modify map tiles
 
-**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Play a sound at optional location
+**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Filename of a sound to play at an optional location
 
-**event.loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event
+**event.loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event; either a filename or an inline definition.
 
 **event.msg**, _string_, Adds a message to be displayed for the event.
 
-**event.shakycam**, _duration_, Makes the camera shake for this duration.
+**event.shakycam**, _duration_, Makes the camera shake for this duration in 'ms' or 's'.
 
 **event.requires_status**, _string,..._, Event requires list of statuses
 
-**event.requires_not**, _string,..._, Event requires not list of statuses
+**event.requires_not_status**, _string,..._, Event requires not list of statuses
 
 **event.requires_level**, _integer_, Event requires hero level
 
@@ -172,7 +172,7 @@ Description of events in maps/ and npcs/
 
 **event.power**, _power_id_, Specify power coupled with event.
 
-**event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn specified enemies at location
+**event.spawn**, _[string,x(integer),y(integer)], ..._, Spawn an enemy from this category at location
 
 **event.stash**, _boolean_, Opens the Stash menu.
 
@@ -180,7 +180,7 @@ Description of events in maps/ and npcs/
 
 **event.music**, _string_, Change background music to specified file.
 
-**event.cutscene**, _string_, Show specified cutscene.
+**event.cutscene**, _string_, Show specified cutscene by filename.
 
 **event.repeat**, _boolean_, Allows the event to be triggered again.
 
@@ -364,11 +364,11 @@ Description of cutscenes in cutscenes/
 
 **scene.caption**, _string_, A caption that will be shown.
 
-**scene.image**, _string_, An image that will be shown.
+**scene.image**, _string_, Filename of an image that will be shown.
 
-**scene.pause**, _duration_, Pause before next component
+**scene.pause**, _duration_, Pause before next component in 'ms' or 's'.
 
-**scene.soundfx**, _string_, A sound that will be played
+**scene.soundfx**, _string_, Filename of a sound that will be played
 
 
 
@@ -416,7 +416,7 @@ Description of menus/gamenew.txt
 
 **permadeath_label**, _label_, Label for the "Permadeath?" text.
 
-**class_label**, _label_, Label for the "Choose a Class" text.
+**classlist_label**, _label_, Label for the "Choose a Class" text.
 
 **portrait**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the portrait image.
 
@@ -522,11 +522,11 @@ Description about the class and it usage, items/items.txt...
 
 **bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
-**soundfx**, _string_, Sound effect for the specific item.
+**soundfx**, _string_, Sound effect filename to play for the specific item.
 
-**gfx**, _string_, Graphics for the specific item.
+**gfx**, _string_, Filename of an animation set to display when the item is equipped.
 
-**loot_animation**, _filename (string), min quantity (int), max quantity (int)_, Specifies the loot animation for the item. The max quantity, or both quantity values, may be omitted.
+**loot_animation**, _filename (string), min quantity (int), max quantity (int)_, Specifies the loot animation file for the item. The max quantity, or both quantity values, may be omitted.
 
 **power**, _power_id_, Adds a specific power to the item which makes it usable as a power and can be placed in action bar.
 
@@ -536,13 +536,9 @@ Description about the class and it usage, items/items.txt...
 
 **price**, _integer_, The amount of currency the item costs, if set to 0 the item cannot be sold.
 
-**sell_price**, _integer_, The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor_ratio.
+**price_sell**, _integer_, The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor_ratio.
 
 **max_quantity**, _integer_, Max item count per stack.
-
-**rand_loot**, _integer_, Max amount appearing in loot stack.
-
-**rand_vendor**, _integer_, Max amount appearing in vendor stack.
 
 **pickup_status**, _string_, Set a campaign status when item is picked up, this is used for quest items.
 
@@ -586,11 +582,11 @@ Description of engine/loot.txt
 
 **autopickup_currency**, _boolean_, Enable autopickup for currency
 
-**currenct_name**, _string_, Define the name of currency in game
+**currency_name**, _string_, Define the name of currency in game
 
 **vendor_ratio**, _integer_, Prices ratio for vendors
 
-**sfx_loot**, _string_, Sound effect for dropping loot.
+**sfx_loot**, _string_, Filename of a sound effect to play for dropping loot.
 
 **drop_max**, _integer_, The maximum number of random item stacks that can drop at once
 
@@ -608,9 +604,9 @@ Description of maps/
 
 **height**, _integer_, Height of map
 
-**tileset**, _string_, Tileset to use for map
+**tileset**, _string_, Filename of a tileset definition to use for map
 
-**music**, _string_, Background music to use for map
+**music**, _string_, Filename of background music to use for map
 
 **location**, _[x(integer), y(integer), direction(integer))_, Spawn point location in map
 
@@ -636,7 +632,7 @@ Description of maps/
 
 **enemygroup.direction**, _integer_, Direction of enemies
 
-**enemygroup.waypoint**, _[x(integer), y(integer)]_, Enemy waypoint; single enemy only; negates wander_radius
+**enemygroup.waypoints**, _[x(integer), y(integer)]_, Enemy waypoints; single enemy only; negates wander_radius
 
 **enemygroup.wander_radius**, _integer_, The radius (in tiles) that an enemy will wander around randomly; negates waypoints
 
@@ -648,7 +644,7 @@ Description of maps/
 
 **npc.requires_status**, _string_, Status required for NPC load. There can be multiple states, separated by comma
 
-**npc.requires_not**, _string_, Status required to be missing for NPC load. There can be multiple states, separated by comma
+**npc.requires_not_status**, _string_, Status required to be missing for NPC load. There can be multiple states, separated by comma
 
 **npc.location**, _[x(integer), y(integer)]_, Location of NPC
 
@@ -772,7 +768,7 @@ Description of menus/character.txt
 
 **defense**, _x (integer), y (integer), w (integer), h (integer)_, Position of the player's defense stat and dimensions of the tooltip hotspot.
 
-**upspent**, _label_, Position of the label showing the number of unspent stat points.
+**unspent**, _label_, Position of the label showing the number of unspent stat points.
 
 **show_upgrade_physical**, _boolean_, Hide the Physical upgrade button if set to false.
 
@@ -984,7 +980,7 @@ Description of powers/trees/
 
 **power.visible_requires_status**, _string_, Hide the power if we don't have this campaign status.
 
-**power.visible_requires_status**, _string_, Hide the power if we have this campaign status.
+**power.visible_requires_not_status**, _string_, Hide the power if we have this campaign status.
 
 **power.upgrades**, _id (integer), ..._, A list of upgrade power ids that this power slot can upgrade to. Each of these powers should have a matching upgrade section.
 
@@ -1138,7 +1134,7 @@ Description of engine/tooltips.txt
 #### Effects
 Description of powers/effects.txt
 
-**name**, _string_, Uniq identifier for the effect definition.
+**name**, _string_, Unique identifier for the effect definition.
 
 **type**, _string_, Defines the type of effect
 
@@ -1200,11 +1196,11 @@ Description of powers/powers.txt
 
 **requires_targeting**, _bool_, Power is only used when targeting using click-to-target.
 
-**cooldown**, _duration_, Specify the duration for cooldown of the power.
+**cooldown**, _duration_, Specify the duration for cooldown of the power in 'ms' or 's'.
 
 **animation**, _string_, The filename of the power animation.
 
-**soundfx**, _string_, Sound effect to play when use of power.
+**soundfx**, _string_, Filename of a sound effect to play when use of power.
 
 **directional**, _bool_, The animation sprite sheet contains 8 directions, one per row.
 
@@ -1216,7 +1212,7 @@ Description of powers/powers.txt
 
 **speed**, _integer_, The speed of missile hazard, the unit is defined as map units per frame.
 
-**lifespan**, _duration_, How long the hazard/animation lasts.
+**lifespan**, _duration_, How long the hazard/animation lasts in 'ms' or 's'.
 
 **floor**, _bool_, The hazard is drawn between the background and the object layer.
 
@@ -1254,9 +1250,9 @@ Description of powers/powers.txt
 
 **speed_variance**, _integer_, Percentage of variance added to missile speed
 
-**delay**, _duration_, Delay between repeats
+**delay**, _duration_, Delay between repeats in 'ms' or 's'.
 
-**transform_duration**, _duration_, Duration for transform
+**transform_duration**, _duration_, Duration for transform in 'ms' or 's'.
 
 **manual_untransform**, _bool_, Force manual untranform
 
@@ -1268,11 +1264,11 @@ Description of powers/powers.txt
 
 **buff_teleport**, _bool_, Power is a teleportation power.
 
-**buff_part**, _bool_, Power is cast upon party members
+**buff_party**, _bool_, Power is cast upon party members
 
-**buff_part_power_id**, _integer_, Buffs a power id for all party members
+**buff_party_power_id**, _integer_, Buffs a power id for all party members
 
-**post_effect**, _[effect_id, magnitude (integer), duration (duration)]_, Post effect.
+**post_effect**, _[effect_id, magnitude (integer), duration (duration)]_, Post effect. Duration is in 'ms' or 's'.
 
 **post_power**, _power_id_, Trigger a power if the hazard did damage.
 
@@ -1280,7 +1276,7 @@ Description of powers/powers.txt
 
 **spawn_type**, _string_, Type of spawn.
 
-**target_neighbor**, _int_, Target is changed to an adjacent tile within a radius.
+**target_neighbor**, _integer_, Target is changed to an adjacent tile within a radius.
 
 **spawn_limit**, _[fixed:stat:unlimited],stat[physical:mental:offense:defens]_, 
 
@@ -1328,7 +1324,7 @@ Description of engine/misc.txt
 
 **save_hpmp**, _boolean_, When saving the game, keep the hero's current HP and MP.
 
-**corpse_timeout**, _duration_, Duration that a corpse can exist on the map.
+**corpse_timeout**, _duration_, Duration that a corpse can exist on the map in 'ms' or 's'.
 
 **sell_without_vendor**, _boolean_, Allows selling items when not at a vendor via CTRL-Click.
 
@@ -1364,13 +1360,13 @@ Description of engine/resolutions.txt
 
 **menu_frame_width**, _integer_, Width of frame for New Game, Configuration, etc. menus.
 
-**menu_frame_width**, _integer_, Height of frame for New Game, Configuration, etc. menus.
+**menu_frame_height**, _integer_, Height of frame for New Game, Configuration, etc. menus.
 
 **icon_size**, _integer_, Size of icons.
 
 **required_width**, _integer_, Minimum window/screen resolution width.
 
-**required_width**, _integer_, Minimum window/screen resolution height.
+**required_height**, _integer_, Minimum window/screen resolution height.
 
 
 
@@ -1410,7 +1406,7 @@ Description of engine/elements.txt
 
 **name**, _string_, An identifier for this element.
 
-**dscription**, _string_, The displayed name of this element.
+**description**, _string_, The displayed name of this element.
 
 
 
@@ -1420,7 +1416,7 @@ Description of engine/equip_flags.txt
 
 **name**, _string_, An identifier for this equip flag.
 
-**dscription**, _string_, The displayed name of this equip flag.
+**description**, _string_, The displayed name of this equip flag.
 
 
 
@@ -1536,7 +1532,7 @@ Description of enemies in enemies/
 
 **quest_loot**, _[requires status (string), requires not status (string), item (integer)_, Drops this item when campaign status is met.
 
-**cooldown**, _integer_, Cooldown between attacks.
+**cooldown**, _integer_, Cooldown between attacks in 'ms' or 's'.
 
 **flying**, _boolean_, Creature can move over gaps/water.
 
@@ -1544,9 +1540,9 @@ Description of enemies in enemies/
 
 **facing**, _boolean_, Creature can turn to face their target.
 
-**waypoint_pause**, _duration_, Duration to wait at each waypoint.
+**waypoint_pause**, _duration_, Duration to wait at each waypoint in 'ms' or 's'.
 
-**turn_delay**, _duration_, Duration it takes for this creature to turn and face their target.
+**turn_delay**, _duration_, Duration it takes for this creature to turn and face their target in 'ms' or 's'.
 
 **chance_pursue**, _integer_, Percentage change that the creature will chase their target.
 
@@ -1590,7 +1586,7 @@ Description of enemies in enemies/
 
 **chance_on_join_combat**, _integer_, Percentage chance that power_on_join_combat will be triggered.
 
-**cooldown_hit**, _duration_, Duration of cooldown after being hit.
+**cooldown_hit**, _duration_, Duration of cooldown after being hit in 'ms' or 's'.
 
 **passive_powers**, _power (integer), ..._, A list of passive powers this creature has.
 
@@ -1602,7 +1598,7 @@ Description of enemies in enemies/
 
 **animations**, _string_, Filename of an animation definition.
 
-**supress_hp**, _boolean_, Hides the enemy HP bar for this creature.
+**suppress_hp**, _boolean_, Hides the enemy HP bar for this creature.
 
 **categories**, _category (string), ..._, Categories that this enemy belongs to.
 
@@ -1640,7 +1636,7 @@ Description of tilesets in tilesets/
 
 **transparency**, _r (integer), g (integer), b (integer)_, An RGB color to key out and treat as transparent.
 
-**animation**, _tile index (integer), x (integer), y (integer), duration (duration), ..._, An animation for a tile.
+**animation**, _tile index (integer), x (integer), y (integer), duration (duration), ..._, An animation for a tile. Durations are in 'ms' or 's'.
 
 
 
