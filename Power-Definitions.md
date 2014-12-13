@@ -174,37 +174,3 @@ Power definitions are defined in mods/[mod-name]/powers/powers.txt
 
 **transform_duration** is the number of frames the target will be transformed.
 
-## Effects
-In addition to cast/passive powers, we have effects. Effects allow us to modify certain stats with `effect_type`, display status icons with `icon`, and add a graphical effect on the target itself with `gfx` (see flare-game's Shield power). We typically call effects in one of two ways: via the `post_effect` key in a power definition or via a tag in an item `bonus` definition. The duration for effects is either the duration set in a `post_effect` line, or it is infinite if attached to an equippable item. The one exception to this is the "duration" of the shield effect, which isn't a timer, but rather the health of the shield.
-
-**effect_additive** (boolean) If true, the effect's magnitude is cumulative of all identical effects. This is used for `bouns_*` effect types.
-
-**effect_type** can be any of:
-* *heal* - Restore HP based on Mental damage stat.
-* *shield* - Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
-* *hpot* - HP restored per second
-* *mpot* - MP restored per second
-* *immunity* - Removes & prevents bleed, slow, stun, and immobilize. Magnitude is ignored.
-* *damage* - Damage per second
-* *stun* - Can't move or attack. Being attacked breaks stun.
-* *forced_move* - Makes the target move in one direction at a certain speed.
-* *speed* - Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
-* *hp* - Increase HP
-* *hp_regen* - Increase HP regeneration
-* *mp* - Increase MP
-* *mp_regen* - Increase HP regeneration
-* *accuracy* - Increase Accuracy %
-* *avoidance* - Increase Avoidance %
-* *crit* - Increase Crit %
-* *offense* - Increase Offense
-* *defense* - Increase Defense
-* *physical* - Increase Physical
-* *mental* - Increase Mental
-* *xp* - Increase XP gain rate %
-* *gold* - Increase Gold drop amount %
-* *[element]_resist* - Increase Resistance % to [element], where [element] is any found in engine/elements.txt. Example: `fire_resist`
-* *convert* - Causes an enemy or an ally to switch allegiance
-* *death_sentence* - Causes sudden death at the end of the effect duration
-* *fear* - Causes enemies to run away
-
-**tag** is a name given to the effect that can be referenced from an item `bonus`. For example, if we create an effect with `tag=HP`, we can then create items that contain lines like `bonus=HP,10`. Such a line would add the aforementioned effect with a magnitude of 10 whenever the item is equipped.
