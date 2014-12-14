@@ -52,3 +52,7 @@ Here are the basic conventions, which are not really consistent. Not a big deal,
 I try to use Javadoc style comments on functions, especially if they're non-obvious.
 
 I try to avoid block comments inside functions (so it's easy to block comment out an entire function).
+
+## Namespaces
+
+Avoid polluting the project's namespace. This means no `using namespace std`. Instead, prefix the appropriate names with the `std::` syntax (e.g. `std::vector`, `std::string`, `std::min()`, etc)
