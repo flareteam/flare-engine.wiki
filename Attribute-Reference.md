@@ -95,6 +95,48 @@ Description of engine/mouse_cursor.txt
 
 
 ***
+#### EffectManager
+Description of "type" in powers/effects.txt
+
+**damage**, Damage per second
+
+**hpot**, HP restored per second
+
+**mpot**, MP restored per second
+
+**speed**, Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
+
+**immunity**, Removes and prevents bleed, slow, stun, and immobilize. Magnitude is ignored.
+
+**stun**, Can't move or attack. Being attacked breaks stun.
+
+**revive**, Revives the player. Typically attached to a power that triggers when the player dies.
+
+**convert**, Causes an enemy or an ally to switch allegiance
+
+**fear**, Causes enemies to run away
+
+**offense**, Increase Offense stat.
+
+**defense**, Increase Defense stat.
+
+**physical**, Increase Physical stat.
+
+**mental**, Increase Mental stat.
+
+**$STATNAME**, Increases $STATNAME, where $STATNAME is any of the base stats. Examples: hp, dmg_melee_min, xp_gain
+
+**$ELEMENT_resist**, Increase Resistance % to $ELEMENT, where $ELEMENT is any found in engine/elements.txt. Example: fire_resist
+
+**death_sentence**, Causes sudden death at the end of the effect duration.
+
+**shield**, Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
+
+**heal**, Restore HP based on Mental damage stat.
+
+
+
+***
 #### EnemyGroupManager
 Description of enemies in enemies/
 
@@ -1623,6 +1665,56 @@ Description of engine/stats.txt
 Description of engine/xp_table.txt
 
 **$LEVEL**, _integer_, The amount of XP required for this level.
+
+
+
+***
+#### Stats
+Description of the base stats, aka $STATNAME
+
+**dmg_melee_min**, Minimum melee damage
+
+**dmg_melee_max**, Maximum melee damage
+
+**dmg_ranged_min**, Minimum ranged damage
+
+**dmg_ranged_max**, Maximum ranged damage
+
+**dmg_ment_min**, Minimum mental damage
+
+**dmg_ment_max**, Maximum mental damage
+
+**absorb_min**, Minimum damage absorption
+
+**absorb_max**, Maximum damage absorption
+
+**hp**, Hit points
+
+**hp_regen**, HP restored per minute
+
+**hp_percent**, Base HP altered by percentage
+
+**mp**, Magic points
+
+**mp_regen**, MP restored per minute
+
+**mp_percent**, Base MP altered by percentage
+
+**accuracy**, Accuracy %. Higher values mean less likely to miss.
+
+**avoidance**, Avoidance %. Higher values means more likely to not get hit.
+
+**crit**, Critical hit chance %
+
+**xp_gain**, Percentage boost to the amount of experience points gained per kill.
+
+**currency_find**, Percentage boost to the amount of gold dropped per loot event.
+
+**item_find**, Increases the chance of finding items in loot.
+
+**stealth**, Decrease the distance required to alert enemies by %
+
+**poise**, Reduced % chance of entering "hit" animation when damaged
 
 
 
