@@ -25,6 +25,8 @@ _alignment_, can be any of: topleft, top, topright, left, center, right, bottoml
 
 _label_, specified as: "hidden" or as: x (integer), y (integer), justify (string), valign (string), style (string); justify can be [left:center:right]; valign can be [top:center:bottom]; style is any font style defined in engine/font_settings.txt
 
+_direction, directions can be N, NE, E, SE, S, SW, W, NW, or an integer value in the range of [0-7] inclusive
+
 
 ***
 #### Animation
@@ -672,7 +674,7 @@ Description of maps/
 
 **enemygroup.chance**, _integer_, Percentage of chance
 
-**enemygroup.direction**, _integer_, Direction of enemies
+**enemygroup.direction**, _direction_, Direction that enemies will initially face.
 
 **enemygroup.waypoints**, _[x(integer), y(integer)]_, Enemy waypoints; single enemy only; negates wander_radius
 
@@ -693,46 +695,30 @@ Description of maps/
 
 
 ***
+#### Map
+Description of engine/tooltips.txt
+
+**npc_tooltip_margin**, _integer_, Vertical offset for NPC labels.
+
+
+
+***
 #### MenuActionBar
 Description of menus/actionbar.txt
 
-**slot1**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 1.
+**slot**, _index(integer), x (integer), y (integer)_, Index (max 10) and position for power slot.
 
-**slot2**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 2.
+**slot_M1**, _x (integer), y (integer)_, Position for the primary action slot.
 
-**slot3**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 3.
+**slot_M2**, _x (integer), y (integer)_, Position for the secondary action slot.
 
-**slot4**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 4.
+**char_menu**, _x (integer), y (integer)_, Position for the Character menu button.
 
-**slot5**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 5.
+**inv_menu**, _x (integer), y (integer)_, Position for the Inventory menu button.
 
-**slot6**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 6.
+**powers_menu**, _x (integer), y (integer)_, Position for the Powers menu button.
 
-**slot7**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 7.
-
-**slot8**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 8.
-
-**slot9**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 9.
-
-**slot10**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 10.
-
-**slot_M1**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 11.
-
-**slot_M2**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for slot 12.
-
-**char_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Character menu button.
-
-**inv_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Inventory menu button.
-
-**powers_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Powers menu button.
-
-**log_menu**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions for the Log menu button.
-
-**numberArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing slots 1-10.
-
-**mouseArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing slots M1 and M2.
-
-**menuArea**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the area containing the menu buttons.
+**log_menu**, _x (integer), y (integer)_, Position for the Log menu button.
 
 
 
@@ -1161,14 +1147,6 @@ Description of NPCs in npcs/
 **status_stock**, _status (string), item (integer), ..._, A list of items this vendor will have for sale if the required status is met.
 
 **vox_intro**, _string_, Filename of a sound file to play when initially interacting with the NPC.
-
-
-
-***
-#### NPCManager
-Description of engine/tooltips.txt
-
-**npc_tooltip_margin**, _integer_, Vertical offset for NPC labels.
 
 
 
