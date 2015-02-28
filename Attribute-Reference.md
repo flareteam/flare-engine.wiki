@@ -25,7 +25,7 @@ _alignment_, can be any of: topleft, top, topright, left, center, right, bottoml
 
 _label_, specified as: "hidden" or as: x (integer), y (integer), justify (string), valign (string), style (string); justify can be [left:center:right]; valign can be [top:center:bottom]; style is any font style defined in engine/font_settings.txt
 
-_direction, directions can be N, NE, E, SE, S, SW, W, NW, or an integer value in the range of [0-7] inclusive
+_direction_, directions can be N, NE, E, SE, S, SW, W, NW, or an integer value in the range of [0-7] inclusive
 
 
 ***
