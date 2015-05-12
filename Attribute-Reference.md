@@ -233,22 +233,6 @@ Description of events in maps/ and npcs/
 
 
 ***
-#### FontEngine: Font settings
-Description of engine/font_settings.txt
-
-**$STYLE.default, $STYLE.$LANGUAGE**, _filename (string), point size (integer), blending (boolean)_, Filename, point size, and blend mode of the font to use for this language. $STYLE can be something like "font_normal" or "font_bold". $LANGUAGE can be a 2-letter region code.
-
-**menu_normal, menu_bonus, menu_penalty, widget_normal, widget_disabled**, _r (integer), g (integer), b (integer)_, Colors for menus and widgets
-
-**combat_givedmg, combat_takedmg, combat_crit, combat_buff, combat_miss**, _r (integer), g (integer), b (integer)_, Colors for combat text
-
-**requirements_not_met, item_bonus, item_penalty, item_flavor**, _r (integer), g (integer), b (integer)_, Colors for tooltips
-
-**item_$QUALITY**, _r (integer), g (integer), b (integer)_, Colors for item quality. $QUALITY should match qualities used in items/items.txt
-
-
-
-***
 #### GameStateConfigBase
 Description of menus/config.txt
 
@@ -294,15 +278,15 @@ Description of menus/config.txt
 #### GameStateConfigDesktop
 Description of menus/config.txt
 
-**resolution**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Resolution" list box relative to the frame.
-
 **fullscreen**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Full Screen Mode" checkbox relative to the frame.
 
 **mouse_move**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Move hero using mouse" checkbox relative to the frame.
 
 **hwsurface**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Hardware surfaces" checkbox relative to the frame.
 
-**doublebuf**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Double buffering" checkbox relative to the frame.
+**vsync**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "V-Sync" checkbox relative to the frame.
+
+**texture_filter**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Texture Filtering" checkbox relative to the frame.
 
 **change_gamma**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Allow changing gamma" checkbox relative to the frame.
 
@@ -564,7 +548,7 @@ Description about the class and it usage, items/items.txt...
 
 **requires_class**, _string_, The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus**, _[power_tag (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
+**bonus**, _[stat_name (string), amount (integer)]_, Adds a bonus to the item power_tag being a uniq tag of a power definition, e.: bonus=HP regen, 50
 
 **soundfx**, _string_, Sound effect filename to play for the specific item.
 
@@ -625,8 +609,6 @@ Description of engine/loot.txt
 **tooltip_margin**, _integer_, Vertical offset of the loot tooltip from the loot itself.
 
 **autopickup_currency**, _boolean_, Enable autopickup for currency
-
-**currency_name**, _string_, Define the name of currency in game
 
 **vendor_ratio**, _integer_, Prices ratio for vendors
 
@@ -691,14 +673,6 @@ Description of maps/
 **npc.requires_not_status**, _string_, Status required to be missing for NPC load. There can be multiple states, separated by comma
 
 **npc.location**, _[x(integer), y(integer)]_, Location of NPC
-
-
-
-***
-#### Map
-Description of engine/tooltips.txt
-
-**npc_tooltip_margin**, _integer_, Vertical offset for NPC labels.
 
 
 
@@ -806,39 +780,9 @@ Description of menus/character.txt
 
 **show_upgrade_defense**, _boolean_, Hide the Defense upgrade button if set to false.
 
-**show_maxhp**, _boolean_, Hide the "Max HP" stat in the statlist if set to false.
-
-**show_hpregen**, _boolean_, Hide the "HP Regen" stat in the statlist if set to false.
-
-**show_maxmp**, _boolean_, Hide the "Max MP" stat in the statlist if set to false.
-
-**show_mpregen**, _boolean_, Hide the "MP Regen" stat in the statlist if set to false.
-
-**show_accuracy**, _boolean_, Hide the "Accuracy" stat in the statlist if set to false.
-
-**show_avoidance**, _boolean_, Hide the "Avoidance" stat in the statlist if set to false.
-
-**show_melee**, _boolean_, Hide the "Melee Damage" stat in the statlist if set to false.
-
-**show_ranged**, _boolean_, Hide the "Ranged Damage" stat in the statlist if set to false.
-
-**show_mental**, _boolean_, Hide the "Mental Damage" stat in the statlist if set to false.
-
-**show_crit**, _boolean_, Hide the "Crit" stat in the statlist if set to false.
-
-**show_absorb**, _boolean_, Hide the "Absorb" stat in the statlist if set to false.
-
-**show_poise**, _boolean_, Hide the "Poise" stat in the statlist if set to false.
-
-**show_bonus_xp**, _boolean_, Hide the "Bonus XP" stat in the statlist if set to false.
-
-**show_bonus_currency**, _boolean_, Hide the "Bonus Gold" stat in the statlist if set to false.
-
-**show_bonus_itemfind**, _boolean_, Hide the "Bonus Item Find" stat in the statlist if set to false.
-
-**show_bonus_stealth**, _boolean_, Hide the "Stealth" stat in the statlist if set to false.
-
 **show_resists**, _boolean_, Hide the elemental "Resistance" stats in the statlist if set to false.
+
+**show_$STAT**, _boolean_, Hide the matching stat in the statlist if set to false.
 
 
 
@@ -1329,6 +1273,22 @@ Description of quest files in quests/
 
 
 ***
+#### SDLFontEngine: Font settings
+Description of engine/font_settings.txt
+
+**$STYLE.default, $STYLE.$LANGUAGE**, _filename (string), point size (integer), blending (boolean)_, Filename, point size, and blend mode of the font to use for this language. $STYLE can be something like "font_normal" or "font_bold". $LANGUAGE can be a 2-letter region code.
+
+**menu_normal, menu_bonus, menu_penalty, widget_normal, widget_disabled**, _r (integer), g (integer), b (integer)_, Colors for menus and widgets
+
+**combat_givedmg, combat_takedmg, combat_crit, combat_buff, combat_miss**, _r (integer), g (integer), b (integer)_, Colors for combat text
+
+**requirements_not_met, item_bonus, item_penalty, item_flavor**, _r (integer), g (integer), b (integer)_, Colors for tooltips
+
+**item_$QUALITY**, _r (integer), g (integer), b (integer)_, Colors for item quality. $QUALITY should match qualities used in items/items.txt
+
+
+
+***
 #### Settings: Tileset config
 Description of engine/tileset_config.txt
 
@@ -1387,6 +1347,10 @@ Description of engine/resolutions.txt
 **required_width**, _integer_, Minimum window/screen resolution width.
 
 **required_height**, _integer_, Minimum window/screen resolution height.
+
+**virtual_height**, _integer_, The height (in pixels) of the game's actual rendering area. The width will be resized to match the window's aspect ration, and everything will be scaled up to fill the window.
+
+**ignore_texture_filter**, _boolean_, If true, this ignores the "Texture Filtering" video setting and uses only nearest-neighbor scaling. This is good for games that use pixel art assets.
 
 
 
@@ -1485,6 +1449,28 @@ Description of engine/death_penalty.txt
 **xp_current_level**, _integer_, Remove this percentage of the XP gained since the last level.
 
 **random_item**, _integer_, Removes a random item from the player's inventory.
+
+
+
+***
+#### Settings: Tooltips
+Description of engine/tooltips.txt
+
+**tooltip_offset**, _integer_, Offset in pixels from the origin point (usually mouse cursor).
+
+**tooltip_width**, _integer_, Maximum width of tooltip in pixels.
+
+**tooltip_margin**, _integer_, Padding between the text and the tooltip borders.
+
+**npc_tooltip_margin**, _integer_, Vertical offset for NPC labels.
+
+
+
+***
+#### Settings: Loot
+Description of engine/loot.txt
+
+**currency_name**, _string_, Define the name of currency in game
 
 
 
@@ -1650,6 +1636,18 @@ Description of engine/xp_table.txt
 #### Stats
 Description of the base stats, aka $STATNAME
 
+**hp**, Hit points
+
+**hp_regen**, HP restored per minute
+
+**mp**, Magic points
+
+**mp_regen**, MP restored per minute
+
+**accuracy**, Accuracy %. Higher values mean less likely to miss.
+
+**avoidance**, Avoidance %. Higher values means more likely to not get hit.
+
 **dmg_melee_min**, Minimum melee damage
 
 **dmg_melee_max**, Maximum melee damage
@@ -1666,22 +1664,6 @@ Description of the base stats, aka $STATNAME
 
 **absorb_max**, Maximum damage absorption
 
-**hp**, Hit points
-
-**hp_regen**, HP restored per minute
-
-**hp_percent**, Base HP altered by percentage
-
-**mp**, Magic points
-
-**mp_regen**, MP restored per minute
-
-**mp_percent**, Base MP altered by percentage
-
-**accuracy**, Accuracy %. Higher values mean less likely to miss.
-
-**avoidance**, Avoidance %. Higher values means more likely to not get hit.
-
 **crit**, Critical hit chance %
 
 **xp_gain**, Percentage boost to the amount of experience points gained per kill.
@@ -1693,6 +1675,12 @@ Description of the base stats, aka $STATNAME
 **stealth**, Decrease the distance required to alert enemies by %
 
 **poise**, Reduced % chance of entering "hit" animation when damaged
+
+**reflect_chance**, Percentage chance to reflect missiles
+
+**hp_percent**, Base HP altered by percentage
+
+**mp_percent**, Base MP altered by percentage
 
 
 
@@ -1707,18 +1695,6 @@ Description of tilesets in tilesets/
 **transparency**, _r (integer), g (integer), b (integer)_, An RGB color to key out and treat as transparent.
 
 **animation**, _tile index (integer), x (integer), y (integer), duration (duration), ..._, An animation for a tile. Durations are in 'ms' or 's'.
-
-
-
-***
-#### WidgetTooltip
-Description of engine/tooltips.txt
-
-**tooltip_offset**, _integer_, Offset in pixels from the origin point (usually mouse cursor).
-
-**tooltip_width**, _integer_, Maximum width of tooltip in pixels.
-
-**tooltip_margin**, _integer_, Padding between the text and the tooltip borders.
 
 
 
