@@ -572,7 +572,7 @@ Description about the class and it usage, items/items.txt...
 
 **stepfx**, _string_, Sound effect when walking, this applies only to armors.
 
-**disable_slots**, _type (string), ..._, A comma separated list of slot types to disable when this item is equipped.
+**disable_slots**, _type (string), ..._, A comma separated list of equip slot types to disable when this item is equipped.
 
 
 
