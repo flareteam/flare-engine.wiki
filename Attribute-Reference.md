@@ -102,9 +102,15 @@ Description of "type" in powers/effects.txt
 
 **damage**, Damage per second
 
+**damage_percent**, Damage per second (percentage of max HP)
+
 **hpot**, HP restored per second
 
+**hpot_percent**, HP restored per second (percentage of max HP)
+
 **mpot**, MP restored per second
+
+**mpot_percent**, MP restored per second (percentage of max MP)
 
 **speed**, Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
 
@@ -194,9 +200,15 @@ Description of events in maps/ and npcs/
 
 **event.requires_currency**, _integer_, Event requires atleast this much currency
 
+**event.requires_not_currency**, _integer_, Event requires no more than this much currency
+
 **event.requires_item**, _integer,..._, Event requires specific item
 
+**event.requires_not_item**, _integer,..._, Event requires not having a specific item
+
 **event.requires_class**, _string_, Event requires this base class
+
+**event.requires_not_class**, _string_, Event requires not this base class
 
 **event.set_status**, _string,..._, Sets specified statuses
 
@@ -247,8 +259,6 @@ Description of menus/config.txt
 **combat_text**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show combat text" checkbox relative to the frame.
 
 **show_fps**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show FPS" checkbox relative to the frame.
-
-**show_hotkeys**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show Hotkey Labels" checkbox relative to the frame.
 
 **colorblind**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Colorblind Mode" checkbox relative to the frame.
 
@@ -390,6 +400,8 @@ Description of cutscenes in cutscenes/
 
 **caption_margins**, _[x,y]_, Percentage-based margins for the caption text based on screen size
 
+**menu_backgrounds**, _bool_, This cutscene will use a random fullscreen background image, like the title screen does
+
 **scene.caption**, _string_, A caption that will be shown.
 
 **scene.image**, _string_, Filename of an image that will be shown.
@@ -417,6 +429,8 @@ Description of menus/gameload.txt
 **name**, _label_, The label for the hero's name. Position is relative to game slot position.
 
 **level**, _label_, The label for the hero's level. Position is relative to game slot position.
+
+**class**, _label_, The label for the hero's class. Position is relative to game slot position.
 
 **map**, _label_, The label for the hero's current location. Position is relative to game slot position.
 
@@ -505,6 +519,14 @@ Description of engine/default_music.txt
 
 
 ***
+#### GameSwitcher: Background images
+Description of engine/menu_backgrounds.txt
+
+**background**, _string_, Filename of a background image to be added to the pool of random menu backgrounds
+
+
+
+***
 #### GameSwitcher: FPS counter
 Description of menus/fps.txt
 
@@ -530,7 +552,7 @@ Description about the class and it usage, items/items.txt...
 
 **book**, _string_, A book file to open when this item is activated.
 
-**quality**, _[low:high:epic]_, Item quality, corresponds to item color.
+**quality**, _string_, Item quality matching an id in items/qualities.txt
 
 **item_type**, _string_, Equipment slot [artifact, head, chest, hands, legs, feets, main, off, ring] or base item type [gem, consumable]
 
@@ -580,9 +602,21 @@ Description about the class and it usage, items/items.txt...
 #### ItemManager: Types
 Definition of a item types, items/types.txt...
 
-**name**, _string_, Item type name.
+**type.id**, _string_, Item type identifier.
 
-**description**, _string_, Item type description.
+**type.name**, _string_, Item type name.
+
+
+
+***
+#### ItemManager: Qualities
+Definition of a item qualities, items/types.txt...
+
+**quality.id**, _string_, Item quality identifier.
+
+**quality.name**, _string_, Item quality name.
+
+**quality.color**, _r (integer), g (integer), b (integer)_, Item quality color.
 
 
 
@@ -1098,17 +1132,17 @@ Description of NPCs in npcs/
 #### Effects
 Description of powers/effects.txt
 
-**name**, _string_, Unique identifier for the effect definition.
+**effect.id**, _string_, Unique identifier for the effect definition.
 
-**type**, _string_, Defines the type of effect
+**effect.type**, _string_, Defines the type of effect
 
-**icon**, _integer_, The icon to visually represent the effect in the status area
+**effect.icon**, _integer_, The icon to visually represent the effect in the status area
 
-**animation**, _string_, The filename of effect animation.
+**effect.animation**, _string_, The filename of effect animation.
 
-**can_stack**, _bool_, Allows multiple instances of this effect
+**effect.can_stack**, _bool_, Allows multiple instances of this effect
 
-**render_above**, _bool_, Effect is rendered above
+**effect.render_above**, _bool_, Effect is rendered above
 
 
 
@@ -1388,9 +1422,9 @@ Description of engine/combat.txt
 #### Settings: Elements
 Description of engine/elements.txt
 
-**name**, _string_, An identifier for this element.
+**element.id**, _string_, An identifier for this element.
 
-**description**, _string_, The displayed name of this element.
+**element.name**, _string_, The displayed name of this element.
 
 
 
@@ -1398,9 +1432,9 @@ Description of engine/elements.txt
 #### Settings: Equip flags
 Description of engine/equip_flags.txt
 
-**name**, _string_, An identifier for this equip flag.
+**flag.id**, _string_, An identifier for this equip flag.
 
-**description**, _string_, The displayed name of this equip flag.
+**flag.name**, _string_, The displayed name of this equip flag.
 
 
 
@@ -1415,6 +1449,8 @@ Description of engine/classes.txt
 **currency**, _integer_, The amount of currency this class will start with.
 
 **equipment**, _item (integer), ..._, A list of items that are equipped when starting with this class.
+
+**carried**, _item (integer), ..._, A list of items that are placed in the normal inventorty when starting with this class.
 
 **physical**, _integer_, Class starts with this physical stat.
 
@@ -1554,45 +1590,9 @@ Description of enemies in enemies/
 
 **chance_flee**, _integer_, Percentage chance that the creature will run away from their target.
 
-**chance_melee_phys**, _integer_, Percentage chance that the creature will use their physical melee power.
-
-**chance_melee_ment**, _integer_, Percentage chance that the creature will use their mental melee power.
-
-**chance_ranged_phys**, _integer_, Percentage chance that the creature will use their physical ranged power.
-
-**chance_ranged_ment**, _integer_, Percentage chance that the creature will use their mental ranged power.
-
-**power_melee_phys**, _integer_, Power index for the physical melee power.
-
-**power_melee_ment**, _integer_, Power index for the mental melee power.
-
-**power_ranged_phys**, _integer_, Power index for the physical ranged power.
-
-**power_ranged_ment**, _integer_, Power index for the mental ranged power.
-
-**power_beacon**, _integer_, Power index of a "beacon" power used to aggro nearby creatures.
-
-**power_on_hit**, _integer_, Power index that is triggered when hit.
-
-**power_on_death**, _integer_, Power index that is triggered when dead.
-
-**power_on_half_dead**, _integer_, Power index that is triggered when at half health.
-
-**power_on_debuff**, _integer_, Power index that is triggered when under a negative status effect.
-
-**power_on_join_combat**, _integer_, Power index that is triggered when initiating combat.
-
-**chance_on_hit**, _integer_, Percentage chance that power_on_hit will be triggered.
-
-**chance_on_death**, _integer_, Percentage chance that power_on_death will be triggered.
-
-**chance_on_half_dead**, _integer_, Percentage chance that power_on_half_dead will be triggered.
-
-**chance_on_debuff**, _integer_, Percentage chance that power_on_debuff will be triggered.
-
-**chance_on_join_combat**, _integer_, Percentage chance that power_on_join_combat will be triggered.
-
 **cooldown_hit**, _duration_, Duration of cooldown after being hit in 'ms' or 's'.
+
+**power**, _type (string), power id (integer), chance (integer)_, A power that has a chance of being triggered in a certain state. States may be any of: melee, ranged, beacon, on_hit, on_death, on_half_dead, on_join_combat, on_debuff
 
 **passive_powers**, _power (integer), ..._, A list of passive powers this creature has.
 
