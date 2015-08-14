@@ -124,6 +124,8 @@ Description of "type" in powers/effects.txt
 
 **fear**, Causes enemies to run away
 
+**knockback**, Pushes the target away from the source caster. Speed is the given value divided by the framerate cap.
+
 **offense**, Increase Offense stat.
 
 **defense**, Increase Defense stat.
