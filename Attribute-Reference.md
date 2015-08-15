@@ -188,6 +188,8 @@ Description of events in maps/ and npcs/
 
 **event.loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event; either a filename or an inline definition.
 
+**loot_count**, _min (integer), max (integer)_, Sets the minimum (and optionally, the maximum) amount of loot this event can drop. Overrides the global drop_max setting.
+
 **event.msg**, _string_, Adds a message to be displayed for the event.
 
 **event.shakycam**, _duration_, Makes the camera shake for this duration in 'ms' or 's'.
@@ -1567,6 +1569,8 @@ Description of enemies in enemies/
 **xp**, _integer_, XP awarded upon death.
 
 **loot**, _[currency:item (integer)], chance (integer), min (integer), max (integer)_, Possible loot that can be dropped on death.
+
+**loot_count**, _min (integer), max (integer)_, Sets the minimum (and optionally, the maximum) amount of loot this creature can drop. Overrides the global drop_max setting.
 
 **defeat_status**, _string_, Campaign status to set upon death.
 
