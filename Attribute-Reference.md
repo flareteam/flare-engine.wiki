@@ -114,7 +114,7 @@ Description of "type" in powers/effects.txt
 
 **speed**, Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
 
-**immunity**, Removes and prevents bleed, slow, stun, and immobilize. Magnitude is ignored.
+**immunity**, Removes and prevents bleed, slow, stun, HP/MP steal, and damage reflection. Magnitude is ignored.
 
 **stun**, Can't move or attack. Being attacked breaks stun.
 
@@ -184,7 +184,7 @@ Description of events in maps/ and npcs/
 
 **event.mapmod**, _[string,int,int,int],.._, Modify map tiles
 
-**event.soundfx**, _[soundfile(string),x(integer),y(integer)]_, Filename of a sound to play at an optional location
+**event.soundfx**, _[soundfile(string),x(integer),y(integer),loop(boolean)]_, Filename of a sound to play. Optionally, it can be played at a specific location and/or looped.
 
 **event.loot**, _[string,drop_chance([fixed:chance(integer)]),quantity_min(integer),quantity_max(integer)],..._, Add loot to the event; either a filename or an inline definition.
 
@@ -245,6 +245,8 @@ Description of events in maps/ and npcs/
 **event.repeat**, _boolean_, Allows the event to be triggered again.
 
 **event.save_game**, _boolean_, Saves the game when the event is triggered. The respawn position is set to where the player is standing.
+
+**event.book**, _string_, Opens a book by filename.
 
 
 
@@ -933,6 +935,22 @@ Description of menus/npc.txt
 **cancel_normal_color**, _r (integer), g (integer), b (integer)_, The normal color of the option to close the menu.
 
 **cancel_hilight_color**, _r (integer), g (integer), b (integer)_, The color of the option to close the menu when it's hovered over or selected.
+
+
+
+***
+#### MenuNumPicker
+Description of menus/num_picker.txt
+
+**label_title**, _label_, Position of the "Enter amount:" text.
+
+**confirm**, _x (integer), y (integer)_, Position of the "OK" button.
+
+**increase**, _x (integer), y (integer)_, Position of the button used to increase the value.
+
+**decrease**, _x (integer), y (integer)_, Position of the button used to decrease the value.
+
+**input**, _x (integer), y (integer)_, Position of the text input box.
 
 
 
@@ -1683,6 +1701,8 @@ Description of the base stats, aka $STATNAME
 **poise**, Reduced % chance of entering "hit" animation when damaged
 
 **reflect_chance**, Percentage chance to reflect missiles
+
+**return_damage**, Deals a percentage of the damage taken back to the attacker
 
 **hp_percent**, Base HP altered by percentage
 
