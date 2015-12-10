@@ -422,9 +422,11 @@ Description of cutscenes in cutscenes/
 #### GameStateLoad
 Description of menus/gameload.txt
 
-**action\_button**, _x (integer), y (integer)_, Position of the "New Game"/"Load Game" button.
+**button\_new**, _x (integer), y (integer)_, Position of the "New Game" button.
 
-**alternate\_button**, _x (integer), y (integer)_, Position of the "Delete Save" button.
+**button\_load**, _x (integer), y (integer)_, Position of the "Load Game" button.
+
+**button\_delete**, _x (integer), y (integer)_, Position of the "Delete Save" button.
 
 **portrait**, _x (integer), y (integer), w (integer), h (integer)_, Position and dimensions of the portrait image.
 
@@ -443,6 +445,8 @@ Description of menus/gameload.txt
 **loading\_label**, _label_, The label for the "Entering game world..."/"Loading saved game..." text.
 
 **sprite**, _x (integer), y (integer)_, Position for the avatar preview image in each slot
+
+**visible\_slots**, _integer_, The maximum numbers of visible save slots.
 
 
 
@@ -572,6 +576,8 @@ Description about the class and it usage, items/items.txt...
 
 **abs**, _[min (integer), max (integer)]_, Defines the item absorb value, if only min is specified the absorb value is fixed.
 
+**requires\_level**, _integer_, The hero's level must match or exceed this value in order to equip this item.
+
 **requires\_stat**, _[ [physical:mental:offense:defense], amount (integer) ]_, Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
 
 **requires\_class**, _string_, The hero's base class (engine/classes.txt) must match for this item to be equipped.
@@ -649,6 +655,8 @@ Description of engine/loot.txt
 **tooltip\_margin**, _integer_, Vertical offset of the loot tooltip from the loot itself.
 
 **autopickup\_currency**, _boolean_, Enable autopickup for currency
+
+**autopickup\_range**, _float_, Minimum distance the player must be from loot to trigger autopickup.
 
 **vendor\_ratio**, _integer_, Prices ratio for vendors
 
@@ -1146,6 +1154,10 @@ Description of NPCs in npcs/
 
 **status\_stock**, _status (string), item (integer), ..._, A list of items this vendor will have for sale if the required status is met.
 
+**random\_stock**, _[string,drop\_chance([fixed:chance(integer)]),quantity\_min(integer),quantity\_max(integer)],..._, Use a loot table to add random items to the stock; either a filename or an inline definition.
+
+**random\_stock\_count**, _min (integer), max (integer)_, Sets the minimum (and optionally, the maximum) amount of random items this npc can have.
+
 **vox\_intro**, _string_, Filename of a sound file to play when initially interacting with the NPC.
 
 
@@ -1327,6 +1339,8 @@ Description of powers/powers.txt
 ***
 #### QuestLog
 Description of quest files in quests/
+
+**name**, _string_, A displayed name for this quest.
 
 **quest.requires\_status**, _string_, Quest requires this campaign status
 
@@ -1562,6 +1576,8 @@ Description of engine/stats.txt and enemies in enemies/
 
 **speed**, _float_, Movement speed
 
+**cooldown**, _integer_, Cooldown between attacks in 'ms' or 's'.
+
 **$STATNAME**, _integer_, The starting value for this stat.
 
 **$STATNAME\_per\_level**, _integer_, The value for this stat added per level.
@@ -1621,8 +1637,6 @@ Description of enemies in enemies/
 **first\_defeat\_loot**, _integer_, Drops this item upon first death.
 
 **quest\_loot**, _[requires status (string), requires not status (string), item (integer)_, Drops this item when campaign status is met.
-
-**cooldown**, _integer_, Cooldown between attacks in 'ms' or 's'.
 
 **flying**, _boolean_, Creature can move over gaps/water.
 
