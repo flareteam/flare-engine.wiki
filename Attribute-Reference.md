@@ -114,7 +114,21 @@ Description of "type" in powers/effects.txt
 
 **speed**, Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
 
-**immunity**, Removes and prevents bleed, slow, stun, HP/MP steal, and damage reflection. Magnitude is ignored.
+**immunity**, Applies all immunity effects. Magnitude is ignored.
+
+**immunity\_damage**, Removes and prevents damage over time. Magnitude is ignored.
+
+**immunity\_slow**, Removes and prevents slow effects. Magnitude is ignored.
+
+**immunity\_stun**, Removes and prevents stun effects. Magnitude is ignored.
+
+**immunity\_hp\_steal**, Prevents HP stealing. Magnitude is ignored.
+
+**immunity\_mp\_steal**, Prevents MP stealing. Magnitude is ignored.
+
+**immunity\_knockback**, Removes and prevents knockback effects. Magnitude is ignored.
+
+**immunity\_damage\_reflect**, Prevents damage reflection. Magnitude is ignored.
 
 **stun**, Can't move or attack. Being attacked breaks stun.
 
@@ -275,6 +289,10 @@ Description of menus/config.txt
 **show\_target**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Show targeting animation" checkbox relative to the frame.
 
 **loot\_tooltips**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Always show loot labels" checkbox relative to the frame.
+
+**statbar\_labels**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Always show stat bar labels" checkbox relative to the frame.
+
+**auto\_equip**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Automatically equip items" checkbox relative to the frame.
 
 **activemods**, _label x (integer), label y (integer), x (integer), y (integer)_, Position of the "Active Mods" list box relative to the frame.
 
@@ -598,6 +616,8 @@ Description about the class and it usage, items/items.txt...
 
 **price**, _integer_, The amount of currency the item costs, if set to 0 the item cannot be sold.
 
+**price\_per\_level**, _integer_, Additional price for each player level above 1
+
 **price\_sell**, _integer_, The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor\_ratio.
 
 **max\_quantity**, _integer_, Max item count per stack.
@@ -607,6 +627,8 @@ Description about the class and it usage, items/items.txt...
 **stepfx**, _string_, Sound effect when walking, this applies only to armors.
 
 **disable\_slots**, _type (string), ..._, A comma separated list of equip slot types to disable when this item is equipped.
+
+**quest\_item**, _bool_, If true, this item is a quest item and can not be dropped, stashed, or sold.
 
 
 
@@ -1186,7 +1208,7 @@ Description of powers/powers.txt
 
 **id**, _integer_, Uniq identifier for the power definition.
 
-**type**, _[fixed:missile:repeater:spawn:transform]_, Defines the type of power definiton
+**type**, _[fixed:missile:repeater:spawn:transform:block]_, Defines the type of power definiton
 
 **name**, _string_, The name of the power
 
@@ -1194,7 +1216,9 @@ Description of powers/powers.txt
 
 **icon**, _string_, The icon to visually represent the power eg. in skill tree or action bar.
 
-**new\_state**, _string_, When power is used, hero or enemy will change to this state. Must be one of the states [block, instant, user defined]
+**new\_state**, _string_, When power is used, hero or enemy will change to this state. Must be one of the states [instant, user defined]
+
+**state\_duration**, _duration_, Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the last frame. Times shorter than the state animation length will have no effect.
 
 **face**, _bool_, Power will make hero or enemy to face the target location.
 
@@ -1228,11 +1252,15 @@ Description of powers/powers.txt
 
 **requires\_targeting**, _bool_, Power is only used when targeting using click-to-target.
 
+**requires\_spawns**, _integer_, The caster must have at least this many summoned creatures to use this power.
+
 **cooldown**, _duration_, Specify the duration for cooldown of the power in 'ms' or 's'.
 
 **animation**, _string_, The filename of the power animation.
 
-**soundfx**, _string_, Filename of a sound effect to play when use of power.
+**soundfx**, _string_, Filename of a sound effect to play when the power is used.
+
+**soundfx\_hit**, _string_, Filename of a sound effect to play when the power's hazard hits a valid target.
 
 **directional**, _bool_, The animation sprite sheet contains 8 directions, one per row.
 
@@ -1250,6 +1278,8 @@ Description of powers/powers.txt
 
 **complete\_animation**, _bool_, For hazards; Play the entire animation, even if the hazard has hit a target.
 
+**charge\_speed**, _float_, Moves the caster at this speed in the direction they are facing until the state animation is finished.
+
 **use\_hazard**, _bool_, Power uses hazard.
 
 **no\_attack**, _bool_, Hazard won't affect other entities.
@@ -1260,7 +1290,13 @@ Description of powers/powers.txt
 
 **starting\_pos**, _[source, target, melee]_, Start position for hazard
 
+**relative\_pos**, _bool_, Hazard will move relative to the caster's position.
+
 **multitarget**, _bool_, Allows a hazard power to hit more than one entity.
+
+**multihit**, _bool_, Allows a hazard power to hit the same entity more than once.
+
+**expire\_with\_caster**, _bool_, If true, hazard will disappear when the caster dies.
 
 **trait\_armor\_penetration**, _bool_, Ignores the target's Absorbtion stat
 
@@ -1270,7 +1306,7 @@ Description of powers/powers.txt
 
 **trait\_elemental**, _string_, Damage done is elemental. See engine/elements.txt
 
-**target\_range**, _float_, 
+**target\_range**, _float_, The distance from the caster that the power can be activated
 
 **hp\_steal**, _integer_, Percentage of damage to steal into HP
 
@@ -1320,7 +1356,7 @@ Description of powers/powers.txt
 
 **modifier\_accuracy**, _[multiply:add:absolute], integer_, Changes this power's accuracy.
 
-**modifier\_damage**, _[multiply:add:absolute], integer_, Changes this power's damage.
+**modifier\_damage**, _[multiply:add:absolute], min (integer), max (integer)_, Changes this power's damage. The "max" value is ignored, except in the case of "absolute" modifiers.
 
 **modifier\_critical**, _[multiply:add:absolute], integer_, Changes the chance that this power will land a critical hit.
 
@@ -1578,6 +1614,8 @@ Description of engine/stats.txt and enemies in enemies/
 
 **cooldown**, _integer_, Cooldown between attacks in 'ms' or 's'.
 
+**cooldown\_hit**, _duration_, Duration of cooldown after being hit in 'ms' or 's'.
+
 **$STATNAME**, _integer_, The starting value for this stat.
 
 **$STATNAME\_per\_level**, _integer_, The value for this stat added per level.
@@ -1651,8 +1689,6 @@ Description of enemies in enemies/
 **chance\_pursue**, _integer_, Percentage change that the creature will chase their target.
 
 **chance\_flee**, _integer_, Percentage chance that the creature will run away from their target.
-
-**cooldown\_hit**, _duration_, Duration of cooldown after being hit in 'ms' or 's'.
 
 **power**, _type (string), power id (integer), chance (integer)_, A power that has a chance of being triggered in a certain state. States may be any of: melee, ranged, beacon, on\_hit, on\_death, on\_half\_dead, on\_join\_combat, on\_debuff
 
