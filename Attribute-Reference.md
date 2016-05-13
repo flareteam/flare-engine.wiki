@@ -35,6 +35,8 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `color`, defined as: `int, int, int : Red, Green, Blue`
 
+`predefined_string`, same as a string, but uses a value defined elsewhere
+
 `alignment`, defined as: `["topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"]`
 
 `direction`, defined as: `["N", "NE", "E", "SE", "S", "SW", "W", "NW", int]`. If defined as an integer, the value must be between 0-7 inclusive.
@@ -85,7 +87,7 @@ Description of items/step\_sounds.txt
 #### Avatar: Hero layers
 Description of engine/hero\_layers.txt
 
-**layer** | `int, list(string) : Direction, Layer name(s)` | Defines the hero avatar sprite layer
+**layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the hero avatar sprite layer
 
 
 
@@ -125,7 +127,7 @@ Description of enemies in enemies/
 
 **rarity** | `["common", "uncommon", "rare"]` | Enemy rarity
 
-**categories** | `list(string)` | Comma separated list of enemy categories
+**categories** | `list(predefined_string)` | Comma separated list of enemy categories
 
 
 
@@ -155,7 +157,7 @@ Description of events in maps/ and npcs/
 
 **event.intramap** | `int, int : X, Y` | Jump to specific position within current map.
 
-**event.mapmod** | `list(string, int, int, int) : Layer, X, Y, Tile ID` | Modify map tiles
+**event.mapmod** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Modify map tiles
 
 **event.soundfx** | `filename, int, int, bool : Sound file, X, Y, loop` | Filename of a sound to play. Optionally, it can be played at a specific location and/or looped.
 
@@ -183,9 +185,9 @@ Description of events in maps/ and npcs/
 
 **event.requires\_not\_item** | `list(item_id)` | Event requires not having a specific item (not equipped)
 
-**event.requires\_class** | `string` | Event requires this base class
+**event.requires\_class** | `predefined_string` | Event requires this base class
 
-**event.requires\_not\_class** | `string` | Event requires not this base class
+**event.requires\_not\_class** | `predefined_string` | Event requires not this base class
 
 **event.set\_status** | `list(string)` | Sets specified statuses
 
@@ -205,7 +207,7 @@ Description of events in maps/ and npcs/
 
 **event.power** | `power_id` | Specify power coupled with event.
 
-**event.spawn** | `list(string, int, int) : Enemy category, X, Y` | Spawn an enemy from this category at location
+**event.spawn** | `list(predefined_string, int, int) : Enemy category, X, Y` | Spawn an enemy from this category at location
 
 **event.stash** | `bool` | If true, the Stash menu if opened.
 
@@ -409,8 +411,6 @@ Description of menus/gameload.txt
 
 **gameslot** | `rectangle` | Position and dimensions of the first game slot.
 
-**preview** | `rectangle` | Position and dimensions of the preview area in the first game slot. Only 'height' is used?
-
 **name** | `label` | The label for the hero's name. Position is relative to game slot position.
 
 **level** | `label` | The label for the hero's level. Position is relative to game slot position.
@@ -547,11 +547,11 @@ Description about the class and it usage, items/items.txt...
 
 **book** | `filename` | A book file to open when this item is activated.
 
-**quality** | `string` | Item quality matching an id in items/qualities.txt
+**quality** | `predefined_string` | Item quality matching an id in items/qualities.txt
 
-**item\_type** | `string` | Equipment slot matching an id in items/types.txt
+**item\_type** | `predefined_string` | Equipment slot matching an id in items/types.txt
 
-**equip\_flags** | `list(string)` | A comma separated list of flags to set when this item is equipped. See engine/equip\_flags.txt.
+**equip\_flags** | `list(predefined_string)` | A comma separated list of flags to set when this item is equipped. See engine/equip\_flags.txt.
 
 **dmg\_melee** | `int, int : Min, Max` | Defines the item melee damage, if only min is specified the melee damage is fixed.
 
@@ -565,9 +565,9 @@ Description about the class and it usage, items/items.txt...
 
 **requires\_stat** | `repeatable(["physical", "mental", "offense", "defense"], int) : Primary stat name, Value` | Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
 
-**requires\_class** | `string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
+**requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus** | `repeatable(string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example  bonus=hp, 50
+**bonus** | `repeatable(predefined_string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example  bonus=hp, 50
 
 **soundfx** | `filename` | Sound effect filename to play for the specific item.
 
@@ -591,9 +591,9 @@ Description about the class and it usage, items/items.txt...
 
 **pickup\_status** | `string` | Set a campaign status when item is picked up, this is used for quest items.
 
-**stepfx** | `string` | Sound effect when walking, this applies only to armors.
+**stepfx** | `predefined_string` | Sound effect when walking, this applies only to armors.
 
-**disable\_slots** | `list(string)` | A comma separated list of equip slot types to disable when this item is equipped.
+**disable\_slots** | `list(predefined_string)` | A comma separated list of equip slot types to disable when this item is equipped.
 
 **quest\_item** | `bool` | If true, this item is a quest item and can not be dropped, stashed, or sold.
 
@@ -671,7 +671,7 @@ Description of maps/
 
 **music** | `filename` | Filename of background music to use for map
 
-**location** | `int, int, int : X, Y, Direction` | Spawn point location in map
+**location** | `int, int, direction : X, Y, Direction` | Spawn point location in map
 
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
@@ -685,7 +685,7 @@ Description of maps/
 
 **enemygroup.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
-**enemygroup.category** | `string` | The category of enemies that will spawn in this group.
+**enemygroup.category** | `predefined_string` | The category of enemies that will spawn in this group.
 
 **enemygroup.level** | `int, int : Min, Max` | Defines the level range of enemies in group. If only one number is given, it's the exact level.
 
@@ -701,9 +701,9 @@ Description of maps/
 
 **enemygroup.wander\_radius** | `int` | The radius (in tiles) that an enemy will wander around randomly; negates waypoints
 
-**enemygroup.requires\_status** | `string` | Status required for loading enemies
+**enemygroup.requires\_status** | `list(string)` | Status required for loading enemies
 
-**enemygroup.requires\_not\_status** | `string` | Status required to be missing for loading enemies
+**enemygroup.requires\_not\_status** | `list(string)` | Status required to be missing for loading enemies
 
 **npc.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
@@ -875,9 +875,7 @@ Description of menus/inventory.txt
 
 **close** | `point` | Position of the close button.
 
-**equipment\_slot** | `repeatable(int, int, int, string) : X, Y, Size, Slot Type` | Position and item type of an equipment slot.
-
-**slot\_name** | `repeatable(string)` | The displayed name of the last defined equipment slot.
+**equipment\_slot** | `repeatable(int, int, string) : X, Y, Slot Type` | Position and item type of an equipment slot.
 
 **carried\_area** | `point` | Position of the first normal inventory slot.
 
@@ -1091,9 +1089,9 @@ Description of menus/talker.txt
 
 **portrait\_you** | `rectangle` | Position and dimensions of the player's portrait graphics.
 
-**font\_who** | `string` | Font style to use for the name of the currently talking person.
+**font\_who** | `predefined_string` | Font style to use for the name of the currently talking person.
 
-**font\_dialog** | `string` | Font style to use for the dialog text.
+**font\_dialog** | `predefined_string` | Font style to use for the dialog text.
 
 
 
@@ -1185,7 +1183,7 @@ Description of powers/powers.txt
 
 **power.icon** | `icon_id` | The icon to visually represent the power eg. in skill tree or action bar.
 
-**power.new\_state** | `string` | When power is used, hero or enemy will change to this state. Must be one of the states ["instant", user defined]
+**power.new\_state** | `predefined_string` | When power is used, hero or enemy will change to this state. Must be one of the states ["instant", user defined]
 
 **power.state\_duration** | `duration` | Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the last frame. Times shorter than the state animation length will have no effect.
 
@@ -1203,7 +1201,7 @@ Description of powers/powers.txt
 
 **power.meta\_power** | `bool` | If true, this power can not be used on it's own. Instead, it should be replaced via an item with a replace\_power entry.
 
-**power.requires\_flags** | `list(string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
+**power.requires\_flags** | `list(predefined_string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
 
 **power.requires\_mp** | `int` | Restrict power usage to a specified MP level.
 
@@ -1271,9 +1269,9 @@ Description of powers/powers.txt
 
 **power.trait\_avoidance\_ignore** | `bool` | Ignores the target's Avoidance stat
 
-**power.trait\_crits\_impaired** | `integer` | Increases critical hit percentage for slowed/immobile targets
+**power.trait\_crits\_impaired** | `int` | Increases critical hit percentage for slowed/immobile targets
 
-**power.trait\_elemental** | `string` | Damage done is elemental. See engine/elements.txt
+**power.trait\_elemental** | `predefined_string` | Damage done is elemental. See engine/elements.txt
 
 **power.target\_range** | `float` | The distance from the caster that the power can be activated
 
@@ -1305,23 +1303,23 @@ Description of powers/powers.txt
 
 **power.buff\_party\_power\_id** | `power_id` | Buffs a power id for all party members
 
-**power.post\_effect** | `string, int, duration : Effect ID, Magnitude, Duration` | Post effect. Duration is in 'ms' or 's'.
+**power.post\_effect** | `predefined_string, int, duration : Effect ID, Magnitude, Duration` | Post effect. Duration is in 'ms' or 's'.
 
 **power.post\_power** | `power_id` | Trigger a power if the hazard did damage.
 
 **power.wall\_power** | `power_id` | Trigger a power if the hazard hit a wall.
 
-**power.spawn\_type** | `string` | For non-transform powers, an enemy is spawned from this category. For transform powers, the caster will transform into a creature from this category.
+**power.spawn\_type** | `predefined_string` | For non-transform powers, an enemy is spawned from this category. For transform powers, the caster will transform into a creature from this category.
 
 **power.target\_neighbor** | `int` | Target is changed to an adjacent tile within a radius.
 
-**power.spawn\_limit** | `["fixed", "stat", "unlimited"], [int, string] : Mode, Value` | The maximum number of creatures that can be spawned and alive from this power. "fixed" takes an integer. "stat" takes a primary stat as a string (e.g. "physical").
+**power.spawn\_limit** | `["fixed", "stat", "unlimited"], [int, predefined_string] : Mode, Value` | The maximum number of creatures that can be spawned and alive from this power. "fixed" takes an integer. "stat" takes a primary stat as a string (e.g. "physical").
 
-**power.spawn\_limit** | `["default", "fixed", "stat", "level"], [int, string] : Mode, Value` | The level of spawned creatures. "fixed" and "level" take an integer. "stat" takes a primary stat as a string (e.g. "physical").
+**power.spawn\_limit** | `["default", "fixed", "stat", "level"], [int, predefined_string] : Mode, Value` | The level of spawned creatures. "fixed" and "level" take an integer. "stat" takes a primary stat as a string (e.g. "physical").
 
 **power.target\_party** | `bool` | Hazard will only affect party members.
 
-**power.target\_categories** | `list(string)` | Hazard will only affect enemies in these categories.
+**power.target\_categories** | `list(predefined_string)` | Hazard will only affect enemies in these categories.
 
 **power.modifier\_accuracy** | `["multiply", "add", "absolute"], int : Mode, Value` | Changes this power's accuracy.
 
@@ -1363,9 +1361,9 @@ Description of quest files in quests/
 
 **quest.requires\_not\_item** | `list(item_id)` | Quest requires not having a specific item (not equipped)
 
-**quest.requires\_class** | `string` | Quest requires this base class
+**quest.requires\_class** | `predefined_string` | Quest requires this base class
 
-**quest.requires\_not\_class** | `string` | Quest requires not this base class
+**quest.requires\_not\_class** | `predefined_string` | Quest requires not this base class
 
 **quest.quest\_text** | `string` | Text that gets displayed in the Quest log when this quest is active.
 
@@ -1377,7 +1375,7 @@ Description of engine/font\_settings.txt
 
 **font.id** | `string` | An identifier used to reference this font.
 
-**font.style** | `repeatable(["default", string], filename, int, bool) : Language, Font file, Point size, Blending` | Filename, point size, and blend mode of the font to use for this language. Language can be "default" or a 2-letter region code.
+**font.style** | `repeatable(["default", predefined_string], filename, int, bool) : Language, Font file, Point size, Blending` | Filename, point size, and blend mode of the font to use for this language. Language can be "default" or a 2-letter region code.
 
 **menu\_normal** | `color` | Basic menu text color. Recommended  white.
 
@@ -1605,17 +1603,17 @@ Description of engine/stats.txt and enemies in enemies/
 
 **stat** | `string, int : Stat name, Value` | The starting value for this stat.
 
-**stat\_per\_level** | `string, int : Stat name, Value` | The value for this stat added per level.
+**stat\_per\_level** | `predefined_string, int : Stat name, Value` | The value for this stat added per level.
 
-**stat\_per\_physical** | `string, int : Stat name, Value` | The value for this stat added per Physical.
+**stat\_per\_physical** | `predefined_string, int : Stat name, Value` | The value for this stat added per Physical.
 
-**stat\_per\_mental** | `string, int : Stat name, Value` | The value for this stat added per Mental.
+**stat\_per\_mental** | `predefined_string, int : Stat name, Value` | The value for this stat added per Mental.
 
-**stat\_per\_offense** | `string, int : Stat name, Value` | The value for this stat added per Offense.
+**stat\_per\_offense** | `predefined_string, int : Stat name, Value` | The value for this stat added per Offense.
 
-**stat\_per\_defense** | `string, int : Stat name, Value` | The value for this stat added per Defense.
+**stat\_per\_defense** | `predefined_string, int : Stat name, Value` | The value for this stat added per Defense.
 
-**vulnerable** | `string, int : Element, Value` | Percentage weakness to this element.
+**vulnerable** | `predefined_string, int : Element, Value` | Percentage weakness to this element.
 
 
 
@@ -1659,7 +1657,7 @@ Description of enemies in enemies/
 
 **convert\_status** | `string` | Campaign status to set upon being converted to a player ally.
 
-**first\_defeat\_loot** | `int` | Drops this item upon first death.
+**first\_defeat\_loot** | `item_id` | Drops this item upon first death.
 
 **quest\_loot** | `string, string, item_id : Required status, Required not status, Item` | Drops this item when campaign status is met.
 
