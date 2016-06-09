@@ -870,6 +870,22 @@ Description of menus/enemy.txt
 
 
 ***
+#### MenuExit
+Description of menus/exit.txt
+
+**title** | `label` | Position of the "Paused" text.
+
+**exit** | `point` | Position of the "Save and Exit" button.
+
+**continue** | `point` | Position of the "Continue" button.
+
+**music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
+
+**sound\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Sound Volume" slider relative to the frame.
+
+
+
+***
 #### MenuInventory
 Description of menus/inventory.txt
 
@@ -1808,6 +1824,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
