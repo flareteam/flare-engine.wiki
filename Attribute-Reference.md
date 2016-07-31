@@ -223,6 +223,8 @@ Description of events in maps/ and npcs/
 
 **event.book** | `filename` | Opens a book by filename.
 
+**event.script** | `filename` | Loads and executes an Event from a file.
+
 
 
 ***
@@ -246,8 +248,6 @@ Description of menus/config.txt
 **hardware\_cursor** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Hardware mouse cursor" checkbox relative to the frame.
 
 **dev\_mode** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Developer Mode" checkbox relative to the frame.
-
-**show\_target** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Show targeting animation" checkbox relative to the frame.
 
 **loot\_tooltips** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Always show loot labels" checkbox relative to the frame.
 
@@ -385,6 +385,8 @@ Description of cutscenes in cutscenes/
 
 **caption\_margins** | `float, float : X margin, Y margin` | Percentage-based margins for the caption text based on screen size
 
+**vscroll\_speed** | `float` | The speed at which elements will scroll in 'vscroll' scenes.
+
 **menu\_backgrounds** | `bool` | This cutscene will use a random fullscreen background image, like the title screen does
 
 **scene.caption** | `string` | A caption that will be shown.
@@ -394,6 +396,12 @@ Description of cutscenes in cutscenes/
 **scene.pause** | `duration` | Pause before next component in 'ms' or 's'.
 
 **scene.soundfx** | `filename` | Filename of a sound that will be played
+
+**vscroll.text** | `string` | A single, non-wrapping line of text.
+
+**vscroll.image** | `filename` | Filename of an image that will be shown.
+
+**vscroll.separator** | `int` | Places an invisible gap of a specified height between elements.
 
 
 
@@ -671,7 +679,7 @@ Description of maps/
 
 **music** | `filename` | Filename of background music to use for map
 
-**location** | `int, int, direction : X, Y, Direction` | Spawn point location in map
+**hero\_pos** | `point` | The player will spawn in this location if no point was previously given.
 
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
@@ -1149,11 +1157,17 @@ Description of NPCs in npcs/
 
 **gfx** | `filename` | Filename of an animation definition.
 
+**direction** | `direction` | The direction to use for this NPC's stance animation.
+
 **talker** | `bool` | Allows this NPC to be talked to.
 
 **portrait** | `filename` | Filename of a portrait image.
 
 **vendor** | `bool` | Allows this NPC to buy/sell items.
+
+**vendor\_requires\_status** | `list(string)` | The player must have these statuses in order to use this NPC as a vendor.
+
+**vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
 
 **constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale.
 
@@ -1343,8 +1357,6 @@ Description of powers/powers.txt
 
 **power.modifier\_critical** | `["multiply", "add", "absolute"], int : Mode, Value` | Changes the chance that this power will land a critical hit.
 
-**power.loot** | `list(loot)` | Give the player this loot when the power is used
-
 **power.target\_movement\_normal** | `bool` | Power can affect entities with normal movement (aka walking on ground)
 
 **power.target\_movement\_flying** | `bool` | Power can affect flying entities
@@ -1352,6 +1364,8 @@ Description of powers/powers.txt
 **power.target\_movement\_intangible** | `bool` | Power can affect intangible entities
 
 **power.walls\_block\_aoe** | `bool` | When true, prevents hazard aoe from hitting targets that are behind walls/pits.
+
+**power.script** | `["on_cast", "on_hit", "on_wall"], filename : Trigger, Filename` | Loads and executes a script file when the trigger is activated.
 
 
 
@@ -1597,6 +1611,8 @@ Description of engine/tooltips.txt
 
 **npc\_tooltip\_margin** | `int` | Vertical offset for NPC labels.
 
+**tooltip\_background\_border** | `int` | The pixel size of the border in "images/menus/tooltips.png".
+
 
 
 ***
@@ -1706,6 +1722,10 @@ Description of enemies in enemies/
 **suppress\_hp** | `bool` | Hides the enemy HP bar for this creature.
 
 **categories** | `list(string)` | Categories that this enemy belongs to.
+
+**flee\_duration** | `duration` | The minimum amount of time that this creature will flee. They may flee longer than the specified time.
+
+**flee\_cooldown** | `duration` | The amount of time this creature must wait before they can start fleeing again.
 
 
 
