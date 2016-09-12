@@ -137,7 +137,7 @@ Description of events in maps/ and npcs/
 
 **event.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
-**event.activate** | `["on_trigger", "on_load", "on_leave", "on_mapexit", "on_clear"]` | Set the state in which the event will be activated (map events only).
+**event.activate** | `["on_trigger", "on_load", "on_leave", "on_mapexit", "on_clear", "static"]` | Set the state in which the event will be activated (map events only).
 
 **event.location** | `rectangle` | Defines the location area for the event.
 
@@ -537,6 +537,8 @@ Description of engine/icons.txt
 
 **icon\_set** | `repeatable(icon_id, filename) : First ID, Image file` | Defines an icon graphics file to load, as well as the index of the first icon.
 
+**text\_offset** | `point` | A pixel offset from the top-left to place item quantity text on icons.
+
 
 
 ***
@@ -749,7 +751,7 @@ Description of menus/actionbar.txt
 #### MenuActiveEffects
 Description of menus/activeeffects.txt
 
-**orientation** | `bool` | True is vertical orientation; False is horizontal orientation.
+**vertical** | `bool` | True is vertical orientation; False is horizontal orientation.
 
 
 
@@ -1188,6 +1190,8 @@ Description of powers/effects.txt
 **effect.id** | `string` | Unique identifier for the effect definition.
 
 **effect.type** | `string` | Defines the type of effect
+
+**effect.name** | `string` | A displayed name that is shown when hovering the mouse over the effect icon.
 
 **effect.icon** | `icon_id` | The icon to visually represent the effect in the status area
 
@@ -1653,9 +1657,7 @@ Description of engine/stats.txt and enemies in enemies/
 #### StatBlock: Sound effects
 Description of heroes in engine/avatar/ and enemies in enemies/
 
-**sfx\_phys** | `filename` | Filename of sound effect for physical attack.
-
-**sfx\_ment** | `filename` | Filename of sound effect for mental attack.
+**sfx\_attack** | `predefined_string, filename : Animation name, Sound file` | Filename of sound effect for the specified attack animation.
 
 **sfx\_hit** | `filename` | Filename of sound effect for being hit.
 
