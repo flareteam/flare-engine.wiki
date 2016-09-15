@@ -1711,7 +1711,9 @@ Description of enemies in enemies/
 
 **melee\_range** | `float` | Minimum distance from target required to use melee powers.
 
-**threat\_range** | `float, float, float : Normal, Close, Far` | The first value is the radius of the area this creature will be able to start chasing the hero. The next two values are optional. The second value is the radius at which this creature will start moving to a safe distance. The third value is the radius at which this creature will stop pursuing their target.
+**threat\_range** | `float, float : Engage distance, Stop distance` | The first value is the radius of the area this creature will be able to start chasing the hero. The second, optional, value is the radius at which this creature will stop pursuing their target and defaults to double the first value.
+
+**flee\_range** | `float` | The radius at which this creature will start moving to a safe distance. Defaults to half of the threat\_range.
 
 **combat\_style** | `["default", "aggressive", "passive"]` | How the creature will enter combat. Default is within range of the hero; Aggressive is always in combat; Passive must be attacked to enter combat.
 
