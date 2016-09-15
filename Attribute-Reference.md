@@ -1515,21 +1515,15 @@ Description of engine/gameplay.txt
 #### Settings: Combat
 Description of engine/combat.txt
 
-**max\_absorb\_percent** | `int` | Maximum percentage of damage that can be absorbed.
+**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed.
 
-**max\_resist\_percent** | `int` | Maximum percentage of elemental damage that can be resisted.
+**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted.
 
-**max\_block\_percent** | `int` | Maximum percentage of damage that can be blocked.
+**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be blocked.
 
-**max\_avoidance\_percent** | `int` | Maximum percentage chance that hazards can be avoided.
+**avoidance\_percent** | `int, int : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
 
-**min\_absorb\_percent** | `int` | Minimum percentage of damage that can be absorbed.
-
-**min\_resist\_percent** | `int` | Minimum percentage of elemental damage that can be resisted.
-
-**min\_block\_percent** | `int` | Minimum percentage of damage that can be blocked.
-
-**min\_avoidance\_percent** | `int` | Minimum percentage chance that hazards can be avoided.
+**miss\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
 
 
 
@@ -1651,6 +1645,8 @@ Description of engine/stats.txt and enemies in enemies/
 
 **vulnerable** | `predefined_string, int : Element, Value` | Percentage weakness to this element.
 
+**power\_filter** | `list(power_id)` | Only these powers are allowed to hit this entity.
+
 
 
 ***
@@ -1715,7 +1711,7 @@ Description of enemies in enemies/
 
 **melee\_range** | `float` | Minimum distance from target required to use melee powers.
 
-**threat\_range** | `float` | Radius of the area this creature will be able to start chasing the hero.
+**threat\_range** | `float, float, float : Normal, Close, Far` | The first value is the radius of the area this creature will be able to start chasing the hero. The next two values are optional. The second value is the radius at which this creature will start moving to a safe distance. The third value is the radius at which this creature will stop pursuing their target.
 
 **combat\_style** | `["default", "aggressive", "passive"]` | How the creature will enter combat. Default is within range of the hero; Aggressive is always in combat; Passive must be attacked to enter combat.
 
