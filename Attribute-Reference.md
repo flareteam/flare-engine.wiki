@@ -1525,6 +1525,10 @@ Description of engine/combat.txt
 
 **miss\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
 
+**crit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a critical hit occurs.
+
+**overhit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
+
 
 
 ***
