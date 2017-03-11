@@ -433,6 +433,8 @@ Description of menus/gameload.txt
 
 **visible\_slots** | `int` | The maximum numbers of visible save slots.
 
+**text\_trim\_boundary** | `int` | The position of the right-side boundary where text will be shortened with an ellipsis. Position is relative to game slot position.
+
 
 
 ***
@@ -485,7 +487,7 @@ Description of engine/titles.txt
 
 **title.requires\_not\_status** | `string` | Requires not status.
 
-**title.primary\_stat** | `["physical", "mental", "offense", "defense", "physoff", "physment", "physdef", "mentoff", "offdef", "mentdef"]` | Required primary stat.
+**title.primary\_stat** | `predefined_string, predefined_string : Primary stat, Lesser primary stat` | Required primary stat(s). The lesser stat is optional.
 
 
 
@@ -573,7 +575,7 @@ Description about the class and it usage, items/items.txt...
 
 **requires\_level** | `int` | The hero's level must match or exceed this value in order to equip this item.
 
-**requires\_stat** | `repeatable(["physical", "mental", "offense", "defense"], int) : Primary stat name, Value` | Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
+**requires\_stat** | `repeatable(predefined_string, int) : Primary stat name, Value` | Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
 
 **requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
@@ -783,13 +785,7 @@ Description of menus/character.txt
 
 **label\_title** | `label` | Position of the "Character" text.
 
-**upgrade\_physical** | `point` | Position of the button used to add a stat point to Physical.
-
-**upgrade\_mental** | `point` | Position of the button used to add a stat point to Mental.
-
-**upgrade\_offense** | `point` | Position of the button used to add a stat point to Offense.
-
-**upgrade\_defense** | `point` | Position of the button used to add a stat point to Defense.
+**upgrade\_primary** | `predefined_string, point : Primary stat name, Button position` | Position of the button used to add a stat point to this primary stat.
 
 **statlist** | `point` | Position of the scrollbox containing non-primary stats.
 
@@ -801,35 +797,15 @@ Description of menus/character.txt
 
 **label\_level** | `label` | Position of the "Level" text.
 
-**label\_physical** | `label` | Position of the "Physical" text.
-
-**label\_mental** | `label` | Position of the "Mental" text.
-
-**label\_offense** | `label` | Position of the "Offense" text.
-
-**label\_defense** | `label` | Position of the "Defense" text.
+**label\_primary** | `predefined_string, label : Primary stat name, Text positioning` | Position of the text label for this primary stat.
 
 **name** | `rectangle` | Position of the player's name and dimensions of the tooltip hotspot.
 
 **level** | `rectangle` | Position of the player's level and dimensions of the tooltip hotspot.
 
-**physical** | `rectangle` | Position of the player's physical stat and dimensions of the tooltip hotspot.
-
-**mental** | `rectangle` | Position of the player's mental stat and dimensions of the tooltip hotspot.
-
-**offense** | `rectangle` | Position of the player's offense stat and dimensions of the tooltip hotspot.
-
-**defense** | `rectangle` | Position of the player's defense stat and dimensions of the tooltip hotspot.
+**primary** | `predefined_string, rectangle : Primary stat name, Hotspot position` | Position of this primary stat value display and dimensions of its tooltip hotspot.
 
 **unspent** | `label` | Position of the label showing the number of unspent stat points.
-
-**show\_upgrade\_physical** | `bool` | Hide the Physical upgrade button if set to false.
-
-**show\_upgrade\_mental** | `bool` | Hide the Mental upgrade button if set to false.
-
-**show\_upgrade\_offense** | `bool` | Hide the Offense upgrade button if set to false.
-
-**show\_upgrade\_defense** | `bool` | Hide the Defense upgrade button if set to false.
 
 **show\_resists** | `bool` | Hide the elemental "Resistance" stats in the statlist if set to false.
 
@@ -1005,21 +981,7 @@ Description of powers/trees/
 
 **power.position** | `point` | Position of this power icon; relative to MenuPowers "pos".
 
-**power.requires\_physoff** | `int` | Power requires Physical and Offense stat of this value.
-
-**power.requires\_physdef** | `int` | Power requires Physical and Defense stat of this value.
-
-**power.requires\_mentoff** | `int` | Power requires Mental and Offense stat of this value.
-
-**power.requires\_mentdef** | `int` | Power requires Mental and Defense stat of this value.
-
-**power.requires\_defense** | `int` | Power requires Defense stat of this value.
-
-**power.requires\_offense** | `int` | Power requires Offense stat of this value.
-
-**power.requires\_physical** | `int` | Power requires Physical stat of this value.
-
-**power.requires\_mental** | `int` | Power requires Mental stat of this value.
+**power.requires\_primary** | `predefined_string, int : Primary stat name, Required value` | Power requires this primary stat to be at least the specificed value.
 
 **power.requires\_point** | `bool` | Power requires a power point to unlock.
 
@@ -1035,21 +997,7 @@ Description of powers/trees/
 
 **upgrade.id** | `int` | A power id from powers/powers.txt for this upgrade.
 
-**upgrade.requires\_physoff** | `int` | Upgrade requires Physical and Offense stat of this value.
-
-**upgrade.requires\_physdef** | `int` | Upgrade requires Physical and Defense stat of this value.
-
-**upgrade.requires\_mentoff** | `int` | Upgrade requires Mental and Offense stat of this value.
-
-**upgrade.requires\_mentdef** | `int` | Upgrade requires Mental and Defense stat of this value.
-
-**upgrade.requires\_defense** | `int` | Upgrade requires Defense stat of this value.
-
-**upgrade.requires\_offense** | `int` | Upgrade requires Offense stat of this value.
-
-**upgrade.requires\_physical** | `int` | Upgrade requires Physical stat of this value.
-
-**upgrade.requires\_mental** | `int` | Upgrade requires Mental stat of this value.
+**upgrade.requires\_primary** | `predefined_string, int : Primary stat name, Required value` | Upgrade requires this primary stat to be at least the specificed value.
 
 **upgrade.requires\_point** | `bool` | Upgrade requires a power point to unlock.
 
@@ -1155,6 +1103,12 @@ Description of NPCs in npcs/
 
 **dialog.allow\_movement** | `bool` | Restrict the player's mvoement during dialog.
 
+**dialog.portrait\_him** | `repeatable(filename)` | Filename of a portrait to display for the NPC during this dialog.
+
+**dialog.portrait\_her** | `repeatable(filename)` | Filename of a portrait to display for the NPC during this dialog.
+
+**dialog.portrait\_you** | `repeatable(filename)` | Filename of a portrait to display for the player during this dialog.
+
 **name** | `string` | NPC's name.
 
 **gfx** | `filename` | Filename of an animation definition.
@@ -1163,7 +1117,7 @@ Description of NPCs in npcs/
 
 **talker** | `bool` | Allows this NPC to be talked to.
 
-**portrait** | `filename` | Filename of a portrait image.
+**portrait** | `filename` | Filename of the default portrait image.
 
 **vendor** | `bool` | Allows this NPC to buy/sell items.
 
@@ -1298,6 +1252,8 @@ Description of powers/powers.txt
 **power.multihit** | `bool` | Allows a hazard power to hit the same entity more than once.
 
 **power.expire\_with\_caster** | `bool` | If true, hazard will disappear when the caster dies.
+
+**power.ignore\_zero\_damage** | `bool` | If true, hazard can still hit the player when damage is 0, triggering post\_power and post\_effects.
 
 **power.trait\_armor\_penetration** | `bool` | Ignores the target's Absorbtion stat
 
@@ -1552,6 +1508,16 @@ Description of engine/equip\_flags.txt
 
 
 ***
+#### Settings: Primary Stats
+Description of engine/primary\_stats.txt
+
+**stat.id** | `string` | An identifier for this primary stat.
+
+**stat.name** | `string` | The displayed name of this primary stat.
+
+
+
+***
 #### Settings: Classes
 Description of engine/classes.txt
 
@@ -1565,13 +1531,7 @@ Description of engine/classes.txt
 
 **carried** | `list(item_id)` | A list of items that are placed in the normal inventorty when starting with this class.
 
-**physical** | `int` | Class starts with this physical stat.
-
-**mental** | `int` | Class starts with this mental stat.
-
-**offense** | `int` | Class starts with this offense stat.
-
-**defense** | `int` | Class starts with this defense stat.
+**primary** | `predefined_string, int : Primary stat name, Default value` | Class starts with this value for the specified stat.
 
 **actionbar** | `list(power_id)` | A list of powers to place in the action bar for the class.
 
@@ -1639,13 +1599,7 @@ Description of engine/stats.txt and enemies in enemies/
 
 **stat\_per\_level** | `predefined_string, int : Stat name, Value` | The value for this stat added per level.
 
-**stat\_per\_physical** | `predefined_string, int : Stat name, Value` | The value for this stat added per Physical.
-
-**stat\_per\_mental** | `predefined_string, int : Stat name, Value` | The value for this stat added per Mental.
-
-**stat\_per\_offense** | `predefined_string, int : Stat name, Value` | The value for this stat added per Offense.
-
-**stat\_per\_defense** | `predefined_string, int : Stat name, Value` | The value for this stat added per Defense.
+**stat\_per\_primary** | `predefined_string, predefined_string, int : Primary Stat, Stat name, Value` | The value for this stat added for every point allocated to this primary stat.
 
 **vulnerable** | `predefined_string, int : Element, Value` | Percentage weakness to this element.
 
@@ -1791,6 +1745,8 @@ Below are some strings that are used in various attributes.
 #### EffectManager
 Description of "type" in powers/effects.txt
 
+**death\_sentence** | Causes sudden death at the end of the effect duration.
+
 **damage** | Damage per second
 
 **damage\_percent** | Damage per second (percentage of max HP)
@@ -1821,6 +1777,8 @@ Description of "type" in powers/effects.txt
 
 **immunity\_damage\_reflect** | Prevents damage reflection. Magnitude is ignored.
 
+**immunity\_stat\_debuff** | Prevents stat value altering effects that have a magnitude less than 0. Magnitude is ignored.
+
 **stun** | Can't move or attack. Being attacked breaks stun.
 
 **revive** | Revives the player. Typically attached to a power that triggers when the player dies.
@@ -1831,23 +1789,17 @@ Description of "type" in powers/effects.txt
 
 **knockback** | Pushes the target away from the source caster. Speed is the given value divided by the framerate cap.
 
-**offense** | Increase Offense stat.
-
-**defense** | Increase Defense stat.
-
-**physical** | Increase Physical stat.
-
-**mental** | Increase Mental stat.
-
 **${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, dmg\_melee\_min, xp\_gain
 
 **${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
 
-**death\_sentence** | Causes sudden death at the end of the effect duration.
+**${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
 
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
