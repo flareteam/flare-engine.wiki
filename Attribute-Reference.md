@@ -155,6 +155,8 @@ Description of events in maps/ and npcs/
 
 **event.intermap** | `filename, int, int : Map file, X, Y` | Jump to specific map at location specified.
 
+**event.intermap\_random** | `filename` | Pick a random map from a map list file and teleport to it.
+
 **event.intramap** | `int, int : X, Y` | Jump to specific position within current map.
 
 **event.mapmod** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Modify map tiles
@@ -224,6 +226,14 @@ Description of events in maps/ and npcs/
 **event.book** | `filename` | Opens a book by filename.
 
 **event.script** | `filename` | Loads and executes an Event from a file.
+
+
+
+***
+#### EventManager: Random Map List
+Description of maps/random/lists/
+
+**map** | `filename, int, int : Map file, X, Y` | Adds a map and optional spawn position to the random list of maps to teleport to.
 
 
 
@@ -1798,6 +1808,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
