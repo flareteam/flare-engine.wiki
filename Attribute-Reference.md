@@ -227,6 +227,8 @@ Description of events in maps/ and npcs/
 
 **event.script** | `filename` | Loads and executes an Event from a file.
 
+**event.chance\_exec** | `int` | Percentage chance that this event will execute when triggered.
+
 
 
 ***
@@ -436,6 +438,8 @@ Description of menus/gameload.txt
 **class** | `label` | The label for the hero's class. Position is relative to game slot position.
 
 **map** | `label` | The label for the hero's current location. Position is relative to game slot position.
+
+**slot\_number** | `label` | The label for the save slot index. Position is relative to game slot position.
 
 **loading\_label** | `label` | The label for the "Entering game world..."/"Loading saved game..." text.
 
@@ -1377,6 +1381,12 @@ Description of engine/font\_settings.txt
 
 **font.style** | `repeatable(["default", predefined_string], filename, int, bool) : Language, Font file, Point size, Blending` | Filename, point size, and blend mode of the font to use for this language. Language can be "default" or a 2-letter region code.
 
+
+
+***
+#### SDLFontEngine: Font colors
+Description of engine/font\_colors.txt
+
 **menu\_normal** | `color` | Basic menu text color. Recommended  white.
 
 **menu\_bonus** | `color` | Positive menu text color. Recommended  green.
@@ -1463,7 +1473,7 @@ Description of engine/resolutions.txt
 
 **required\_height** | `int` | Minimum window/screen resolution height.
 
-**virtual\_height** | `int` | The height (in pixels) of the game's actual rendering area. The width will be resized to match the window's aspect ration, and everything will be scaled up to fill the window.
+**virtual\_height** | `list(int)` | A list of heights (in pixels) that the game can use for its actual rendering area. The virtual height chosen is based on the current window height. The width will be resized to match the window's aspect ratio, and everything will be scaled up to fill the window.
 
 **ignore\_texture\_filter** | `bool` | If true, this ignores the "Texture Filtering" video setting and uses only nearest-neighbor scaling. This is good for games that use pixel art assets.
 
@@ -1808,6 +1818,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
