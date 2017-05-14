@@ -1167,6 +1167,8 @@ Description of powers/effects.txt
 
 **effect.can\_stack** | `bool` | Allows multiple instances of this effect
 
+**effect.group\_stack** | `bool` | For effects that can stack, setting this to true will combine those effects into a single status icon.
+
 **effect.render\_above** | `bool` | Effect is rendered above
 
 
