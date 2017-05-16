@@ -243,6 +243,12 @@ Description of maps/random/lists/
 #### GameStateConfigBase
 Description of menus/config.txt
 
+**button\_ok** | `int, int, alignment : X, Y, Alignment` | Position of the "OK" button.
+
+**button\_defaults** | `int, int, alignment : X, Y, Alignment` | Position of the "Defaults" button.
+
+**button\_cancel** | `int, int, alignment : X, Y, Alignment` | Position of the "Cancel" button.
+
 **listbox\_scrollbar\_offset** | `int` | Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
 
 **music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
@@ -421,11 +427,13 @@ Description of cutscenes in cutscenes/
 #### GameStateLoad
 Description of menus/gameload.txt
 
-**button\_new** | `point` | Position of the "New Game" button.
+**button\_new** | `int, int, alignment : X, Y, Alignment` | Position of the "New Game" button.
 
-**button\_load** | `point` | Position of the "Load Game" button.
+**button\_load** | `int, int, alignment : X, Y, Alignment` | Position of the "Load Game" button.
 
-**button\_delete** | `point` | Position of the "Delete Save" button.
+**button\_delete** | `int, int, alignment : X, Y, Alignment` | Position of the "Delete Save" button.
+
+**button\_exit** | `int, int, alignment : X, Y, Alignment` | Position of the "Exit to Title" button.
 
 **portrait** | `rectangle` | Position and dimensions of the portrait image.
 
@@ -455,13 +463,17 @@ Description of menus/gameload.txt
 #### GameStateNew: Layout
 Description of menus/gamenew.txt
 
-**button\_prev** | `point` | Position of button to choose the previous preset hero.
+**button\_prev** | `int, int, alignment : X, Y, Alignment` | Position of button to choose the previous preset hero.
 
-**button\_next** | `point` | Position of button to choose the next preset hero.
+**button\_next** | `int, int, alignment : X, Y, Alignment` | Position of button to choose the next preset hero.
 
-**button\_permadeath** | `point` | Position of checkbox for toggling permadeath.
+**button\_exit** | `int, int, alignment : X, Y, Alignment` | Position of "Cancel" button.
 
-**name\_input** | `point` | Position of the hero name textbox.
+**button\_create** | `int, int, alignment : X, Y, Alignment` | Position of "Create" button.
+
+**button\_permadeath** | `int, int, alignment : X, Y, Alignment` | Position of checkbox for toggling permadeath.
+
+**name\_input** | `int, int, alignment : X, Y, Alignment` | Position of the hero name textbox.
 
 **portrait\_label** | `label` | Label for the "Choose a Portrait" text.
 
@@ -473,7 +485,7 @@ Description of menus/gamenew.txt
 
 **portrait** | `rectangle` | Position and dimensions of the portrait image.
 
-**class\_list** | `point` | Position of the class list.
+**class\_list** | `int, int, alignment : X, Y, Alignment` | Position of the class list.
 
 **show\_classlist** | `bool` | Allows hiding the class list.
 
@@ -1166,6 +1178,8 @@ Description of powers/effects.txt
 **effect.animation** | `filename` | The filename of effect animation.
 
 **effect.can\_stack** | `bool` | Allows multiple instances of this effect
+
+**effect.max\_stacks** | `int` | Maximum allowed instances of this effect, -1 for no limits
 
 **effect.group\_stack** | `bool` | For effects that can stack, setting this to true will combine those effects into a single status icon.
 
