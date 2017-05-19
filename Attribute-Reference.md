@@ -1335,7 +1335,7 @@ Description of powers/powers.txt
 
 **power.spawn\_limit** | `["fixed", "stat", "unlimited"], [int, predefined_string] : Mode, Value` | The maximum number of creatures that can be spawned and alive from this power. "fixed" takes an integer. "stat" takes a primary stat as a string (e.g. "physical").
 
-**power.spawn\_limit** | `["default", "fixed", "stat", "level"], [int, predefined_string] : Mode, Value` | The level of spawned creatures. "fixed" and "level" take an integer. "stat" takes a primary stat as a string (e.g. "physical").
+**power.spawn\_level** | `["default", "fixed", "stat", "level"], [int, predefined_string] : Mode, Value` | The level of spawned creatures. "fixed" and "level" take an integer. "stat" takes a primary stat as a string (e.g. "physical").
 
 **power.target\_party** | `bool` | Hazard will only affect party members.
 
