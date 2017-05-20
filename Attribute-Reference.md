@@ -55,21 +55,23 @@ Description of animations in animations/
 
 **image** | `filename` | Filename of sprite-sheet image.
 
-**position** | `int` | Number of frames to the right to use as the first frame. Unpacked animations only.
-
-**frames** | `int` | The total number of frames
-
-**duration** | `duration` | The duration of the entire animation in 'ms' or 's'.
-
-**type** | `["play_once", "back_forth", "looped"]` | How to loop (or not loop) this animation.
-
 **render\_size** | `int, int : Width, Height` | Width and height of animation.
 
 **render\_offset** | `int, int : X offset, Y offset` | Render x/y offset.
 
-**active\_frame** | `[list(int), "all"]` | A list of frames marked as "active". Also, "all" can be used to mark all frames as active.
+**blend\_mode** | `["normal", "add"]` | The type of blending used when rendering this animation.
 
-**frame** | `int, int, int, int, int, int, int, int : Index, Direction, X, Y, Width, Height, X offset, Y offset` | A single frame of a compressed animation.
+**animation.position** | `int` | Number of frames to the right to use as the first frame. Unpacked animations only.
+
+**animation.frames** | `int` | The total number of frames
+
+**animation.duration** | `duration` | The duration of the entire animation in 'ms' or 's'.
+
+**animation.type** | `["play_once", "back_forth", "looped"]` | How to loop (or not loop) this animation.
+
+**animation.active\_frame** | `[list(int), "all"]` | A list of frames marked as "active". Also, "all" can be used to mark all frames as active.
+
+**animation.frame** | `int, int, int, int, int, int, int, int : Index, Direction, X, Y, Width, Height, X offset, Y offset` | A single frame of a compressed animation.
 
 
 
@@ -1184,6 +1186,10 @@ Description of powers/effects.txt
 **effect.group\_stack** | `bool` | For effects that can stack, setting this to true will combine those effects into a single status icon.
 
 **effect.render\_above** | `bool` | Effect is rendered above
+
+**color\_mod** | `color` | Changes the color of the afflicted entity.
+
+**alpha\_mod** | `int` | Changes the alpha of the afflicted entity.
 
 
 
