@@ -1363,6 +1363,10 @@ Description of powers/powers.txt
 
 **power.script** | `["on_cast", "on_hit", "on_wall"], filename : Trigger, Filename` | Loads and executes a script file when the trigger is activated.
 
+**power.remove\_effect** | `repeatable(predefined_string, int) : Effect ID, Number of Effect instances` | Removes a number of instances of a specific Effect ID. Omitting the number of instances, or setting it to zero, will remove all instances/stacks.
+
+**power.replace\_by\_effect** | `int, predefined_string, int : Power ID, Effect ID, Number of Effect instances` | If the caster has at least the number of instances of the Effect ID, the defined Power ID will be cast instead.
+
 
 
 ***
