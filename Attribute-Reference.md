@@ -1211,6 +1211,8 @@ Description of powers/powers.txt
 
 **power.state\_duration** | `duration` | Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the last frame. Times shorter than the state animation length will have no effect.
 
+**prevent\_interrupt** | `bool` | Prevents the caster from being interrupted by a hit when casting this power.
+
 **power.face** | `bool` | Power will make hero or enemy to face the target location.
 
 **power.source\_type** | `["hero", "neutral", "enemy"]` | Determines which entities the power can effect.
@@ -1334,6 +1336,8 @@ Description of powers/powers.txt
 **power.post\_power** | `power_id` | Trigger a power if the hazard did damage.
 
 **power.wall\_power** | `power_id` | Trigger a power if the hazard hit a wall.
+
+**power.wall\_reflect** | `bool` | Moving power will bounce off walls and keep going
 
 **power.spawn\_type** | `predefined_string` | For non-transform powers, an enemy is spawned from this category. For transform powers, the caster will transform into a creature from this category.
 
