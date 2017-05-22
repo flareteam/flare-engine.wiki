@@ -1187,9 +1187,11 @@ Description of powers/effects.txt
 
 **effect.render\_above** | `bool` | Effect is rendered above
 
-**color\_mod** | `color` | Changes the color of the afflicted entity.
+**effect.color\_mod** | `color` | Changes the color of the afflicted entity.
 
-**alpha\_mod** | `int` | Changes the alpha of the afflicted entity.
+**effect.alpha\_mod** | `int` | Changes the alpha of the afflicted entity.
+
+**effect.attack\_speed\_anim** | `string` | If the type of Effect is attack\_speed, this defines the attack animation that will have its speed changed.
 
 
 
@@ -1272,6 +1274,8 @@ Description of powers/powers.txt
 **power.complete\_animation** | `bool` | For hazards; Play the entire animation, even if the hazard has hit a target.
 
 **power.charge\_speed** | `float` | Moves the caster at this speed in the direction they are facing until the state animation is finished.
+
+**power.attack\_speed** | `int` | Changes attack animation speed for this Power. A value of 100 is 100% speed (aka normal speed).
 
 **power.use\_hazard** | `bool` | Power uses hazard.
 
@@ -1810,6 +1814,8 @@ Description of "type" in powers/effects.txt
 **mpot\_percent** | MP restored per second (percentage of max MP)
 
 **speed** | Changes movement speed. A magnitude of 100 is 100% speed (aka normal speed).
+
+**attack\_speed** | Changes attack speed. A magnitude of 100 is 100% speed (aka normal speed).
 
 **immunity** | Applies all immunity effects. Magnitude is ignored.
 
