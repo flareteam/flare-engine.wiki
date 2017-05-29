@@ -761,11 +761,11 @@ Description of maps/
 #### MenuActionBar
 Description of menus/actionbar.txt
 
-**slot** | `repeatable(int, int, int) : Index, X, Y` | Index (max 10) and position for power slot.
+**slot** | `repeatable(int, int, int, bool) : Index, X, Y, Locked` | Index (max 10) and position for power slot. If a slot is locked, its Power can't be changed by the player.
 
-**slot\_M1** | `point` | Position for the primary action slot.
+**slot\_M1** | `point, bool : Position, Locked` | Position for the primary action slot. If the slot is locked, its Power can't be changed by the player.
 
-**slot\_M2** | `point` | Position for the secondary action slot.
+**slot\_M2** | `point, bool : Position Locked` | Position for the secondary action slot. If the slot is locked, its Power can't be changed by the player.
 
 **char\_menu** | `point` | Position for the Character menu button.
 
@@ -1337,9 +1337,9 @@ Description of powers/powers.txt
 
 **power.post\_effect** | `predefined_string, int, duration : Effect ID, Magnitude, Duration` | Post effect. Duration is in 'ms' or 's'.
 
-**power.post\_power** | `power_id` | Trigger a power if the hazard did damage.
+**power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage.
 
-**power.wall\_power** | `power_id` | Trigger a power if the hazard hit a wall.
+**power.wall\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard hit a wall.
 
 **power.wall\_reflect** | `bool` | Moving power will bounce off walls and keep going
 
