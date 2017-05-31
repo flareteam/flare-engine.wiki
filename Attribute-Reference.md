@@ -1335,7 +1335,7 @@ Description of powers/powers.txt
 
 **power.buff\_party\_power\_id** | `power_id` | Buffs a power id for all party members
 
-**power.post\_effect** | `predefined_string, int, duration : Effect ID, Magnitude, Duration` | Post effect. Duration is in 'ms' or 's'.
+**power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect. Duration is in 'ms' or 's'.
 
 **power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage.
 
@@ -1374,6 +1374,8 @@ Description of powers/powers.txt
 **power.remove\_effect** | `repeatable(predefined_string, int) : Effect ID, Number of Effect instances` | Removes a number of instances of a specific Effect ID. Omitting the number of instances, or setting it to zero, will remove all instances/stacks.
 
 **power.replace\_by\_effect** | `int, predefined_string, int : Power ID, Effect ID, Number of Effect instances` | If the caster has at least the number of instances of the Effect ID, the defined Power ID will be cast instead.
+
+**power.requires\_corpse** | `["consume", bool]` | If true, a corpse must be targeted for this power to be used. If "consume", then the corpse is also consumed on Power use.
 
 
 
