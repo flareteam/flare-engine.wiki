@@ -1263,7 +1263,7 @@ Description of powers/powers.txt
 
 **power.visual\_option** | `int` | The animation sprite sheet containers rows of similar effects, use a specific option.
 
-**power.aim\_assist** | `bool` | Power is aim assisted.
+**power.aim\_assist** | `bool` | If true, power targeting will be offset vertically by the number of pixels set with "aim\_assist" in engine/misc.txt.
 
 **power.speed** | `float` | The speed of missile hazard, the unit is defined as map units per frame.
 
