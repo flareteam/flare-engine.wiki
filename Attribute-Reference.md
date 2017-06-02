@@ -1377,6 +1377,8 @@ Description of powers/powers.txt
 
 **power.requires\_corpse** | `["consume", bool]` | If true, a corpse must be targeted for this power to be used. If "consume", then the corpse is also consumed on Power use.
 
+**power.target\_nearest** | `float` | Will automatically target the nearest enemy within the specified range.
+
 
 
 ***
