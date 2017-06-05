@@ -1333,7 +1333,7 @@ Description of powers/powers.txt
 
 **power.buff\_party** | `bool` | Power is cast upon party members
 
-**power.buff\_party\_power\_id** | `power_id` | Buffs a power id for all party members
+**power.buff\_party\_power\_id** | `power_id` | Only party members that were spawned with this power ID are affected by "buff\_party=true". Setting this to 0 will affect all party members.
 
 **power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect. Duration is in 'ms' or 's'.
 
