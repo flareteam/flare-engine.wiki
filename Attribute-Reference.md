@@ -61,6 +61,10 @@ Description of animations in animations/
 
 **blend\_mode** | `["normal", "add"]` | The type of blending used when rendering this animation.
 
+**alpha\_mod** | `int` | Changes the default alpha of this animation. 255 is fully opaque.
+
+**color\_mod** | `color` | Changes the default color mod of this animation. "255,255,255" is no color mod.
+
 **animation.position** | `int` | Number of frames to the right to use as the first frame. Unpacked animations only.
 
 **animation.frames** | `int` | The total number of frames
