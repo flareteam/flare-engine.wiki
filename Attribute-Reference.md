@@ -1265,7 +1265,7 @@ Description of powers/powers.txt
 
 **power.visual\_random** | `int` | The animation sprite sheet contains rows of random options
 
-**power.visual\_option** | `int` | The animation sprite sheet containers rows of similar effects, use a specific option.
+**power.visual\_option** | `int` | The animation sprite sheet containers rows of similar effects, use a specific option. If using visual\_random, this serves as an offset for the lowest random index.
 
 **power.aim\_assist** | `bool` | If true, power targeting will be offset vertically by the number of pixels set with "aim\_assist" in engine/misc.txt.
 
@@ -1300,6 +1300,10 @@ Description of powers/powers.txt
 **power.expire\_with\_caster** | `bool` | If true, hazard will disappear when the caster dies.
 
 **power.ignore\_zero\_damage** | `bool` | If true, hazard can still hit the player when damage is 0, triggering post\_power and post\_effects.
+
+**power.lock\_target\_to\_direction** | `bool` | If true, the target is "snapped" to one of the 8 directions.
+
+**power.movement\_type** | `["ground", "flying", "intangible"]` | For moving hazards (missile/repeater), this defines which parts of the map it can collide with. The default is "flying".
 
 **power.trait\_armor\_penetration** | `bool` | Ignores the target's Absorbtion stat
 
@@ -1340,6 +1344,8 @@ Description of powers/powers.txt
 **power.buff\_party\_power\_id** | `power_id` | Only party members that were spawned with this power ID are affected by "buff\_party=true". Setting this to 0 will affect all party members.
 
 **power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect. Duration is in 'ms' or 's'.
+
+**power.pre\_power** | `power_id, int : Power, Chance to cast` | Trigger a power immediately when casting this one.
 
 **power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage.
 
