@@ -279,6 +279,8 @@ Description of menus/config.txt
 
 **auto\_equip** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Automatically equip items" checkbox relative to the frame.
 
+**subtitles** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Subtitles" checkbox relative to the frame.
+
 **activemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Active Mods" list box relative to the frame.
 
 **inactivemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Available Mods" list box relative to the frame.
@@ -1780,6 +1782,24 @@ Description of engine/xp\_table.txt
 
 
 ***
+#### Subtitles
+Description of soundfx/subtitles.txt
+
+**style.text\_pos** | `label` | Position and style of the subtitle text.
+
+**style.pos** | `point` | Position of the subtitle text relative to alignment.
+
+**style.align** | `alignment` | Alignment of the subtitle text.
+
+**style.background\_color** | `color, int : Color, Alpha` | Color and alpha of the subtitle background rectangle.
+
+**subtitle.id** | `filename` | Filename of the sound file that will trigger this subtitle.
+
+**subtitle.text** | `string` | The subtitle text that will be displayed.
+
+
+
+***
 #### TileSet
 Description of tilesets in tilesets/
 
@@ -2047,9 +2067,15 @@ Description of the base stats, aka "stat name" or ${STATNAME}
 
 **return\_damage** | Deals a percentage of the damage taken back to the attacker
 
+**hp\_steal** | Percentage of HP stolen when damaging a target
+
+**mp\_steal** | Percentage of MP stolen when damaging a target
+
 **hp\_percent** | Base HP altered by percentage
 
 **mp\_percent** | Base MP altered by percentage
+
+
 
 
 
