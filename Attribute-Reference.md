@@ -704,6 +704,16 @@ Description of engine/loot.txt
 
 
 ***
+#### MapBackground
+Description of maps/backgrounds/
+
+**layer.image** | `filename` | Image file to use as a scrolling background.
+
+**layer.speed** | `float` | Speed at which the background will move relative to the camera.
+
+
+
+***
 #### Map
 Description of maps/
 
@@ -718,6 +728,8 @@ Description of maps/
 **music** | `filename` | Filename of background music to use for map
 
 **hero\_pos** | `point` | The player will spawn in this location if no point was previously given.
+
+**background** | `filename` | Filename of a parallax background definition.
 
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
@@ -1888,6 +1900,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
