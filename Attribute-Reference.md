@@ -704,16 +704,6 @@ Description of engine/loot.txt
 
 
 ***
-#### MapBackground
-Description of maps/backgrounds/
-
-**layer.image** | `filename` | Image file to use as a scrolling background.
-
-**layer.speed** | `float` | Speed at which the background will move relative to the camera.
-
-
-
-***
 #### Map
 Description of maps/
 
@@ -729,7 +719,7 @@ Description of maps/
 
 **hero\_pos** | `point` | The player will spawn in this location if no point was previously given.
 
-**background** | `filename` | Filename of a parallax background definition.
+**parallax\_layers** | `filename` | Filename of a parallax layers definition.
 
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
@@ -772,6 +762,20 @@ Description of maps/
 **npc.requires\_not\_status** | `list(string)` | Status required to be missing for NPC load. There can be multiple states, separated by comma
 
 **npc.location** | `point` | Location of NPC
+
+
+
+***
+#### MapParallax
+Description of maps/parallax/
+
+**layer.image** | `filename` | Image file to use as a scrolling background.
+
+**layer.speed** | `float` | Speed at which the background will move relative to the camera.
+
+**layer.fixed\_speed** | `float, float : X speed, Y speed` | Speed at which the background will move independent of the camera movement.
+
+**layer.map\_layer** | `string` | The tile map layer that this parallax layer will be rendered on top of.
 
 
 
