@@ -599,11 +599,7 @@ Description about the class and it usage, items/items.txt...
 
 **equip\_flags** | `list(predefined_string)` | A comma separated list of flags to set when this item is equipped. See engine/equip\_flags.txt.
 
-**dmg\_melee** | `int, int : Min, Max` | Defines the item melee damage, if only min is specified the melee damage is fixed.
-
-**dmg\_ranged** | `int, int : Min, Max` | Defines the item ranged damage, if only min is specified the ranged damage is fixed.
-
-**dmg\_ment** | `int, int : Min, Max` | Defines the item mental damage, if only min is specified the ranged damage is fixed.
+**dmg** | `predefined_string, int, int : Damage type, Min, Max` | Defines the item's base damage type and range. Max may be ommitted and will default to Min.
 
 **abs** | `int, int : Min, Max` | Defines the item absorb value, if only min is specified the absorb value is fixed.
 
@@ -859,7 +855,7 @@ Description of menus/character.txt
 
 **show\_resists** | `bool` | Hide the elemental "Resistance" stats in the statlist if set to false.
 
-**show\_stat** | `string, bool : Stat name, Visible` | Hide the matching stat in the statlist if set to false.
+**show\_stat** | `predefined_string, bool : Stat name / Damage type, Visible` | Hide the matching stat or damage type min/max in the statlist if set to false.
 
 
 
@@ -1305,7 +1301,7 @@ Description of powers/powers.txt
 
 **power.radius** | `float` | Radius in pixels
 
-**power.base\_damage** | `["melee", "ranged", "ment"]` | Determines which of the three primary damage stats will be used to calculate damage.
+**power.base\_damage** | `predefined_string : Damage type ID` | Determines which damage stat will be used to calculate damage.
 
 **power.starting\_pos** | `["source", "target", "melee"]` | Start position for hazard
 
@@ -1630,6 +1626,22 @@ Description of engine/classes.txt
 
 
 ***
+#### Settings: Damage Types
+Description of engine/damage\_types.txt
+
+**damage\_type.id** | `string` | The identifier used for Item damage\_type and Power base\_damage.
+
+**damage\_type.text** | `string, string, string : Normal, Min, Max` | The displayed name of this damage type, as well as its min/max counterparts (e.g. Melee,Melee Min,Melee Max).
+
+**damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
+
+**damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type.
+
+**damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type.
+
+
+
+***
 #### Settings: Death penalty
 Description of engine/death\_penalty.txt
 
@@ -1895,7 +1907,9 @@ Description of "type" in powers/effects.txt
 
 **knockback** | Pushes the target away from the source caster. Speed is the given value divided by the framerate cap.
 
-**${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, dmg\_melee\_min, xp\_gain
+**${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, avoidance, xp\_gain
+
+**${DAMAGE\_TYPE}** | Increases a damage min or max, where ${DAMAGE\_TYPE} is any 'min' or 'max' value found in engine/damage\_types.txt. Example: dmg\_melee\_min
 
 **${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
 
@@ -1904,6 +1918,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
@@ -2052,18 +2068,6 @@ Description of the base stats, aka "stat name" or ${STATNAME}
 **accuracy** | Accuracy %. Higher values mean less likely to miss.
 
 **avoidance** | Avoidance %. Higher values means more likely to not get hit.
-
-**dmg\_melee\_min** | Minimum melee damage
-
-**dmg\_melee\_max** | Maximum melee damage
-
-**dmg\_ranged\_min** | Minimum ranged damage
-
-**dmg\_ranged\_max** | Maximum ranged damage
-
-**dmg\_ment\_min** | Minimum mental damage
-
-**dmg\_ment\_max** | Maximum mental damage
 
 **absorb\_min** | Minimum damage absorption
 
