@@ -717,6 +717,8 @@ Description of maps/
 
 **parallax\_layers** | `filename` | Filename of a parallax layers definition.
 
+**background\_color** | `color, int : Color, alpha` | Background color for the map.
+
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
 **tileheight** | `int` | Inherited from Tiled map file. Unused by engine.
