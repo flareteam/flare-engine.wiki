@@ -20,3 +20,4 @@ For Modders
 * [Power Definitions](https://github.com/clintbellanger/flare-engine/wiki/Power-Definitions) - Explanation of powers.
 * [Attribute Reference](https://github.com/clintbellanger/flare-engine/wiki/Attribute-Reference) - Minimalistic reference of entities attributes.
 * [Converting items to CSV](https://github.com/clintbellanger/flare-engine/wiki/Converting-items-to-CSV) - A possibly easier way of working with lots of items
+* [Creating a Map in Tiled](https://github.com/clintbellanger/flare-engine/wiki/Creating-a-Map-in-Tiled) - A step-by-step guide to creating a map using the [flare-starter-pack](https://github.com/dorkster/flare-starter-pack).
