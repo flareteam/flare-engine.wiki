@@ -1,5 +1,9 @@
 This tutorial will show you how to create a map in Tiled for use with Flare. We'll be using my [Flare Starter Pack](https://github.com/dorkster/flare-starter-pack) as a base. Either clone it with Git or download the [zip file](https://github.com/dorkster/flare-starter-pack/archive/master.zip).
 
+In order to save maps in Flare's format. You will need to enable the `libflare.so` plugin in Tiled. Go to `Edit -> Preferences`, and then the "Plugins" tab. Enable `libflare.so` and close the window.
+
+![Enable plugin](https://image.ibb.co/bVk5a6/Screenshot_2017_11_15_16_56_19.png)
+
 Create a new map in Tiled. The starter pack uses orthogonal maps with 32x32 pixel tiles. We'll make this map small, 16x16 tiles. Save the map in the starter pack under the `tiled` directory.
 
 ![New map dialog](https://image.ibb.co/h3xsnb/Screenshot_2017_11_13_17_02_42.png)
@@ -45,6 +49,8 @@ All that's left to paint is the `collision` layer. Switch to the collision tiles
 ![Painting 2](https://image.ibb.co/kwYXnb/Screenshot_2017_11_13_18_27_24.png)
 
 ## Map Objects
+
+Before adding any objects, it's important to turn on snapping by going to `View -> Snapping -> Snap to Grid`.
 
 Let's make the map more interesting by first adding an enemy spawner. Select the `enemy` layer and then the "Insert Rectangle" tool. Draw a rectangle on the floor and switch over to the Properties dock. Under "Type", enter `enemy`. If you loaded the objecttypes.xml file earlier, you should see the "Custom Properties" section become populated. Fill them out as follows:
 
