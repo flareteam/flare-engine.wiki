@@ -995,6 +995,8 @@ Description of menus/num\_picker.txt
 
 **decrease** | `point` | Position of the button used to decrease the value.
 
+**close** | `point` | Position of the button used to close the number picker window.
+
 **input** | `point` | Position of the text input box.
 
 
