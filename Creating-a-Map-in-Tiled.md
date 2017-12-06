@@ -1,4 +1,4 @@
-This tutorial will show you how to create a map in Tiled for use with Flare. We'll be using my [Flare Starter Pack](https://github.com/dorkster/flare-starter-pack) as a base. Either clone it with Git or download the [zip file](https://github.com/dorkster/flare-starter-pack/archive/master.zip).
+This tutorial will show you how to create a map in [Tiled](http://www.mapeditor.org) for use with Flare. We'll be using my [Flare Starter Pack](https://github.com/dorkster/flare-starter-pack) as a base. Either clone it with Git or download the [zip file](https://github.com/dorkster/flare-starter-pack/archive/master.zip).
 
 In order to save maps in Flare's format. You will need to enable the `libflare.so` plugin in Tiled. Go to `Edit -> Preferences`, and then the "Plugins" tab. Enable `libflare.so` and close the window.
 
