@@ -1635,7 +1635,11 @@ Description of engine/damage\_types.txt
 
 **damage\_type.id** | `string` | The identifier used for Item damage\_type and Power base\_damage.
 
-**damage\_type.text** | `string, string, string : Normal, Min, Max` | The displayed name of this damage type, as well as its min/max counterparts (e.g. Melee,Melee Min,Melee Max).
+**damage\_type.name** | `string` | The displayed name for the value of this damage type.
+
+**damage\_type.name\_min** | `string` | The displayed name for the minimum value of this damage type.
+
+**damage\_type.name\_max** | `string` | The displayed name for the maximum value of this damage type.
 
 **damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
 
