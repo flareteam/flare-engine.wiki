@@ -1717,15 +1717,15 @@ Description of engine/stats.txt and enemies in enemies/
 #### StatBlock: Sound effects
 Description of heroes in engine/avatar/ and enemies in enemies/
 
-**sfx\_attack** | `predefined_string, filename : Animation name, Sound file` | Filename of sound effect for the specified attack animation.
+**sfx\_attack** | `repeatable(predefined_string, filename) : Animation name, Sound file` | Filename of sound effect for the specified attack animation.
 
-**sfx\_hit** | `filename` | Filename of sound effect for being hit.
+**sfx\_hit** | `repeatable(filename)` | Filename of sound effect for being hit.
 
-**sfx\_die** | `filename` | Filename of sound effect for dying.
+**sfx\_die** | `repeatable(filename)` | Filename of sound effect for dying.
 
-**sfx\_critdie** | `filename` | Filename of sound effect for dying to a critical hit.
+**sfx\_critdie** | `repeatable(filename)` | Filename of sound effect for dying to a critical hit.
 
-**sfx\_block** | `filename` | Filename of sound effect for blocking an incoming hit.
+**sfx\_block** | `repeatable(filename)` | Filename of sound effect for blocking an incoming hit.
 
 **sfx\_levelup** | `filename` | Filename of sound effect for leveling up.
 
