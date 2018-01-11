@@ -859,6 +859,8 @@ Description of menus/character.txt
 
 **show\_stat** | `predefined_string, bool : Stat name / Damage type, Visible` | Hide the matching stat or damage type min/max in the statlist if set to false.
 
+**name\_max\_width** | `int` | The maxiumum width, in pixels, that the character name can occupy until it is abbreviated.
+
 
 
 ***
