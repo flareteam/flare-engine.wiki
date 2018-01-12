@@ -1525,6 +1525,8 @@ Description of engine/misc.txt
 
 **save\_onexit** | `bool` | Save the game upon quitting to the title screen or desktop.
 
+**camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
+
 
 
 ***
