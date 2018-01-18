@@ -407,17 +407,19 @@ Description of menus/config.txt
 #### Cutscene
 Description of cutscenes in cutscenes/
 
-**scale\_gfx** | `bool` | The graphics will be scaled to fit screen width
-
 **caption\_margins** | `float, float : X margin, Y margin` | Percentage-based margins for the caption text based on screen size
+
+**caption\_background** | `color, int : Color, Alpha` | Color (RGBA) of the caption area background.
 
 **vscroll\_speed** | `float` | The speed at which elements will scroll in 'vscroll' scenes.
 
 **menu\_backgrounds** | `bool` | This cutscene will use a random fullscreen background image, like the title screen does
 
+**music** | `filename` | The music file that will play during this cutscene.
+
 **scene.caption** | `string` | A caption that will be shown.
 
-**scene.image** | `filename` | Filename of an image that will be shown.
+**scene.image** | `filename, int : Filename, Scaling type` | Filename of an image that will be shown. The scaling type is a value between 0-2, corresponding to  none, fit height, fit screen.
 
 **scene.pause** | `duration` | Pause before next component in 'ms' or 's'.
 
