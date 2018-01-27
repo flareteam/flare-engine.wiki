@@ -1365,7 +1365,9 @@ Description of powers/powers.txt
 
 **power.buff\_party\_power\_id** | `power_id` | Only party members that were spawned with this power ID are affected by "buff\_party=true". Setting this to 0 will affect all party members.
 
-**power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect. Duration is in 'ms' or 's'.
+**power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to target. Duration is in 'ms' or 's'.
+
+**power.post\_effect\_src** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to caster. Duration is in 'ms' or 's'.
 
 **power.pre\_power** | `power_id, int : Power, Chance to cast` | Trigger a power immediately when casting this one.
 
