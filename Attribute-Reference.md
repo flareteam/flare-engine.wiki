@@ -47,6 +47,8 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `loot`, defined as: `filename` **or** `["currency", item_id], ["fixed", int], int, int : Item, Drop chance, Min quantity, Max quantity`. There is a limitation when defining as part of a list(...): filenames can only be used in the first list element.
 
+`version`, defined as: a string of three numbers, separated by dots (e.g. "1.2.03")
+
 `raw`, This is plain text, including line breaks. It is used only for map layer data.
 
 ***
@@ -1140,6 +1142,24 @@ Description of menus/vendor.txt
 
 
 ***
+#### ModManager
+Description of mod settings.txt
+
+**description** | `string` | Some text describing the mod.
+
+**version** | `version` | The version number of this mod.
+
+**requires** | `list(string)` | A comma-separated list of the mods that are required in order to use this mod.
+
+**game** | `string` | The game which this mod belongs to (e.g. flare-game).
+
+**engine\_version\_min** | `version` | The minimum engine version required to use this mod.
+
+**engine\_version\_max** | `version` | The maximum engine version required to use this mod.
+
+
+
+***
 #### NPC
 Description of NPCs in npcs/
 
@@ -1192,7 +1212,7 @@ Description of NPCs in npcs/
 
 
 ***
-#### Effects
+#### PowerManager: Effects
 Description of powers/effects.txt
 
 **effect.id** | `string` | Unique identifier for the effect definition.
@@ -1222,7 +1242,7 @@ Description of powers/effects.txt
 
 
 ***
-#### Powers
+#### PowerManager: Powers
 Description of powers/powers.txt
 
 **power.id** | `power_id` | Uniq identifier for the power definition.
@@ -1934,6 +1954,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
