@@ -1149,7 +1149,7 @@ Description of mod settings.txt
 
 **version** | `version` | The version number of this mod.
 
-**requires** | `list(string)` | A comma-separated list of the mods that are required in order to use this mod.
+**requires** | `list(string)` | A comma-separated list of the mods that are required in order to use this mod. The dependency version requirements can also be specified and separated by colons (e.g. fantasycore 0.1 2.0).
 
 **game** | `string` | The game which this mod belongs to (e.g. flare-game).
 
