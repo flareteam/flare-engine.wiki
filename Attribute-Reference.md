@@ -1199,9 +1199,9 @@ Description of NPCs in npcs/
 
 **vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
 
-**constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale.
+**constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
 
-**status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met.
+**status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
 
 **random\_stock** | `list(loot)` | Use a loot table to add random items to the stock; either a filename or an inline definition.
 
