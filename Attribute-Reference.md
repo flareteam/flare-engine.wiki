@@ -1551,6 +1551,8 @@ Description of engine/misc.txt
 
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
+**save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
+
 
 
 ***
