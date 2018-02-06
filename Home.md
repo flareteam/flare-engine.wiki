@@ -1,18 +1,18 @@
-General
+## General
 
 * [Credits](https://github.com/clintbellanger/flare-engine/wiki/Credits) - Attribution for the Flare engine
 * [Directories](https://github.com/clintbellanger/flare-engine/wiki/Directories) - Where save games, config files, and game data exists
 
-For Players
+## For Players
 
 * [Ubuntu Build Instructions](https://github.com/clintbellanger/flare-engine/wiki/Ubuntu-Build-Instructions) - Simplified instructions on building the latest Flare on Ubuntu.
 
-For Contributors
+## For Contributors
 
 * [Code Conventions](https://github.com/clintbellanger/flare-engine/wiki/Code-Conventions) - Guidelines for people interested in submitting code
 * [Translations](https://github.com/clintbellanger/flare-engine/wiki/Translations) - A guide on how to create a Flare translation
 
-For Modders
+## For Modders
 
 * [Creating an empty mod](https://github.com/clintbellanger/flare-engine/wiki/Creating-an-empty-mod) - How to get started with modding.
 * [Animation Definitions](https://github.com/clintbellanger/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
