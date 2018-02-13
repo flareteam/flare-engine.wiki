@@ -153,6 +153,8 @@ Description of events in maps/ and npcs/
 
 **event.cooldown** | `duration` | Duration for event cooldown in 'ms' or 's'.
 
+**event.delay** | `duration` | Event will execute after a specified duration.
+
 **event.reachable\_from** | `rectangle` | If the hero is inside this rectangle, they can activate the event.
 
 **event.tooltip** | `string` | Tooltip for event
