@@ -509,7 +509,7 @@ Description of menus/gamenew.txt
 #### GameStateNew: Hero options
 Description of engine/hero\_options.txt
 
-**option** | `string, string, filename, string : Base, Head, Portrait, Name` | A default body, head, portrait, and name for a hero.
+**option** | `int, string, string, filename, string : Index, Base, Head, Portrait, Name` | A default body, head, portrait, and name for a hero.
 
 
 
@@ -1658,6 +1658,8 @@ Description of engine/classes.txt
 **campaign** | `list(string)` | A list of campaign statuses that are set when starting this class.
 
 **power\_tree** | `string` | Power tree that will be loaded by MenuPowers
+
+**hero\_options** | `list(int)` | A list of indicies of the hero options this class can use.
 
 
 
