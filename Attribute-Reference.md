@@ -1261,7 +1261,7 @@ Description of powers/powers.txt
 
 **power.state\_duration** | `duration` | Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the last frame. Times shorter than the state animation length will have no effect.
 
-**prevent\_interrupt** | `bool` | Prevents the caster from being interrupted by a hit when casting this power.
+**power.prevent\_interrupt** | `bool` | Prevents the caster from being interrupted by a hit when casting this power.
 
 **power.face** | `bool` | Power will make hero or enemy to face the target location.
 
