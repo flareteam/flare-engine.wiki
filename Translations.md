@@ -63,7 +63,7 @@ And save the file. When running the game use the Configuration menu, Interface t
 
 If you're already familiar with GitHub you could fork the engine or game and send your update as a Pull Request.
 
-Otherwise it's fine to email your new .po file(s) to the engine maintainer (Clint Bellanger) or the specific game maintainers.
+Otherwise it's fine to email your new .po file(s) to the engine maintainer (Justin Jacobs or Clint Bellanger) or the specific game maintainers.
 
 Please include your name or preferred nickname to be included in the credits.
 
