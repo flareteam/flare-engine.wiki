@@ -1299,6 +1299,8 @@ Description of powers/powers.txt
 
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
+**power.requires\_hpmp\_state** | `["hp", "mp"], ["full", "not_full", "ignore"] : Stat, Current state` | Power can only be used when HP/MP matches the specified state
+
 **power.animation** | `filename` | The filename of the power animation.
 
 **power.soundfx** | `filename` | Filename of a sound effect to play when the power is used.
