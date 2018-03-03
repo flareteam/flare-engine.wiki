@@ -969,6 +969,8 @@ Description of menus/minimap.txt
 
 **text\_pos** | `label` | Position of the text label with the map name.
 
+**background** | `filename` | Optional background image.
+
 
 
 ***
@@ -1299,7 +1301,7 @@ Description of powers/powers.txt
 
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
-**power.requires\_hpmp\_state** | `["hp", "mp"], ["full", "not_full", "ignore"] : Stat, Current state` | Power can only be used when HP/MP matches the specified state
+**power.requires\_hpmp\_state** | `["hp", "mp"], ["percent", "not_percent", "ignore"], int : Stat, Current state, Percentage value` | Power can only be used when HP/MP matches the specified state
 
 **power.animation** | `filename` | The filename of the power animation.
 
