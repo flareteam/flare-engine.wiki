@@ -317,12 +317,6 @@ Description of menus/config.txt
 
 **gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Gamma" slider relative to the frame.
 
-**hws\_note** | `point` | Position of the "Disable for performance" label (next to Hardware surfaces) relative to the frame.
-
-**dbuf\_note** | `point` | Position of the "Disable for performance" label (next to Double buffering) relative to the frame.
-
-**test\_note** | `point` | Position of the "Experimental" label relative to the frame.
-
 **enable\_joystick** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Use joystick" checkbox relative to the frame.
 
 **joystick\_device** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick" list box relative to the frame.
@@ -332,8 +326,6 @@ Description of menus/config.txt
 **no\_mouse** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Do not use mouse" checkbox relative to the frame.
 
 **joystick\_deadzone** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick Deadzone" slider relative to the frame.
-
-**handheld\_note** | `point` | Position of the "For handheld devices" label relative to the frame.
 
 **secondary\_offset** | `point` | Offset of the second (and third) columns of keybinds.
 
