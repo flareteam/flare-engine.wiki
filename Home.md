@@ -6,6 +6,7 @@
 ## For Players
 
 * [Ubuntu Build Instructions](https://github.com/clintbellanger/flare-engine/wiki/Ubuntu-Build-Instructions) - Simplified instructions on building the latest Flare on Ubuntu.
+* [Android Port](https://github.com/clintbellanger/flare-engine/wiki/Android-Port) - Instructions for installing the Android port and the game data
 
 ## For Contributors
 
