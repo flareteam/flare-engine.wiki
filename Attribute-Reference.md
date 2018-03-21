@@ -261,11 +261,17 @@ Description of menus/config.txt
 
 **listbox\_scrollbar\_offset** | `int` | Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
 
+**frame\_offset** | `point` | Offset for all the widgets contained under each tab.
+
+**tab\_offset** | `point` | Offset for the row of tabs.
+
 **music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
 
 **sound\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Sound Volume" slider relative to the frame.
 
 **language** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Language" list box relative to the frame.
+
+**language\_height** | `int` | Number of visible rows for the "Language" list box.
 
 **combat\_text** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Show combat text" checkbox relative to the frame.
 
@@ -287,7 +293,11 @@ Description of menus/config.txt
 
 **activemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Active Mods" list box relative to the frame.
 
+**activemods\_height** | `int` | Number of visible rows for the "Active Mods" list box.
+
 **inactivemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Available Mods" list box relative to the frame.
+
+**inactivemods\_height** | `int` | Number of visible rows for the "Available Mods" list box.
 
 **activemods\_shiftup** | `point` | Position of the button to shift mods up in "Active Mods" relative to the frame.
 
@@ -302,6 +312,10 @@ Description of menus/config.txt
 ***
 #### GameStateConfigDesktop
 Description of menus/config.txt
+
+**renderer** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Renderer" list box relative to the frame.
+
+**renderer\_height** | `int` | Number of visible rows for the "Renderer" list box.
 
 **fullscreen** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Full Screen Mode" checkbox relative to the frame.
 
@@ -321,6 +335,8 @@ Description of menus/config.txt
 
 **joystick\_device** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick" list box relative to the frame.
 
+**joystick\_device\_height** | `int` | Number of visible rows for the "Joystick" list box.
+
 **mouse\_aim** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Mouse aim" checkbox relative to the frame.
 
 **no\_mouse** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Do not use mouse" checkbox relative to the frame.
@@ -330,6 +346,8 @@ Description of menus/config.txt
 **secondary\_offset** | `point` | Offset of the second (and third) columns of keybinds.
 
 **keybinds\_bg\_color** | `color` | Background color for the keybindings scrollbox.
+
+**keybinds\_bg\_alpha** | `int` | Alpha value for the keybindings scrollbox background color.
 
 **scrollpane** | `rectangle` | Position of the keybinding scrollbox relative to the frame.
 
@@ -1878,6 +1896,16 @@ Description of tilesets in tilesets/
 **animation** | `list(int, int, int, duration) : Tile index, X, Y, duration` | An animation for a tile. Durations are in 'ms' or 's'.
 
 
+
+***
+#### WidgetSettings
+Description of engine/widget\_settings.txt
+
+**misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
+
+**tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
+
+
 ***
 ### Predefined Strings
 
@@ -2136,6 +2164,8 @@ Description of the base stats, aka "stat name" or ${STATNAME}
 **hp\_percent** | Base HP altered by percentage
 
 **mp\_percent** | Base MP altered by percentage
+
+
 
 
 
