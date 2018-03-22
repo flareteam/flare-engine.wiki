@@ -705,7 +705,9 @@ Description of engine/loot.txt
 
 **autopickup\_range** | `float` | Minimum distance the player must be from loot to trigger autopickup.
 
-**vendor\_ratio** | `int` | Prices ratio for vendors
+**vendor\_ratio** | `int` | Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
+
+**vendor\_ratio\_buyback** | `int` | Percentage of item buying price to use as the buying price for previously sold items.
 
 **sfx\_loot** | `filename` | Filename of a sound effect to play for dropping loot.
 
