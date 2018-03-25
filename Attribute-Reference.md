@@ -239,6 +239,8 @@ Description of events in maps/ and npcs/
 
 **event.chance\_exec** | `int` | Percentage chance that this event will execute when triggered.
 
+**event.respec** | `["xp", "stats", "powers"], bool : Respec mode, Ignore class defaults` | Resets various aspects of the character's progression. Resetting "xp" also resets "stats". Resetting "stats" also resets "powers".
+
 
 
 ***
@@ -1345,6 +1347,8 @@ Description of powers/powers.txt
 
 **power.no\_attack** | `bool` | Hazard won't affect other entities.
 
+**power.no\_aggro** | `bool` | If true, the Hazard won't put its target in a combat state.
+
 **power.radius** | `float` | Radius in pixels
 
 **power.base\_damage** | `predefined_string : Damage type ID` | Determines which damage stat will be used to calculate damage.
@@ -1676,6 +1680,8 @@ Description of engine/classes.txt
 **power\_tree** | `string` | Power tree that will be loaded by MenuPowers
 
 **hero\_options** | `list(int)` | A list of indicies of the hero options this class can use.
+
+**default\_power\_tab** | `int` | Index of the tab to switch to when opening the Powers menu
 
 
 
