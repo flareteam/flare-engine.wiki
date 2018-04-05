@@ -535,9 +535,9 @@ Description of engine/titles.txt
 
 **title.power** | `power_id` | Requires power.
 
-**title.requires\_status** | `string` | Requires status.
+**title.requires\_status** | `list(string)` | Requires status.
 
-**title.requires\_not\_status** | `string` | Requires not status.
+**title.requires\_not\_status** | `list(string)` | Requires not status.
 
 **title.primary\_stat** | `predefined_string, predefined_string : Primary stat, Lesser primary stat` | Required primary stat(s). The lesser stat is optional.
 
