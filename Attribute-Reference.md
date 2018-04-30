@@ -215,6 +215,10 @@ Description of events in maps/ and npcs/
 
 **event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x.
 
+**event.reward\_loot** | `list(loot)` | Reward hero with random loot.
+
+**event.reward\_loot\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of loot that reward\_loot can give the hero. Defaults to 1.
+
 **event.restore** | `["hp", "mp", "hpmp", "status", "all"]` | Restore the hero's HP, MP, and/or status.
 
 **event.power** | `power_id` | Specify power coupled with event.
@@ -596,6 +600,74 @@ Description of engine/icons.txt
 
 
 ***
+#### InputState: Default Keybindings
+Description of engine/default\_keybindings.txt. Use **-1** for no binding. Keyboard values can be any of the key names listed in the [SDL docs](https://wiki.libsdl.org/SDL\_Keycode). Mouse values are in the format **mouse\_0**. Joystick buttons are in the format **joy\_0**. Joystick axis are in the format **axis\_0-** or **axis\_0+**.
+
+**default.cancel** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Cancel".
+
+**default.accept** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Accept".
+
+**default.up** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Up".
+
+**default.down** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Down".
+
+**default.left** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Left".
+
+**default.right** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Right".
+
+**default.bar1** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar1".
+
+**default.bar2** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar2".
+
+**default.bar3** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar3".
+
+**default.bar4** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar4".
+
+**default.bar5** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar5".
+
+**default.bar6** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar6".
+
+**default.bar7** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar7".
+
+**default.bar8** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar8".
+
+**default.bar9** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar9".
+
+**default.bar0** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar0".
+
+**default.main1** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Main1".
+
+**default.main2** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Main2".
+
+**default.character** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Character".
+
+**default.inventory** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Inventory".
+
+**default.powers** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Powers".
+
+**default.log** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Log".
+
+**default.ctrl** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Ctrl".
+
+**default.shift** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Shift".
+
+**default.alt** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Alt".
+
+**default.delete** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Delete".
+
+**default.actionbar** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Accept".
+
+**default.actionbar\_back** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Left".
+
+**default.actionbar\_forward** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Right".
+
+**default.actionbar\_use** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Use".
+
+**default.developer\_menu** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Developer Menu".
+
+
+
+***
 #### ItemManager: Items
 Description about the class and it usage, items/items.txt...
 
@@ -837,11 +909,21 @@ Description of books in books/
 
 **image.image** | `filename` | Filename of the image.
 
+**image.requires\_status** | `list(string)` | Image requires these campaign statuses in order to be visible.
+
+**image.requires\_not\_status** | `list(string)` | Image must not have any of these campaign statuses in order to be visible.
+
 **text.text\_pos** | `int, int, int, ["left", "center", "right"] : X, Y, Width, Text justify` | Position of the text.
 
 **text.text\_font** | `color, string : Font color, Font style` | Font color and style.
 
 **text.text** | `string` | The text to be displayed.
+
+**button.button\_pos** | `point` | Position of the button.
+
+**button.button\_image** | `filename` | Image file to use for this button. Default is the normal menu button.
+
+**button.text** | `string` | Optional text label for the button.
 
 
 
@@ -910,8 +992,6 @@ Description of menus/devconsole.txt
 **input** | `point` | Position of the command entry widget.
 
 **history** | `rectangle` | Position and dimensions of the command history.
-
-
 
 
 
@@ -1293,6 +1373,8 @@ Description of powers/powers.txt
 
 **power.meta\_power** | `bool` | If true, this power can not be used on it's own. Instead, it should be replaced via an item with a replace\_power entry.
 
+**power.no\_actionbar** | `bool` | If true, this power is prevented from being placed on the actionbar.
+
 **power.requires\_flags** | `list(predefined_string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
 
 **power.requires\_mp** | `int` | Restrict power usage to a specified MP level.
@@ -1305,9 +1387,9 @@ Description of powers/powers.txt
 
 **power.requires\_empty\_target** | `bool` | The power can only be cast when target tile is empty.
 
-**power.requires\_item** | `item_id, int : Item, Quantity` | Requires a specific item of a specific quantity in inventory.
+**power.requires\_item** | `repeatable(item_id, int) : Item, Quantity` | Requires a specific item of a specific quantity in inventory. If quantity &gt; 0, then the item will be removed.
 
-**power.requires\_equipped\_item** | `item_id, int : Item, Quantity` | Requires a specific item of a specific quantity to be equipped on hero.
+**power.requires\_equipped\_item** | `repeatable(item_id, int) : Item, Quantity` | Requires a specific item of a specific quantity to be equipped on hero. If quantity &gt; 0, then the item will be removed.
 
 **power.requires\_targeting** | `bool` | Power is only used when targeting using click-to-target.
 
@@ -1574,6 +1656,8 @@ Description of engine/misc.txt
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
 **save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
+
+**keep\_buyback\_on\_map\_change** | `bool` | If true, NPC buyback stocks will persist when the map changes. If false, save\_buyback is disabled.
 
 
 
@@ -1895,13 +1979,11 @@ Description of soundfx/subtitles.txt
 #### TileSet
 Description of tilesets in tilesets/
 
-**img** | `filename` | Filename of a tile sheet image.
+**tileset.img** | `filename` | Filename of a tile sheet image.
 
-**tile** | `int, int, int, int, int, int, int : Index, X, Y, Width, Height, X offset, Y offset` | A single tile definition.
+**tileset.tile** | `int, int, int, int, int, int, int : Index, X, Y, Width, Height, X offset, Y offset` | A single tile definition.
 
-**transparency** | `color` | An RGB color to key out and treat as transparent.
-
-**animation** | `list(int, int, int, duration) : Tile index, X, Y, duration` | An animation for a tile. Durations are in 'ms' or 's'.
+**tileset.animation** | `list(int, int, int, duration) : Tile index, X, Y, duration` | An animation for a tile. Durations are in 'ms' or 's'.
 
 
 
