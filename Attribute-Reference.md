@@ -1677,6 +1677,8 @@ Description of engine/resolutions.txt
 
 **virtual\_height** | `list(int)` | A list of heights (in pixels) that the game can use for its actual rendering area. The virtual height chosen is based on the current window height. The width will be resized to match the window's aspect ratio, and everything will be scaled up to fill the window.
 
+**virtual\_dpi** | `float` | A target diagonal screen DPI used to determine how much to scale the internal render resolution.
+
 **ignore\_texture\_filter** | `bool` | If true, this ignores the "Texture Filtering" video setting and uses only nearest-neighbor scaling. This is good for games that use pixel art assets.
 
 
