@@ -333,6 +333,8 @@ Description of menus/config.txt
 
 **texture\_filter** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Texture Filtering" checkbox relative to the frame.
 
+**dpi\_scaling** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "DPI scaling" checkbox relative to the frame.
+
 **change\_gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Allow changing gamma" checkbox relative to the frame.
 
 **gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Gamma" slider relative to the frame.
@@ -842,6 +844,10 @@ Description of maps/
 **enemygroup.requires\_status** | `list(string)` | Status required for loading enemies
 
 **enemygroup.requires\_not\_status** | `list(string)` | Status required to be missing for loading enemies
+
+**enemygroup.invincible\_requires\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are set.
+
+**enemygroup.invincible\_requires\_not\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are not set.
 
 **npc.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
