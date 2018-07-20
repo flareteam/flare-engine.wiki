@@ -140,6 +140,264 @@ Description of enemies in enemies/
 
 
 ***
+#### EngineSettings: Misc
+Description of engine/misc.txt
+
+**save\_hpmp** | `bool` | When saving the game, keep the hero's current HP and MP.
+
+**corpse\_timeout** | `duration` | Duration that a corpse can exist on the map in 'ms' or 's'.
+
+**sell\_without\_vendor** | `bool` | Allows selling items when not at a vendor via CTRL-Click.
+
+**aim\_assist** | `int` | The pixel offset for powers that use aim\_assist.
+
+**window\_title** | `string` | Sets the text in the window's titlebar.
+
+**save\_prefix** | `string` | A string that's prepended to save filenames to prevent conflicts between mods.
+
+**sound\_falloff** | `int` | The maximum radius in tiles that any single sound is audible.
+
+**party\_exp\_percentage** | `int` | The percentage of XP given to allies.
+
+**enable\_ally\_collision** | `bool` | Allows allies to block the player's path.
+
+**enable\_ally\_collision\_ai** | `bool` | Allows allies to block the path of other AI creatures.
+
+**currency\_id** | `item_id` | An item id that will be used as currency.
+
+**interact\_range** | `float` | Distance where the player can interact with objects and NPCs.
+
+**menus\_pause** | `bool` | Opening any menu will pause the game.
+
+**save\_onload** | `bool` | Save the game upon changing maps.
+
+**save\_onexit** | `bool` | Save the game upon quitting to the title screen or desktop.
+
+**camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
+
+**save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
+
+**keep\_buyback\_on\_map\_change** | `bool` | If true, NPC buyback stocks will persist when the map changes. If false, save\_buyback is disabled.
+
+
+
+***
+#### EngineSettings: Resolution
+Description of engine/resolutions.txt
+
+**menu\_frame\_width** | `int` | Width of frame for New Game, Configuration, etc. menus.
+
+**menu\_frame\_height** | `int` | Height of frame for New Game, Configuration, etc. menus.
+
+**icon\_size** | `int` | Size of icons.
+
+**required\_width** | `int` | Minimum window/screen resolution width.
+
+**required\_height** | `int` | Minimum window/screen resolution height.
+
+**virtual\_height** | `list(int)` | A list of heights (in pixels) that the game can use for its actual rendering area. The virtual height chosen is based on the current window height. The width will be resized to match the window's aspect ratio, and everything will be scaled up to fill the window.
+
+**virtual\_dpi** | `float` | A target diagonal screen DPI used to determine how much to scale the internal render resolution.
+
+**ignore\_texture\_filter** | `bool` | If true, this ignores the "Texture Filtering" video setting and uses only nearest-neighbor scaling. This is good for games that use pixel art assets.
+
+
+
+***
+#### EngineSettings: Gameplay
+Description of engine/gameplay.txt
+
+**enable\_playgame** | `bool` | Enables the "Play Game" button on the main menu.
+
+
+
+***
+#### EngineSettings: Combat
+Description of engine/combat.txt
+
+**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed.
+
+**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted.
+
+**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be blocked.
+
+**avoidance\_percent** | `int, int : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
+
+**miss\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
+
+**crit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a critical hit occurs.
+
+**overhit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
+
+
+
+***
+#### EngineSettings: Elements
+Description of engine/elements.txt
+
+**element.id** | `string` | An identifier for this element.
+
+**element.name** | `string` | The displayed name of this element.
+
+
+
+***
+#### EngineSettings: Equip flags
+Description of engine/equip\_flags.txt
+
+**flag.id** | `string` | An identifier for this equip flag.
+
+**flag.name** | `string` | The displayed name of this equip flag.
+
+
+
+***
+#### EngineSettings: Primary Stats
+Description of engine/primary\_stats.txt
+
+**stat.id** | `string` | An identifier for this primary stat.
+
+**stat.name** | `string` | The displayed name of this primary stat.
+
+
+
+***
+#### EngineSettings: Classes
+Description of engine/classes.txt
+
+**name** | `string` | The displayed name of this class.
+
+**description** | `string` | A description of this class.
+
+**currency** | `int` | The amount of currency this class will start with.
+
+**equipment** | `list(item_id)` | A list of items that are equipped when starting with this class.
+
+**carried** | `list(item_id)` | A list of items that are placed in the normal inventorty when starting with this class.
+
+**primary** | `predefined_string, int : Primary stat name, Default value` | Class starts with this value for the specified stat.
+
+**actionbar** | `list(power_id)` | A list of powers to place in the action bar for the class.
+
+**powers** | `list(power_id)` | A list of powers that are unlocked when starting this class.
+
+**campaign** | `list(string)` | A list of campaign statuses that are set when starting this class.
+
+**power\_tree** | `string` | Power tree that will be loaded by MenuPowers
+
+**hero\_options** | `list(int)` | A list of indicies of the hero options this class can use.
+
+**default\_power\_tab** | `int` | Index of the tab to switch to when opening the Powers menu
+
+
+
+***
+#### EngineSettings: Damage Types
+Description of engine/damage\_types.txt
+
+**damage\_type.id** | `string` | The identifier used for Item damage\_type and Power base\_damage.
+
+**damage\_type.name** | `string` | The displayed name for the value of this damage type.
+
+**damage\_type.name\_min** | `string` | The displayed name for the minimum value of this damage type.
+
+**damage\_type.name\_max** | `string` | The displayed name for the maximum value of this damage type.
+
+**damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
+
+**damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type.
+
+**damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type.
+
+
+
+***
+#### EngineSettings: Death penalty
+Description of engine/death\_penalty.txt
+
+**enable** | `bool` | Enable the death penalty.
+
+**permadeath** | `bool` | Force permadeath for all new saves.
+
+**currency** | `int` | Remove this percentage of currency.
+
+**xp\_total** | `int` | Remove this percentage of total XP.
+
+**xp\_current\_level** | `int` | Remove this percentage of the XP gained since the last level.
+
+**random\_item** | `bool` | Removes a random item from the player's inventory.
+
+
+
+***
+#### EngineSettings: Tooltips
+Description of engine/tooltips.txt
+
+**tooltip\_offset** | `int` | Offset in pixels from the origin point (usually mouse cursor).
+
+**tooltip\_width** | `int` | Maximum width of tooltip in pixels.
+
+**tooltip\_margin** | `int` | Padding between the text and the tooltip borders.
+
+**npc\_tooltip\_margin** | `int` | Vertical offset for NPC labels.
+
+**tooltip\_background\_border** | `int` | The pixel size of the border in "images/menus/tooltips.png".
+
+
+
+***
+#### EngineSettings: Loot
+Description of engine/loot.txt
+
+**tooltip\_margin** | `int` | Vertical offset of the loot tooltip from the loot itself.
+
+**autopickup\_currency** | `bool` | Enable autopickup for currency
+
+**autopickup\_range** | `float` | Minimum distance the player must be from loot to trigger autopickup.
+
+**currency\_name** | `string` | Define the name of currency in game
+
+**vendor\_ratio** | `int` | Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
+
+**vendor\_ratio\_buyback** | `int` | Percentage of item buying price to use as the buying price for previously sold items.
+
+**sfx\_loot** | `filename` | Filename of a sound effect to play for dropping loot.
+
+**drop\_max** | `int` | The maximum number of random item stacks that can drop at once
+
+**drop\_radius** | `int` | The distance (in tiles) away from the origin that loot can drop
+
+
+
+***
+#### EngineSettings: Tileset config
+Description of engine/tileset\_config.txt
+
+**tile\_size** | `int, int : Width, Height` | The width and height of a tile.
+
+**orientation** | `["isometric", "orthogonal"]` | The perspective of tiles; isometric or orthogonal.
+
+
+
+***
+#### EngineSettings: Widgets
+Description of engine/widget\_settings.txt
+
+**misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
+
+**tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
+
+
+
+***
+#### EngineSettings: XP table
+Description of engine/xp\_table.txt
+
+**level** | `int, int : Level, XP` | The amount of XP required for this level.
+
+
+
+***
 #### EventManager
 Description of events in maps/ and npcs/
 
@@ -252,6 +510,42 @@ Description of events in maps/ and npcs/
 Description of maps/random/lists/
 
 **map** | `filename, int, int : Map file, X, Y` | Adds a map and optional spawn position to the random list of maps to teleport to.
+
+
+
+***
+#### FontEngine: Font colors
+Description of engine/font\_colors.txt
+
+**menu\_normal** | `color` | Basic menu text color. Recommended  white.
+
+**menu\_bonus** | `color` | Positive menu text color. Recommended  green.
+
+**menu\_penalty** | `color` | Negative menu text color. Recommended  red.
+
+**widget\_normal** | `color` | Basic widget text color. Recommended  white.
+
+**widget\_disabled** | `color` | Disabled widget text color. Recommended  grey.
+
+**combat\_givedmg** | `color` | Enemy damage text color. Recommended  white.
+
+**combat\_takedmg** | `color` | Player damage text color. Recommended  red.
+
+**combat\_crit** | `color` | Enemy critical damage text color. Recommended  yellow.
+
+**combat\_buff** | `color` | Healing/buff text color. Recommended  green.
+
+**combat\_miss** | `color` | Missed attack text color. Recommended  grey.
+
+**requirements\_not\_met** | `color` | Unmet requirements text color. Recommended  red.
+
+**item\_bonus** | `color` | Item bonus text color. Recommended  green.
+
+**item\_penalty** | `color` | Item penalty text color. Recommended  red.
+
+**item\_flavor** | `color` | Item flavor text color. Recommended  grey.
+
+**hardcore\_color\_name** | `color` | Permadeath save slot player name color. Recommended  red.
 
 
 
@@ -443,7 +737,7 @@ Description of cutscenes in cutscenes/
 
 **scene.image** | `filename, int : Filename, Scaling type` | Filename of an image that will be shown. The scaling type is a value between 0-2, corresponding to  none, fit height, fit screen.
 
-**scene.pause** | `duration` | Pause before next component in 'ms' or 's'.
+**scene.pause** | `duration` | Pause before next component in 'ms' or 's'. A value of '-1' may be used to pause indefinitely.
 
 **scene.soundfx** | `filename` | Filename of a sound that will be played
 
@@ -772,28 +1066,6 @@ Definition of a item sets, items/sets.txt...
 
 
 ***
-#### Loot
-Description of engine/loot.txt
-
-**tooltip\_margin** | `int` | Vertical offset of the loot tooltip from the loot itself.
-
-**autopickup\_currency** | `bool` | Enable autopickup for currency
-
-**autopickup\_range** | `float` | Minimum distance the player must be from loot to trigger autopickup.
-
-**vendor\_ratio** | `int` | Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
-
-**vendor\_ratio\_buyback** | `int` | Percentage of item buying price to use as the buying price for previously sold items.
-
-**sfx\_loot** | `filename` | Filename of a sound effect to play for dropping loot.
-
-**drop\_max** | `int` | The maximum number of random item stacks that can drop at once
-
-**drop\_radius** | `int` | The distance (in tiles) away from the origin that loot can drop
-
-
-
-***
 #### Map
 Description of maps/
 
@@ -925,6 +1197,10 @@ Description of books in books/
 
 **text.text** | `string` | The text to be displayed.
 
+**text.requires\_status** | `list(string)` | Text requires these campaign statuses in order to be visible.
+
+**text.requires\_not\_status** | `list(string)` | Text must not have any of these campaign statuses in order to be visible.
+
 **button.button\_pos** | `point` | Position of the button.
 
 **button.button\_image** | `filename` | Image file to use for this button. Default is the normal menu button.
@@ -1024,6 +1300,12 @@ Description of menus/exit.txt
 **music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
 
 **sound\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Sound Volume" slider relative to the frame.
+
+**enable\_overlay** | `bool` | If true, shows an overlay of the last message on top of other menus.
+
+**start\_at\_bottom** | `bool` | If true, messages start at the bottom and get pushed up. If false, messages start at the top and get pushed down.
+
+**overlay\_at\_bottom** | `bool` | If true, the overlay message will be at the bottom of the HUD log area. If false, it will be at the top.
 
 
 
@@ -1250,6 +1532,8 @@ Description of menus/vendor.txt
 Description of mod settings.txt
 
 **description** | `string` | Some text describing the mod.
+
+**description\_locale** | `string, string : Language, Translated description` | A translated description for a language (specified by 2-letter code).
 
 **version** | `version` | The version number of this mod.
 
@@ -1586,260 +1870,6 @@ Description of engine/font\_settings.txt
 
 
 ***
-#### SDLFontEngine: Font colors
-Description of engine/font\_colors.txt
-
-**menu\_normal** | `color` | Basic menu text color. Recommended  white.
-
-**menu\_bonus** | `color` | Positive menu text color. Recommended  green.
-
-**menu\_penalty** | `color` | Negative menu text color. Recommended  red.
-
-**widget\_normal** | `color` | Basic widget text color. Recommended  white.
-
-**widget\_disabled** | `color` | Disabled widget text color. Recommended  grey.
-
-**combat\_givedmg** | `color` | Enemy damage text color. Recommended  white.
-
-**combat\_takedmg** | `color` | Player damage text color. Recommended  red.
-
-**combat\_crit** | `color` | Enemy critical damage text color. Recommended  yellow.
-
-**requirements\_no\_met** | `color` | Unmet requirements text color. Recommended  red.
-
-**item\_bonus** | `color` | Item bonus text color. Recommended  green.
-
-**item\_penalty** | `color` | Item penalty text color. Recommended  red.
-
-**item\_flavor** | `color` | Item flavor text color. Recommended  grey.
-
-
-
-***
-#### Settings: Tileset config
-Description of engine/tileset\_config.txt
-
-**tile\_size** | `int, int : Width, Height` | The width and height of a tile.
-
-**orientation** | `["isometric", "orthogonal"]` | The perspective of tiles; isometric or orthogonal.
-
-
-
-***
-#### Settings: Misc
-Description of engine/misc.txt
-
-**save\_hpmp** | `bool` | When saving the game, keep the hero's current HP and MP.
-
-**corpse\_timeout** | `duration` | Duration that a corpse can exist on the map in 'ms' or 's'.
-
-**sell\_without\_vendor** | `bool` | Allows selling items when not at a vendor via CTRL-Click.
-
-**aim\_assist** | `int` | The pixel offset for powers that use aim\_assist.
-
-**window\_title** | `string` | Sets the text in the window's titlebar.
-
-**save\_prefix** | `string` | A string that's prepended to save filenames to prevent conflicts between mods.
-
-**sound\_falloff** | `int` | The maximum radius in tiles that any single sound is audible.
-
-**party\_exp\_percentage** | `int` | The percentage of XP given to allies.
-
-**enable\_ally\_collision** | `bool` | Allows allies to block the player's path.
-
-**enable\_ally\_collision\_ai** | `bool` | Allows allies to block the path of other AI creatures.
-
-**currency\_id** | `item_id` | An item id that will be used as currency.
-
-**interact\_range** | `float` | Distance where the player can interact with objects and NPCs.
-
-**menus\_pause** | `bool` | Opening any menu will pause the game.
-
-**save\_onload** | `bool` | Save the game upon changing maps.
-
-**save\_onexit** | `bool` | Save the game upon quitting to the title screen or desktop.
-
-**camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
-
-**save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
-
-**keep\_buyback\_on\_map\_change** | `bool` | If true, NPC buyback stocks will persist when the map changes. If false, save\_buyback is disabled.
-
-
-
-***
-#### Settings: Resolution
-Description of engine/resolutions.txt
-
-**menu\_frame\_width** | `int` | Width of frame for New Game, Configuration, etc. menus.
-
-**menu\_frame\_height** | `int` | Height of frame for New Game, Configuration, etc. menus.
-
-**icon\_size** | `int` | Size of icons.
-
-**required\_width** | `int` | Minimum window/screen resolution width.
-
-**required\_height** | `int` | Minimum window/screen resolution height.
-
-**virtual\_height** | `list(int)` | A list of heights (in pixels) that the game can use for its actual rendering area. The virtual height chosen is based on the current window height. The width will be resized to match the window's aspect ratio, and everything will be scaled up to fill the window.
-
-**virtual\_dpi** | `float` | A target diagonal screen DPI used to determine how much to scale the internal render resolution.
-
-**ignore\_texture\_filter** | `bool` | If true, this ignores the "Texture Filtering" video setting and uses only nearest-neighbor scaling. This is good for games that use pixel art assets.
-
-
-
-***
-#### Settings: Gameplay
-Description of engine/gameplay.txt
-
-**enable\_playgame** | `bool` | Enables the "Play Game" button on the main menu.
-
-
-
-***
-#### Settings: Combat
-Description of engine/combat.txt
-
-**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed.
-
-**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted.
-
-**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be blocked.
-
-**avoidance\_percent** | `int, int : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
-
-**miss\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
-
-**crit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a critical hit occurs.
-
-**overhit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
-
-
-
-***
-#### Settings: Elements
-Description of engine/elements.txt
-
-**element.id** | `string` | An identifier for this element.
-
-**element.name** | `string` | The displayed name of this element.
-
-
-
-***
-#### Settings: Equip flags
-Description of engine/equip\_flags.txt
-
-**flag.id** | `string` | An identifier for this equip flag.
-
-**flag.name** | `string` | The displayed name of this equip flag.
-
-
-
-***
-#### Settings: Primary Stats
-Description of engine/primary\_stats.txt
-
-**stat.id** | `string` | An identifier for this primary stat.
-
-**stat.name** | `string` | The displayed name of this primary stat.
-
-
-
-***
-#### Settings: Classes
-Description of engine/classes.txt
-
-**name** | `string` | The displayed name of this class.
-
-**description** | `string` | A description of this class.
-
-**currency** | `int` | The amount of currency this class will start with.
-
-**equipment** | `list(item_id)` | A list of items that are equipped when starting with this class.
-
-**carried** | `list(item_id)` | A list of items that are placed in the normal inventorty when starting with this class.
-
-**primary** | `predefined_string, int : Primary stat name, Default value` | Class starts with this value for the specified stat.
-
-**actionbar** | `list(power_id)` | A list of powers to place in the action bar for the class.
-
-**powers** | `list(power_id)` | A list of powers that are unlocked when starting this class.
-
-**campaign** | `list(string)` | A list of campaign statuses that are set when starting this class.
-
-**power\_tree** | `string` | Power tree that will be loaded by MenuPowers
-
-**hero\_options** | `list(int)` | A list of indicies of the hero options this class can use.
-
-**default\_power\_tab** | `int` | Index of the tab to switch to when opening the Powers menu
-
-
-
-***
-#### Settings: Damage Types
-Description of engine/damage\_types.txt
-
-**damage\_type.id** | `string` | The identifier used for Item damage\_type and Power base\_damage.
-
-**damage\_type.name** | `string` | The displayed name for the value of this damage type.
-
-**damage\_type.name\_min** | `string` | The displayed name for the minimum value of this damage type.
-
-**damage\_type.name\_max** | `string` | The displayed name for the maximum value of this damage type.
-
-**damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
-
-**damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type.
-
-**damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type.
-
-
-
-***
-#### Settings: Death penalty
-Description of engine/death\_penalty.txt
-
-**enable** | `bool` | Enable the death penalty.
-
-**permadeath** | `bool` | Force permadeath for all new saves.
-
-**currency** | `int` | Remove this percentage of currency.
-
-**xp\_total** | `int` | Remove this percentage of total XP.
-
-**xp\_current\_level** | `int` | Remove this percentage of the XP gained since the last level.
-
-**random\_item** | `bool` | Removes a random item from the player's inventory.
-
-
-
-***
-#### Settings: Tooltips
-Description of engine/tooltips.txt
-
-**tooltip\_offset** | `int` | Offset in pixels from the origin point (usually mouse cursor).
-
-**tooltip\_width** | `int` | Maximum width of tooltip in pixels.
-
-**tooltip\_margin** | `int` | Padding between the text and the tooltip borders.
-
-**npc\_tooltip\_margin** | `int` | Vertical offset for NPC labels.
-
-**tooltip\_background\_border** | `int` | The pixel size of the border in "images/menus/tooltips.png".
-
-
-
-***
-#### Settings: Loot
-Description of engine/loot.txt
-
-**currency\_name** | `string` | Define the name of currency in game
-
-
-
-***
 #### StatBlock: Core stats
 Description of engine/stats.txt and enemies in enemies/
 
@@ -1886,6 +1916,8 @@ Description of enemies in enemies/
 **name** | `string` | Name
 
 **humanoid** | `bool` | This creature gives human traits when transformed into, such as the ability to talk with NPCs.
+
+**lifeform** | `bool` | Determines whether or not this entity is referred to as a living thing, such as displaying "Dead" vs "Destroyed" when their HP is 0.
 
 **level** | `int` | Level
 
@@ -1955,14 +1987,6 @@ Description of engine/stats.txt
 
 
 
-***
-#### StatBlock: XP table
-Description of engine/xp\_table.txt
-
-**level** | `int, int : Level, XP` | The amount of XP required for this level.
-
-
-
 
 
 ***
@@ -1992,16 +2016,6 @@ Description of tilesets in tilesets/
 **tileset.tile** | `int, int, int, int, int, int, int : Index, X, Y, Width, Height, X offset, Y offset` | A single tile definition.
 
 **tileset.animation** | `list(int, int, int, duration) : Tile index, X, Y, duration` | An animation for a tile. Durations are in 'ms' or 's'.
-
-
-
-***
-#### WidgetSettings
-Description of engine/widget\_settings.txt
-
-**misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
-
-**tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
 
 
 ***
@@ -2262,8 +2276,6 @@ Description of the base stats, aka "stat name" or ${STATNAME}
 **hp\_percent** | Base HP altered by percentage
 
 **mp\_percent** | Base MP altered by percentage
-
-
 
 
 
