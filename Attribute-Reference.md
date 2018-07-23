@@ -799,6 +799,8 @@ Description of menus/gamenew.txt
 
 **button\_permadeath** | `int, int, alignment : X, Y, Alignment` | Position of checkbox for toggling permadeath.
 
+**bytton\_randomize** | `int, int, alignment : X, Y, Alignment` | Position of the "Randomize" button.
+
 **name\_input** | `int, int, alignment : X, Y, Alignment` | Position of the hero name textbox.
 
 **portrait\_label** | `label` | Label for the "Choose a Portrait" text.
@@ -809,11 +811,17 @@ Description of menus/gamenew.txt
 
 **classlist\_label** | `label` | Label for the "Choose a Class" text.
 
+**classlist\_height** | `int` | Number of visible rows for the class list widget.
+
 **portrait** | `rectangle` | Position and dimensions of the portrait image.
 
 **class\_list** | `int, int, alignment : X, Y, Alignment` | Position of the class list.
 
 **show\_classlist** | `bool` | Allows hiding the class list.
+
+**random\_option** | `bool` | Initially picks a random character option (aka portrait/name).
+
+**random\_class** | `bool` | Initially picks a random character class.
 
 
 
