@@ -387,6 +387,10 @@ Description of engine/widget\_settings.txt
 
 **tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
 
+**slot.quantity\_label** | `label` | Setting for the slot quantity text.
+
+**slot.quantity\_bg\_color** | `color, int : Color, Alpha` | If a slot has a quantity, a rectangle filled with this color will be placed beneath the text.
+
 
 
 ***
@@ -1055,6 +1059,8 @@ Definition of a item qualities, items/types.txt...
 
 **quality.color** | `color` | Item quality color.
 
+**quality.overlay\_icon** | `icon_id` | The icon to be used as an overlay.
+
 
 
 ***
@@ -1697,6 +1703,8 @@ Description of powers/powers.txt
 
 **power.requires\_hpmp\_state** | `["hp", "mp"], ["percent", "not_percent", "ignore"], int : Stat, Current state, Percentage value` | Power can only be used when HP/MP matches the specified state
 
+**power.fallback\_power** | `power_id` | If the hero tries to cast this power, but does not satisfy the requires\_mp or requires\_hp properties, this power will automatically be used instead.
+
 **power.animation** | `filename` | The filename of the power animation.
 
 **power.soundfx** | `filename` | Filename of a sound effect to play when the power is used.
@@ -1842,6 +1850,8 @@ Description of powers/powers.txt
 Description of quest files in quests/
 
 **name** | `string` | A displayed name for this quest.
+
+**complete\_status** | `string` | If this status is set, the quest will be displayed as completed.
 
 **quest.requires\_status** | `list(string)` | Quest requires this campaign status
 
