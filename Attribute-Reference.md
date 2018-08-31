@@ -179,6 +179,8 @@ Description of engine/misc.txt
 
 **keep\_buyback\_on\_map\_change** | `bool` | If true, NPC buyback stocks will persist when the map changes. If false, save\_buyback is disabled.
 
+**sfx\_unable\_to\_cast** | `filename` | Sound to play when the player lacks the MP to cast a power.
+
 
 
 ***
@@ -1009,6 +1011,8 @@ Description about the class and it usage, items/items.txt...
 
 **bonus** | `repeatable(predefined_string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example  bonus=hp, 50
 
+**bonus\_power\_level** | `repeatable(power_id, int) : Base power, Bonus levels` | Grants bonus levels to a given base power.
+
 **soundfx** | `filename` | Sound effect filename to play for the specific item.
 
 **gfx** | `filename` | Filename of an animation set to display when the item is equipped.
@@ -1076,6 +1080,8 @@ Definition of a item sets, items/sets.txt...
 **color** | `color` | A specific of color for the set.
 
 **bonus** | `repeatable(int, string, int) : Required set item count, Stat name, Value` | Bonus to append to items in the set.
+
+**bonus\_power\_level** | `repeatable(int, power_id, int) : Required set item count, Base power, Bonus levels` | Grants bonus levels to a given base power.
 
 
 
@@ -1702,8 +1708,6 @@ Description of powers/powers.txt
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
 **power.requires\_hpmp\_state** | `["hp", "mp"], ["percent", "not_percent", "ignore"], int : Stat, Current state, Percentage value` | Power can only be used when HP/MP matches the specified state
-
-**power.fallback\_power** | `power_id` | If the hero tries to cast this power, but does not satisfy the requires\_mp or requires\_hp properties, this power will automatically be used instead.
 
 **power.animation** | `filename` | The filename of the power animation.
 
