@@ -15,6 +15,7 @@
 
 ## For Modders
 
+* [Developer Console](https://github.com/clintbellanger/flare-engine/wiki/Developer-Console) - How to enable and use the Developer Console.
 * [Creating an empty mod](https://github.com/clintbellanger/flare-engine/wiki/Creating-an-empty-mod) - How to get started with modding.
 * [Animation Definitions](https://github.com/clintbellanger/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
 * [Tile Set Definitions](https://github.com/clintbellanger/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
