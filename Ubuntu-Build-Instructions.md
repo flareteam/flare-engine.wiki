@@ -6,8 +6,8 @@ You need **sudo** permissions to build Flare.
 
 This is the easiest way to get the latest code and data. It skips using git. So this is useful if you want to build the game once to try the latest version, but not if you want to stay up to date. (See the Optional section below on using git instead.)
 
-* https://github.com/clintbellanger/flare-engine use the "Download" button on the bottom of the sidebar. Direct link https://github.com/clintbellanger/flare-engine/archive/master.zip
-* https://github.com/clintbellanger/flare-game use the "Download" button on the bottom of the sidebar. Direct link https://github.com/clintbellanger/flare-game/archive/master.zip
+* https://github.com/flareteam/flare-engine use the "Download" button on the bottom of the sidebar. Direct link https://github.com/flareteam/flare-engine/archive/master.zip
+* https://github.com/flareteam/flare-game use the "Download" button on the bottom of the sidebar. Direct link https://github.com/flareteam/flare-game/archive/master.zip
 
 Then uncompress both of these files somewhere temporary and easy to get back to. Like maybe your home folder.
 You should end up with one folder called "flare-engine" and one called "flare-game".
@@ -42,8 +42,8 @@ Install the git tool in Ubuntu:
 
 Next, use git to clone flare. This makes a full copy of the project on your local machine. These commands will create the flare-engine and flare-game folders in your current working directory and download the data. So make sure to run these in the parent folder where you want flare-engine and flare-game to stay.
 
-    git clone https://github.com/clintbellanger/flare-engine.git
-    git clone https://github.com/clintbellanger/flare-game.git
+    git clone https://github.com/flareteam/flare-engine.git
+    git clone https://github.com/flareteam/flare-game.git
 
 Warning: this is a larger download than step 1 above because it's getting the history of the project, not just the latest snapshot.
 
@@ -59,4 +59,4 @@ Do the same inside the flare-game folder. This command grabs just the changes si
 
 See the INSTALL.engine file for general build instructions.
 
-https://github.com/clintbellanger/flare-engine/blob/master/INSTALL.engine
+https://github.com/flareteam/flare-engine/blob/master/INSTALL.engine

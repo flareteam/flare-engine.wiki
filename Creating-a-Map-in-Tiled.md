@@ -80,7 +80,7 @@ Save your map and then go to `File -> Export`. Under the filetype, select "Flare
 
 ## Tileset Definition
 
-If we had created our own tileset, this would be the point where we would need to create our tileset definition for Flare. Since we already have one created for us, we'll take this oppourtunty to briefly review its contents. A full explaination of tileset defintions can be found [here](https://github.com/clintbellanger/flare-engine/wiki/Tile-Set-Definitions).
+If we had created our own tileset, this would be the point where we would need to create our tileset definition for Flare. Since we already have one created for us, we'll take this oppourtunty to briefly review its contents. A full explaination of tileset defintions can be found [here](https://github.com/flareteam/flare-engine/wiki/Tile-Set-Definitions).
 
 ```
 # tileset_default.txt
