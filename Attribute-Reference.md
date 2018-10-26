@@ -369,6 +369,8 @@ Description of engine/loot.txt
 
 **drop\_radius** | `int` | The distance (in tiles) away from the origin that loot can drop
 
+**hide\_radius** | `float` | If an entity is within this radius relative to a piece of loot, the label will be hidden unless highlighted with the cursor.
+
 
 
 ***
@@ -1376,26 +1378,6 @@ Description of menus/minimap.txt
 
 
 ***
-#### MenuNPCActions
-Description of menus/npc.txt
-
-**background\_color** | `color, int : Color, Alpha` | Color and alpha of the menu's background.
-
-**topic\_normal\_color** | `color` | The normal color of a generic topic text.
-
-**topic\_hilight\_color** | `color` | The color of generic topic text when it's hovered over or selected.
-
-**vendor\_normal\_color** | `color` | The normal color of the vendor option text.
-
-**vendor\_hilight\_color** | `color` | The color of vendor option text when it's hovered over or selected.
-
-**cancel\_normal\_color** | `color` | The normal color of the option to close the menu.
-
-**cancel\_hilight\_color** | `color` | The color of the option to close the menu when it's hovered over or selected.
-
-
-
-***
 #### MenuNumPicker
 Description of menus/num\_picker.txt
 
@@ -1528,6 +1510,18 @@ Description of menus/talker.txt
 **font\_who** | `predefined_string` | Font style to use for the name of the currently talking person.
 
 **font\_dialog** | `predefined_string` | Font style to use for the dialog text.
+
+**topic\_color\_normal** | `color` | The normal color for topic text.
+
+**topic\_color\_hover** | `color` | The color for topic text when highlighted.
+
+**topic\_color\_normal** | `color` | The color for topic text when clicked.
+
+**trade\_color\_normal** | `color` | The normal color for the "Trade" text.
+
+**trade\_color\_hover** | `color` | The color for the "Trade" text when highlighted.
+
+**trade\_color\_normal** | `color` | The color for the "Trade" text when clicked.
 
 
 
@@ -2118,8 +2112,6 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
-
-
 
 
 
