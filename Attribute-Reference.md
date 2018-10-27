@@ -1565,6 +1565,8 @@ Description of mod settings.txt
 #### NPC
 Description of NPCs in npcs/
 
+**dialog.id** | `string` | A unique identifer used to reference this dialog.
+
 **dialog.him** | `repeatable(string)` | A line of dialog from the NPC.
 
 **dialog.her** | `repeatable(string)` | A line of dialog from the NPC.
@@ -1584,6 +1586,10 @@ Description of NPCs in npcs/
 **dialog.portrait\_her** | `repeatable(filename)` | Filename of a portrait to display for the NPC during this dialog.
 
 **dialog.portrait\_you** | `repeatable(filename)` | Filename of a portrait to display for the player during this dialog.
+
+**dialog.response** | `repeatable(string)` | A dialog ID to present as a selectable response. This key must precede the dialog text line.
+
+**dialog.response\_only** | `bool` | If true, this dialog topic will only appear when explicitly referenced with the "response" key.
 
 **name** | `string` | NPC's name.
 
