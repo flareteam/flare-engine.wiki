@@ -5,21 +5,39 @@ Here's how to create an empty mod.
 3. Edit `settings.txt` to describe your mod:
 
 ```
-# settings.txt
+## settings.txt
 
 description=Some text describing the mod
 
-# list of mods we depend on
+
+## version of this mod
+version=1.0
+
+
+## list of mods we depend on
 requires=fantasycore,empyrean_campaign
 
-# "games" are used to group mods that work together
-# using "default" as the game will allow it to be used with any game
+## using the ':' character, you can specify the minimum and maximum versions of a required mod. Using '0' omits the version requirement. Here are some examples of using this syntax:
+
+## fantasycore >= 1.0 required
+# requires=fantasycore:1.0:0
+
+## fantasycore <= 1.0 required
+# requires=fantasycore:0:1.0
+
+## fantasycore >= 1.0 and <= 2.0 required
+# requires=fantasycore:1.0:2.0
+
+
+## "games" are used to group mods that work together
+## using "default" as the game will allow it to be used with any game
 game=flare-game
 
-# the following control which engine versions are required for the mod
-# if in doubt, feel free to omit these
-# version_min=0.20
-# version_max=1.0
+
+## the following control which engine versions are required for the mod
+## if in doubt, feel free to omit these
+# engine_version_min=0.90.01
+# engine_version_max=1.0
 ```
 
 4. Start making your mod!
