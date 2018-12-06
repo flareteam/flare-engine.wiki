@@ -10,8 +10,8 @@ Here's how to create an empty mod.
 description=Some text describing the mod
 
 
-## version of this mod
-version=1.0
+## version of this mod. Flare version numbers are in the format: major.minor.patch
+version=1.0.02
 
 
 ## list of mods we depend on
