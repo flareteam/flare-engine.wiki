@@ -173,6 +173,8 @@ Description of engine/misc.txt
 
 **save\_onexit** | `bool` | Save the game upon quitting to the title screen or desktop.
 
+**save\_pos\_onexit** | `bool` | If the game gets saved on exiting, store the player's current position instead of the map spawn position.
+
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
 **save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
@@ -389,11 +391,15 @@ Description of engine/widget\_settings.txt
 
 **misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
 
+**misc.colorblind\_highlight\_offset** | `int, int : X offset, Y offset` | The pixel offset of the '*' marker on highlighted icons in colorblind mode.
+
 **tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
 
 **slot.quantity\_label** | `label` | Setting for the slot quantity text.
 
 **slot.quantity\_bg\_color** | `color, int : Color, Alpha` | If a slot has a quantity, a rectangle filled with this color will be placed beneath the text.
+
+**listbox.text\_margin** | `int, int : Left margin, Right margin` | The pixel margin to leave on the left and right sides of listbox element text.
 
 
 
@@ -581,8 +587,6 @@ Description of menus/config.txt
 
 **language\_height** | `int` | Number of visible rows for the "Language" list box.
 
-**combat\_text** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Show combat text" checkbox relative to the frame.
-
 **show\_fps** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Show FPS" checkbox relative to the frame.
 
 **colorblind** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Colorblind Mode" checkbox relative to the frame.
@@ -590,12 +594,6 @@ Description of menus/config.txt
 **hardware\_cursor** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Hardware mouse cursor" checkbox relative to the frame.
 
 **dev\_mode** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Developer Mode" checkbox relative to the frame.
-
-**loot\_tooltips** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Always show loot labels" checkbox relative to the frame.
-
-**statbar\_labels** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Always show stat bar labels" checkbox relative to the frame.
-
-**auto\_equip** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Automatically equip items" checkbox relative to the frame.
 
 **subtitles** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Subtitles" checkbox relative to the frame.
 
@@ -637,6 +635,8 @@ Description of menus/config.txt
 
 **dpi\_scaling** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "DPI scaling" checkbox relative to the frame.
 
+**parallax\_layers** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Parallax Layers" checkbox relative to the frame.
+
 **change\_gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Allow changing gamma" checkbox relative to the frame.
 
 **gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Gamma" slider relative to the frame.
@@ -650,6 +650,10 @@ Description of menus/config.txt
 **mouse\_aim** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Mouse aim" checkbox relative to the frame.
 
 **no\_mouse** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Do not use mouse" checkbox relative to the frame.
+
+**mouse\_move\_swap** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Swap mouse movement button" checkbox relative to the frame.
+
+**mouse\_move\_attack** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Attack with mouse movement" checkbox relative to the frame.
 
 **joystick\_deadzone** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick Deadzone" slider relative to the frame.
 
@@ -995,6 +999,8 @@ Description about the class and it usage, items/items.txt...
 
 **book** | `filename` | A book file to open when this item is activated.
 
+**book\_is\_readable** | `bool` | If true, "read" is displayed in the tooltip instead of "use". Defaults to true.
+
 **quality** | `predefined_string` | Item quality matching an id in items/qualities.txt
 
 **item\_type** | `predefined_string` | Equipment slot matching an id in items/types.txt
@@ -1187,6 +1193,14 @@ Description of menus/actionbar.txt
 
 **log\_menu** | `point` | Position for the Log menu button.
 
+**loot\_tip\_toggle** | `point` | Position for the button used to toggle loot tooltip visibility.
+
+**minimap\_mode\_toggle** | `point` | Position for the button used to toggle the mini-map mode.
+
+**statbar\_label\_toggle** | `point` | Position for the button used to toggle always showing the statbar labels.
+
+**combat\_text\_toggle** | `point` | Position for the button used to toggle the display of combat text.
+
 
 
 ***
@@ -1209,6 +1223,8 @@ Description of books in books/
 
 **image.image** | `filename` | Filename of the image.
 
+**image\_icon** | `icon_id` | Use an icon as the image instead of a file.
+
 **image.requires\_status** | `list(string)` | Image requires these campaign statuses in order to be visible.
 
 **image.requires\_not\_status** | `list(string)` | Image must not have any of these campaign statuses in order to be visible.
@@ -1216,6 +1232,8 @@ Description of books in books/
 **text.text\_pos** | `int, int, int, ["left", "center", "right"] : X, Y, Width, Text justify` | Position of the text.
 
 **text.text\_font** | `color, string : Font color, Font style` | Font color and style.
+
+**text.shadow** | `bool` | If true, the text will have a black shadow like the text labels in various menus.
 
 **text.text** | `string` | The text to be displayed.
 
@@ -1228,6 +1246,12 @@ Description of books in books/
 **button.button\_image** | `filename` | Image file to use for this button. Default is the normal menu button.
 
 **button.text** | `string` | Optional text label for the button.
+
+**book.${EVENT\_COMPONENT}** | `Event components to execute when the button is clicked. See the definitions in EventManager for possible attributes.` | 
+
+**event\_open.${EVENT\_COMPONENT}** | `Event components to execute when the book is opened. See the definitions in EventManager for possible attributes.` | 
+
+**event\_close.${EVENT\_COMPONENT}** | `Event components to execute when the book is closed. See the definitions in EventManager for possible attributes.` | 
 
 
 
@@ -1336,6 +1360,8 @@ Description of menus/exit.txt
 Description of menus/inventory.txt
 
 **close** | `point` | Position of the close button.
+
+**auto\_equip** | `point` | Position of the auto-equip toggle switch.
 
 **equipment\_slot** | `repeatable(int, int, string) : X, Y, Slot Type` | Position and item type of an equipment slot.
 
