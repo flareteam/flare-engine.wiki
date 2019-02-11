@@ -27,7 +27,8 @@ The first and fast way to define the animations is to setup the frames in a grid
 
     ...
 
-![A skeleton setup in a grid](images/animations_first.png)
+**(Note: The image below is incorrect. Rows represent each of the 8 possible directions. Columns represent frames of animation.)**
+![A skeleton setup in a grid](https://raw.githubusercontent.com/wiki/flareteam/flare-engine/images/animations_first.png)
 
 **Comments** begin with a # symbol. These should be on a line by themselves.
 
@@ -43,14 +44,14 @@ Generally the sections describe animations, which are mounted vertically.
 The first frame is defined by the **position**, and the number of frames is
 given by **frames**.
 
-**position** describes the starting row, first row is 0.
+**position** describes the starting frame for an action. The first frame is 0.
 
-**frames** describes the number of frames. The ending row will be **position** + **frames** - 1.
+**frames** describes the number of frames. The ending column will be **position** + **frames** - 1.
 The -1 is explained by the start at 0.
-So the run section from above starts at the fourth row (0,1,2,3 indexes are before the run section)
-and the last frame is in the 11 row (4+8-1).
+So the run section from above starts at the fourth column (0,1,2,3 indexes are before the run section)
+and the last frame is in the 11 column (4+8-1).
 
-**duration** defines how long each frame is displayed. The time is in ticks. One tick is 1/30 second.
+**duration** defines how long each frame is displayed in either milliseconds (ms) or seconds (s). Examples: **400ms**, **2s**
 
 **type** can have different values describing how to compose the images to an animation, possible values are:
 
@@ -101,7 +102,7 @@ they will be moved as close together as possible, so they do not overlap yet.
 As different images have different widthes and heights, this will not result in just
 a smaller grid, but in a fairly random fashion:
 
-![A skeleton setup in a well packed fashion](images/animations_second.png)
+![A skeleton setup in a well packed fashion](https://github.com/flareteam/flare-engine/wiki/images/animations_second.png)
 
 The game engine draws the single images by copying rectangles out of the image onto screen.
 That's why we need to care for rectangles and not for the actual shape of the image.
@@ -153,7 +154,7 @@ The number have this meaning:
 
 The **index** describes the position in the former rows. It ranges from 0 up to **frames** (excluded).
 
-**direction** describes the column of the former grid.
+**direction** describes the row of the former grid.
 
 **x, y, width, height** describes where to find the rectangle for this animation frame.
 x,y is the starting point in the image from the upper left corner and width, height describe the size
