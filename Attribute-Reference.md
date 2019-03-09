@@ -45,7 +45,7 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `label`, defined as: `"hidden"` **or** `int, int, ["left", "right", "center"], ["top", "center", "bottom"], string : X, Y, Justify, Vertical Align, Font style`. The font style can be any style defined in engine/font\_settings.txt.
 
-`loot`, defined as: `filename` **or** `["currency", item_id], ["fixed", int], int, int : Item, Drop chance, Min quantity, Max quantity`. There is a limitation when defining as part of a list(...): filenames can only be used in the first list element.
+`loot`, defined as: `filename` **or** `["currency", item_id], ["fixed", float], int, int : Item, Drop chance, Min quantity, Max quantity`. There is a limitation when defining as part of a list(...): filenames can only be used in the first list element.
 
 `version`, defined as: a string of three numbers, separated by dots (e.g. "1.2.03")
 
@@ -564,174 +564,6 @@ Description of engine/font\_colors.txt
 
 
 ***
-#### GameStateConfigBase
-Description of menus/config.txt
-
-**button\_ok** | `int, int, alignment : X, Y, Alignment` | Position of the "OK" button.
-
-**button\_defaults** | `int, int, alignment : X, Y, Alignment` | Position of the "Defaults" button.
-
-**button\_cancel** | `int, int, alignment : X, Y, Alignment` | Position of the "Cancel" button.
-
-**listbox\_scrollbar\_offset** | `int` | Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
-
-**frame\_offset** | `point` | Offset for all the widgets contained under each tab.
-
-**tab\_offset** | `point` | Offset for the row of tabs.
-
-**music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
-
-**sound\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Sound Volume" slider relative to the frame.
-
-**language** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Language" list box relative to the frame.
-
-**language\_height** | `int` | Number of visible rows for the "Language" list box.
-
-**show\_fps** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Show FPS" checkbox relative to the frame.
-
-**colorblind** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Colorblind Mode" checkbox relative to the frame.
-
-**hardware\_cursor** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Hardware mouse cursor" checkbox relative to the frame.
-
-**dev\_mode** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Developer Mode" checkbox relative to the frame.
-
-**subtitles** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Subtitles" checkbox relative to the frame.
-
-**activemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Active Mods" list box relative to the frame.
-
-**activemods\_height** | `int` | Number of visible rows for the "Active Mods" list box.
-
-**inactivemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Available Mods" list box relative to the frame.
-
-**inactivemods\_height** | `int` | Number of visible rows for the "Available Mods" list box.
-
-**activemods\_shiftup** | `point` | Position of the button to shift mods up in "Active Mods" relative to the frame.
-
-**activemods\_shiftdown** | `point` | Position of the button to shift mods down in "Active Mods" relative to the frame.
-
-**activemods\_deactivate** | `point` | Position of the "Disable" button relative to the frame.
-
-**inactivemods\_activate** | `point` | Position of the "Enable" button relative to the frame.
-
-
-
-***
-#### GameStateConfigDesktop
-Description of menus/config.txt
-
-**renderer** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Renderer" list box relative to the frame.
-
-**renderer\_height** | `int` | Number of visible rows for the "Renderer" list box.
-
-**fullscreen** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Full Screen Mode" checkbox relative to the frame.
-
-**mouse\_move** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Move hero using mouse" checkbox relative to the frame.
-
-**hwsurface** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Hardware surfaces" checkbox relative to the frame.
-
-**vsync** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "V-Sync" checkbox relative to the frame.
-
-**texture\_filter** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Texture Filtering" checkbox relative to the frame.
-
-**dpi\_scaling** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "DPI scaling" checkbox relative to the frame.
-
-**parallax\_layers** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Parallax Layers" checkbox relative to the frame.
-
-**change\_gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Allow changing gamma" checkbox relative to the frame.
-
-**gamma** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Gamma" slider relative to the frame.
-
-**enable\_joystick** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Use joystick" checkbox relative to the frame.
-
-**joystick\_device** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick" list box relative to the frame.
-
-**joystick\_device\_height** | `int` | Number of visible rows for the "Joystick" list box.
-
-**mouse\_aim** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Mouse aim" checkbox relative to the frame.
-
-**no\_mouse** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Do not use mouse" checkbox relative to the frame.
-
-**mouse\_move\_swap** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Swap mouse movement button" checkbox relative to the frame.
-
-**mouse\_move\_attack** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Attack with mouse movement" checkbox relative to the frame.
-
-**joystick\_deadzone** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Joystick Deadzone" slider relative to the frame.
-
-**secondary\_offset** | `point` | Offset of the second (and third) columns of keybinds.
-
-**keybinds\_bg\_color** | `color` | Background color for the keybindings scrollbox.
-
-**keybinds\_bg\_alpha** | `int` | Alpha value for the keybindings scrollbox background color.
-
-**scrollpane** | `rectangle` | Position of the keybinding scrollbox relative to the frame.
-
-**scrollpane\_contents** | `int` | The vertical size of the keybinding scrollbox's contents.
-
-**cancel** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Cancel" keybind relative to the keybinding scrollbox.
-
-**accept** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Accept" keybind relative to the keybinding scrollbox.
-
-**up** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Up" keybind relative to the keybinding scrollbox.
-
-**down** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Down" keybind relative to the keybinding scrollbox.
-
-**left** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Left" keybind relative to the keybinding scrollbox.
-
-**right** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Right" keybind relative to the keybinding scrollbox.
-
-**bar1** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar1" keybind relative to the keybinding scrollbox.
-
-**bar2** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar2" keybind relative to the keybinding scrollbox.
-
-**bar3** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar3" keybind relative to the keybinding scrollbox.
-
-**bar4** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar4" keybind relative to the keybinding scrollbox.
-
-**bar5** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar5" keybind relative to the keybinding scrollbox.
-
-**bar6** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar6" keybind relative to the keybinding scrollbox.
-
-**bar7** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar7" keybind relative to the keybinding scrollbox.
-
-**Bar8** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar8" keybind relative to the keybinding scrollbox.
-
-**bar9** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar9" keybind relative to the keybinding scrollbox.
-
-**bar0** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Bar0" keybind relative to the keybinding scrollbox.
-
-**main1** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Main1" keybind relative to the keybinding scrollbox.
-
-**main2** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Main2" keybind relative to the keybinding scrollbox.
-
-**character** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Character" keybind relative to the keybinding scrollbox.
-
-**inventory** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Inventory" keybind relative to the keybinding scrollbox.
-
-**powers** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Powers" keybind relative to the keybinding scrollbox.
-
-**log** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Log" keybind relative to the keybinding scrollbox.
-
-**ctrl** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Ctrl" keybind relative to the keybinding scrollbox.
-
-**shift** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Shift" keybind relative to the keybinding scrollbox.
-
-**alt** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Alt" keybind relative to the keybinding scrollbox.
-
-**delete** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Delete" keybind relative to the keybinding scrollbox.
-
-**actionbar** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "ActionBar Accept" keybind relative to the keybinding scrollbox.
-
-**actionbar\_back** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "ActionBar Left" keybind relative to the keybinding scrollbox.
-
-**actionbar\_forward** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "ActionBar Right" keybind relative to the keybinding scrollbox.
-
-**actionbar\_use** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "ActionBar Use" keybind relative to the keybinding scrollbox.
-
-**developer\_menu** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Developer Menu" keybind relative to the keybinding scrollbox.
-
-
-
-***
 #### Cutscene
 Description of cutscenes in cutscenes/
 
@@ -1193,14 +1025,6 @@ Description of menus/actionbar.txt
 
 **log\_menu** | `point` | Position for the Log menu button.
 
-**loot\_tip\_toggle** | `point` | Position for the button used to toggle loot tooltip visibility.
-
-**minimap\_mode\_toggle** | `point` | Position for the button used to toggle the mini-map mode.
-
-**statbar\_label\_toggle** | `point` | Position for the button used to toggle always showing the statbar labels.
-
-**combat\_text\_toggle** | `point` | Position for the button used to toggle the display of combat text.
-
 
 
 ***
@@ -1294,6 +1118,48 @@ Description of menus/character.txt
 
 
 ***
+#### MenuConfig
+Description of menus/config.txt
+
+**button\_ok** | `int, int, alignment : X, Y, Alignment` | Position of the "OK" button. Not used in the pause menu.
+
+**button\_defaults** | `int, int, alignment : X, Y, Alignment` | Position of the "Defaults" button. Not used in the pause menu.
+
+**button\_cancel** | `int, int, alignment : X, Y, Alignment` | Position of the "Cancel" button. Not used in the pause menu.
+
+**listbox\_scrollbar\_offset** | `int` | Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
+
+**frame\_offset** | `point` | Offset for all the widgets contained under each tab.
+
+**tab\_offset** | `point` | Offset for the row of tabs.
+
+**activemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Active Mods" list box relative to the frame.
+
+**activemods\_height** | `int` | Number of visible rows for the "Active Mods" list box.
+
+**inactivemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Available Mods" list box relative to the frame.
+
+**inactivemods\_height** | `int` | Number of visible rows for the "Available Mods" list box.
+
+**activemods\_shiftup** | `point` | Position of the button to shift mods up in "Active Mods" relative to the frame.
+
+**activemods\_shiftdown** | `point` | Position of the button to shift mods down in "Active Mods" relative to the frame.
+
+**activemods\_deactivate** | `point` | Position of the "Disable" button relative to the frame.
+
+**inactivemods\_activate** | `point` | Position of the "Enable" button relative to the frame.
+
+**scrollpane** | `rectangle` | Position of the keybinding scrollbox relative to the frame.
+
+**scrollpane\_padding** | `int, int : Horizontal padding, Vertical padding` | Pixel padding for each item listed in a tab's scroll box.
+
+**scrollpane\_separator\_color** | `color` | Color of the separator line in between scroll box items.
+
+**keybinds\_bg\_color** | `color, int : Color, Alpha` | Background color and alpha for the keybindings scrollbox.
+
+
+
+***
 #### Menu
 Description of menus in menus/
 
@@ -1331,22 +1197,6 @@ Description of menus/enemy.txt
 
 **text\_pos** | `label` | Position of the text displaying the enemy's name and level.
 
-
-
-***
-#### MenuExit
-Description of menus/exit.txt
-
-**title** | `label` | Position of the "Paused" text.
-
-**exit** | `point` | Position of the "Save and Exit" button.
-
-**continue** | `point` | Position of the "Continue" button.
-
-**music\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Music Volume" slider relative to the frame.
-
-**sound\_volume** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Sound Volume" slider relative to the frame.
-
 **enable\_overlay** | `bool` | If true, shows an overlay of the last message on top of other menus.
 
 **start\_at\_bottom** | `bool` | If true, messages start at the bottom and get pushed up. If false, messages start at the top and get pushed down.
@@ -1360,8 +1210,6 @@ Description of menus/exit.txt
 Description of menus/inventory.txt
 
 **close** | `point` | Position of the close button.
-
-**auto\_equip** | `point` | Position of the auto-equip toggle switch.
 
 **equipment\_slot** | `repeatable(int, int, string) : X, Y, Slot Type` | Position and item type of an equipment slot.
 
@@ -2144,10 +1992,6 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
-
-
-
-
 
 
 
