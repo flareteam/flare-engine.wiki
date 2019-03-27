@@ -123,6 +123,14 @@ Description of engine/mouse\_cursor.txt
 
 **attack** | `filename` | Filename of an image for the cursor when attacking enemies.
 
+**lowhp\_normal** | `filename` | Filename of an image for the normal cursor when health is low.
+
+**lowhp\_interact** | `filename` | Filename of an image for the object interaction cursor when health is low.
+
+**lowhp\_talk** | `filename` | Filename of an image for the NPC interaction cursor when health is low.
+
+**lowhp\_attack** | `filename` | Filename of an image for the cursor when attacking enemies and health is low.
+
 
 
 
@@ -881,6 +889,8 @@ Description about the class and it usage, items/items.txt...
 
 **quest\_item** | `bool` | If true, this item is a quest item and can not be dropped, stashed, or sold.
 
+**no\_stash** | `bool` | If true, this item can not be stashed.
+
 
 
 ***
@@ -1361,6 +1371,8 @@ Description of menus/hp.txt, menus/mp.txt, menus/xp.txt
 
 **bar\_gfx\_background** | `filename` | Filename of the image to use for the base of the bar.
 
+**hide\_timeout** | `duration` | Hide HP and MP bar if full mana or health, after given amount of seconds; Hide XP bar if no changes in XP points for given amount of seconds. 0 disable hiding.
+
 
 
 ***
@@ -1802,6 +1814,8 @@ Description of heroes in engine/avatar/ and enemies in enemies/
 **sfx\_block** | `repeatable(filename)` | Filename of sound effect for blocking an incoming hit.
 
 **sfx\_levelup** | `filename` | Filename of sound effect for leveling up.
+
+**sfx\_lowhp** | `filename, bool : Sound file, loop` | Filename of sound effect for low health warning. Optionally, it can be looped.
 
 
 
