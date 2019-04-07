@@ -409,6 +409,8 @@ Description of engine/widget\_settings.txt
 
 **listbox.text\_margin** | `int, int : Left margin, Right margin` | The pixel margin to leave on the left and right sides of listbox element text.
 
+**horizontal\_list.text\_width** | `int` | The pixel width of the text area that displays the currently selected item. Default is 150 pixels;
+
 
 
 ***
