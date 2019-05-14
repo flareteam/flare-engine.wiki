@@ -441,7 +441,7 @@ Description of events in maps/ and npcs/
 
 **event.tooltip** | `string` | Tooltip for event
 
-**event.power\_path** | `["hero", point]` | Event power path
+**event.power\_path** | `int, int, ["hero", point] : Source X, Source Y, Destination` | Path that an event power will take.
 
 **event.power\_damage** | `int, int : Min, Max` | Range of power damage
 
@@ -1595,7 +1595,7 @@ Description of powers/powers.txt
 
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
-**power.requires\_hpmp\_state** | `["hp", "mp"], ["percent", "not_percent", "ignore"], int : Stat, Current state, Percentage value` | Power can only be used when HP/MP matches the specified state
+**power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "ignore"], int , ["percent", "not_percent", "ignore"], int : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
 
 **power.animation** | `filename` | The filename of the power animation.
 
