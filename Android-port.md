@@ -1,6 +1,6 @@
 ## Download
 
-[flare-v1.10.apk](https://sourceforge.net/projects/flare-game/files/Android/flare-v1.09.01.apk/download) (4.7 MB)
+[flare-v1.10.apk](https://sourceforge.net/projects/flare-game/files/Android/flare-v1.10.apk/download) (4.7 MB)
 
 ## Installing game data
 
