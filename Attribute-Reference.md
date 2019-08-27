@@ -109,6 +109,8 @@ Description of engine/combat\_text.txt
 
 **offset** | `int` | The vertical offset for the combat text's starting position.
 
+**fade\_duration** | `duration` | How long the combat text will spend fading out in 'ms' or 's'.
+
 
 
 ***
@@ -190,6 +192,8 @@ Description of engine/misc.txt
 **keep\_buyback\_on\_map\_change** | `bool` | If true, NPC buyback stocks will persist when the map changes. If false, save\_buyback is disabled.
 
 **sfx\_unable\_to\_cast** | `filename` | Sound to play when the player lacks the MP to cast a power.
+
+**combat\_aborts\_npc\_interact** | `bool` | If true, the NPC dialog and vendor menus will be closed if the player is attacked.
 
 
 
@@ -891,7 +895,7 @@ Description about the class and it usage, items/items.txt...
 
 **quest\_item** | `bool` | If true, this item is a quest item and can not be dropped, stashed, or sold.
 
-**no\_stash** | `bool` | If true, this item can not be stashed.
+**no\_stash** | `["ignore", "private", "shared", "all"]` | If not set to 'ignore', this item will not be able to be put in the corresponding stash.
 
 
 
@@ -1209,6 +1213,10 @@ Description of menus/enemy.txt
 
 **text\_pos** | `label` | Position of the text displaying the enemy's name and level.
 
+**bar\_fill\_offset** | `point` | Offset of the bar's fill graphics relative to the bar\_pos X/Y.
+
+**bar\_fill\_size** | `int, int : Width, Height` | Size of the bar's fill graphics. If not defined, the width/height of bar\_pos is used.
+
 **enable\_overlay** | `bool` | If true, shows an overlay of the last message on top of other menus.
 
 **start\_at\_bottom** | `bool` | If true, messages start at the bottom and get pushed up. If false, messages start at the top and get pushed down.
@@ -1374,6 +1382,10 @@ Description of menus/hp.txt, menus/mp.txt, menus/xp.txt
 **bar\_gfx\_background** | `filename` | Filename of the image to use for the base of the bar.
 
 **hide\_timeout** | `duration` | Hide HP and MP bar if full mana or health, after given amount of seconds; Hide XP bar if no changes in XP points for given amount of seconds. 0 disable hiding.
+
+**bar\_fill\_offset** | `point` | Offset of the bar's fill graphics relative to the bar\_pos X/Y.
+
+**bar\_fill\_size** | `int, int : Width, Height` | Size of the bar's fill graphics. If not defined, the width/height of bar\_pos is used.
 
 
 
