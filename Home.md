@@ -15,11 +15,20 @@
 
 ## For Modders
 
+### Getting started
 * [Developer Console](https://github.com/flareteam/flare-engine/wiki/Developer-Console) - How to enable and use the Developer Console.
 * [Creating an empty mod](https://github.com/flareteam/flare-engine/wiki/Creating-an-empty-mod) - How to get started with modding.
-* [Animation Definitions](https://github.com/flareteam/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
-* [Tile Set Definitions](https://github.com/flareteam/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
-* [Power Definitions](https://github.com/flareteam/flare-engine/wiki/Power-Definitions) - Explanation of powers.
-* [Attribute Reference](https://github.com/flareteam/flare-engine/wiki/Attribute-Reference) - Minimalistic reference of entities attributes.
-* [Converting items to CSV](https://github.com/flareteam/flare-engine/wiki/Converting-items-to-CSV) - A possibly easier way of working with lots of items
+* [Attribute Reference](https://github.com/flareteam/flare-engine/wiki/Attribute-Reference) - Minimalistic reference of all mod configuration files.
+
+### Mapping
 * [Creating a Map in Tiled](https://github.com/flareteam/flare-engine/wiki/Creating-a-Map-in-Tiled) - A step-by-step guide to creating a map using the [flare-starter-pack](https://github.com/dorkster/flare-starter-pack).
+* [Tile Set Definitions](https://github.com/flareteam/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
+
+### Animations
+* [Animation Definitions](https://github.com/flareteam/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
+
+### Powers
+* [Power Definitions](https://github.com/flareteam/flare-engine/wiki/Power-Definitions) - Explanation of powers.
+
+### Items
+* [Converting items to CSV](https://github.com/flareteam/flare-engine/wiki/Converting-items-to-CSV) - A possibly easier way of working with lots of items
