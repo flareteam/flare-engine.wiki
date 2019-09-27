@@ -185,6 +185,8 @@ Description of engine/misc.txt
 
 **save\_pos\_onexit** | `bool` | If the game gets saved on exiting, store the player's current position instead of the map spawn position.
 
+**save\_oncutscene** | `bool` | Saves the game when triggering any cutscene via an Event.
+
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
 **save\_buyback** | `bool` | Saves the vendor buyback stock whenever the game is saved.
