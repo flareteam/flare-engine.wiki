@@ -37,7 +37,7 @@ Tile sets are specified in the headers of map files. Example:
 
     tileset=tileset_cave.txt
 
-## Multiple images in a single tileset definitions
+## Multiple images in a single tileset definition
 
 The tileset defintion can be broken up with sections, like so:
 
