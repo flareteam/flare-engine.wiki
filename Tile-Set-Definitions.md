@@ -36,3 +36,17 @@ The block of x,y,duration can be repeated (up to 64 tiles for one tile). These x
 Tile sets are specified in the headers of map files. Example:
 
     tileset=tileset_cave.txt
+
+## Multiple images in a single tileset definitions
+
+The tileset defintion can be broken up with sections, like so:
+
+```
+[tileset]
+img=images/tileset1.png
+tile=1,...
+
+[tileset]
+img=images/tileset2.png
+tile=2,...
+```
