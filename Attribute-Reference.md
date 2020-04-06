@@ -37,7 +37,7 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `predefined_string`, same as a string, but uses a value defined elsewhere
 
-`alignment`, defined as: `["topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright"]`
+`alignment`, defined as: `["topleft", "top", "topright", "left", "center", "right", "bottomleft", "bottom", "bottomright", "frame_topleft", "frame_top", "frame_topright", "frame_left", "frame_center", "frame_right", "frame_bottomleft", "frame_bottom", "frame_bottomright"]`
 
 `direction`, defined as: `["N", "NE", "E", "SE", "S", "SW", "W", "NW", int]`. If defined as an integer, the value must be between 0-7 inclusive.
 
@@ -186,6 +186,8 @@ Description of engine/misc.txt
 **save\_pos\_onexit** | `bool` | If the game gets saved on exiting, store the player's current position instead of the map spawn position.
 
 **save\_oncutscene** | `bool` | Saves the game when triggering any cutscene via an Event.
+
+**save\_anywhere** | `bool` | Saves the game when using a button.
 
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
@@ -532,6 +534,8 @@ Description of events in maps/ and npcs/
 **event.chance\_exec** | `int` | Percentage chance that this event will execute when triggered.
 
 **event.respec** | `["xp", "stats", "powers"], bool : Respec mode, Ignore class defaults` | Resets various aspects of the character's progression. Resetting "xp" also resets "stats". Resetting "stats" also resets "powers".
+
+**event.show\_on\_minimap** | `bool` | If true, this event will be shown on the minimap if it is the appropriate type (e.g. an intermap teleport).
 
 
 
@@ -1271,6 +1275,20 @@ Description of menus/minimap.txt
 
 **background** | `filename` | Optional background image.
 
+**color\_wall** | `color, int : Color, Alpha` | Color used for walls.
+
+**color\_obst** | `color, int : Color, Alpha` | Color used for small obstacles and pits.
+
+**color\_hero** | `color, int : Color, Alpha` | Color used for the player character.
+
+**color\_enemy** | `color, int : Color, Alpha` | Color used for enemies engaged in combat.
+
+**color\_ally** | `color, int : Color, Alpha` | Color used for allies.
+
+**color\_npc** | `color, int : Color, Alpha` | Color used for NPCs.
+
+**color\_teleport** | `color, int : Color, Alpha` | Color used for intermap teleports.
+
 
 
 ***
@@ -1498,6 +1516,8 @@ Description of NPCs in npcs/
 **gfx** | `filename` | Filename of an animation definition.
 
 **direction** | `direction` | The direction to use for this NPC's stance animation.
+
+**show\_on\_minimap** | `bool` | If true, this NPC will be shown on the minimap. The default is true.
 
 **talker** | `bool` | Allows this NPC to be talked to.
 
