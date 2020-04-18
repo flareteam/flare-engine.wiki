@@ -55,7 +55,7 @@ Attribute descriptions are in the following format: section.attributename, `valu
 #### AnimationSet
 Description of animations in animations/
 
-**image** | `filename` | Filename of sprite-sheet image.
+**image** | `filename, string : Filename, ID` | Filename of sprite-sheet image along with an identifier string. The identifier string may be omitted if there is only a single image.
 
 **render\_size** | `int, int : Width, Height` | Width and height of animation.
 
@@ -77,7 +77,7 @@ Description of animations in animations/
 
 **animation.active\_frame** | `[list(int), "all"]` | A list of frames marked as "active". Also, "all" can be used to mark all frames as active.
 
-**animation.frame** | `int, int, int, int, int, int, int, int : Index, Direction, X, Y, Width, Height, X offset, Y offset` | A single frame of a compressed animation.
+**animation.frame** | `int, int, int, int, int, int, int, int, string : Index, Direction, X, Y, Width, Height, X offset, Y offset, Image ID` | A single frame of a compressed animation. The image ID may be omitted, in which case the first available image will be used.
 
 
 
@@ -235,11 +235,11 @@ Description of engine/gameplay.txt
 #### EngineSettings: Combat
 Description of engine/combat.txt
 
-**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed.
+**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
 
-**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted.
+**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted. A max value less than 100 will ensure that the target always takes at least 1 damage from elemental attacks.
 
-**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be blocked.
+**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed when the target is in the 'block' animation state. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
 
 **avoidance\_percent** | `int, int : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
 
