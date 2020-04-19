@@ -413,7 +413,15 @@ Description of engine/widget\_settings.txt
 
 **slot.quantity\_label** | `label` | Setting for the slot quantity text.
 
+**slot.quantity\_color** | `color` | Text color for the slot quantity text.
+
 **slot.quantity\_bg\_color** | `color, int : Color, Alpha` | If a slot has a quantity, a rectangle filled with this color will be placed beneath the text.
+
+**slot.hotkey\_label** | `label` | Setting for the slot hotkey text.
+
+**slot.hotkey\_color** | `color` | Text color for the slot hotkey text.
+
+**slot.hotkey\_bg\_color** | `color, int : Color, Alpha` | If a slot has a hotkey, a rectangle filled with this color will be placed beneath the text.
 
 **listbox.text\_margin** | `int, int : Left margin, Right margin` | The pixel margin to leave on the left and right sides of listbox element text.
 
