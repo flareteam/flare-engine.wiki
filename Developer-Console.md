@@ -13,22 +13,8 @@
 # Using the Developer console
 The exec command uses the [Event Properties](https://github.com/flareteam/flare-engine/wiki/Attribute-Reference#eventmanager) as commands. Here are a few more common examples:
 
-* teleport to perdition harbor
-
-`exec intermap=maps/perdition_harbor.txt`
-
-* add a Health Potion to the inventory
-
-`exec reward_item=2,1`
-
-* gain 100 XP
-
-`exec reward_xp=100`
-
-* set a campaign status
-
-`exec set_status=my_status`
-
-* reset the character's XP, stats, skills to level 1
-
-`exec respec=xp`
+* Teleport to perdition harbor: `exec intermap=maps/perdition_harbor.txt`
+* Add a Health Potion to the inventory: `exec reward_item=2,1`
+* Gain 100 XP: `exec reward_xp=100`
+* Set a campaign status: `exec set_status=my_status`
+* Reset the character's XP, stats, skills to level 1: `exec respec=xp`
