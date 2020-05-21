@@ -491,9 +491,9 @@ Description of events in maps/ and npcs/
 
 **event.requires\_not\_currency** | `int` | Event requires no more than this much currency
 
-**event.requires\_item** | `list(item_id)` | Event requires specific item (not equipped)
+**event.requires\_item** | `list(item_id)` | Event requires specific item (not equipped). Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
 
-**event.requires\_not\_item** | `list(item_id)` | Event requires not having a specific item (not equipped)
+**event.requires\_not\_item** | `list(item_id)` | Event requires not having a specific item (not equipped). Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
 
 **event.requires\_class** | `predefined_string` | Event requires this base class
 
@@ -505,13 +505,15 @@ Description of events in maps/ and npcs/
 
 **event.remove\_currency** | `int` | Removes specified amount of currency from hero inventory
 
-**event.remove\_item** | `list(item_id)` | Removes specified item from hero inventory
+**event.remove\_item** | `list(item_id)` | Removes specified item from hero inventory. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
 
 **event.reward\_xp** | `int` | Reward hero with specified amount of experience points.
 
 **event.reward\_currency** | `int` | Reward hero with specified amount of currency.
 
-**event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x.
+**event.reward\_item(list(item\_id)** | `Reward hero with a specified item. Quantity can be specified by appending " : Q" to the item_id, where Q is an integer. To maintain backwards compatibility, the quantity must be defined for at least the first item in the list in order to use this syntax.` | 
+
+**event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x. NOTE  This syntax is maintained for backwards compatibility. It is recommended to use the above syntax instead.
 
 **event.reward\_loot** | `list(loot)` | Reward hero with random loot.
 
@@ -671,7 +673,7 @@ Description of menus/gamenew.txt
 
 **button\_permadeath** | `int, int, alignment : X, Y, Alignment` | Position of checkbox for toggling permadeath.
 
-**bytton\_randomize** | `int, int, alignment : X, Y, Alignment` | Position of the "Randomize" button.
+**button\_randomize** | `int, int, alignment : X, Y, Alignment` | Position of the "Randomize" button.
 
 **name\_input** | `int, int, alignment : X, Y, Alignment` | Position of the hero name textbox.
 
@@ -690,6 +692,8 @@ Description of menus/gamenew.txt
 **class\_list** | `int, int, alignment : X, Y, Alignment` | Position of the class list.
 
 **show\_classlist** | `bool` | Allows hiding the class list.
+
+**show\_randomize** | `bool` | Toggles the visibility of the "Randomize" button.
 
 **random\_option** | `bool` | Initially picks a random character option (aka portrait/name).
 
