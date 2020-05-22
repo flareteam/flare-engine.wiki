@@ -1781,6 +1781,8 @@ Description of powers/powers.txt
 
 **power.target\_nearest** | `float` | Will automatically target the nearest enemy within the specified range.
 
+**power.disable\_equip\_slots** | `list(predefined_string)` | Passive powers only. A comma separated list of equip slot types to disable when this power is active.
+
 
 
 ***
