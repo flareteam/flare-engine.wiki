@@ -1059,6 +1059,8 @@ Description of menus/actionbar.txt
 
 **log\_menu** | `point` | Position for the Log menu button.
 
+**tooltip\_length** | `["short", "long_menu", "long_all"]` | The length of power descriptions in tooltips. 'short' will display only the power name. 'long\_menu' (the default setting) will display full tooltips, but only for powers that are in the Powers menu. 'long\_all' will display full tooltips for all powers.
+
 
 
 ***
@@ -1739,7 +1741,7 @@ Description of powers/powers.txt
 
 **power.pre\_power** | `power_id, int : Power, Chance to cast` | Trigger a power immediately when casting this one.
 
-**power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage.
+**power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage. For 'block' type powers, this power will be triggered when the blocker takes damage.
 
 **power.wall\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard hit a wall.
 
