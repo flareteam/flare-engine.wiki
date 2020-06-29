@@ -1237,6 +1237,24 @@ Description of menus/enemy.txt
 
 **bar\_fill\_size** | `int, int : Width, Height` | Size of the bar's fill graphics. If not defined, the width/height of bar\_pos is used.
 
+
+
+***
+#### MenuGameOver
+Description of menus/game\_over.txt
+
+**label\_title** | `label` | Position of the "Game Over" text.
+
+**button\_continue** | `point` | Position of the "Continue" button.
+
+**button\_exit** | `point` | Position of the "Exit" button.
+
+
+
+***
+#### MenuHUDLog
+Description of menus/hudlog.txt
+
 **enable\_overlay** | `bool` | If true, shows an overlay of the last message on top of other menus.
 
 **start\_at\_bottom** | `bool` | If true, messages start at the bottom and get pushed up. If false, messages start at the top and get pushed down.
@@ -2058,6 +2076,10 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
+
+
 
 
 
