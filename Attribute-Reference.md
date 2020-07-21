@@ -1324,6 +1324,28 @@ Description of menus/minimap.txt
 
 
 ***
+#### MenuMovementType
+Description of menus/movement\_type.txt
+
+**label\_title** | `label` | Position of the "Select a Movement Type" text.
+
+**label\_config\_hint** | `label` | Position of the "Can be changed later in the Configuration menu" text.
+
+**button\_keyboard** | `point` | Position of the "Keyboard" button.
+
+**button\_mouse** | `point` | Position of the "Mouse" button.
+
+**button\_joystick** | `point` | Position of the "Joystick" button.
+
+**icon\_keyboard** | `point` | Position of the keyboard icon.
+
+**icon\_mouse** | `point` | Position of the mouse icon.
+
+**icon\_joystick** | `point` | Position of the joystick icon.
+
+
+
+***
 #### MenuNumPicker
 Description of menus/num\_picker.txt
 
@@ -2076,6 +2098,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
