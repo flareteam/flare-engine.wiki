@@ -1889,6 +1889,8 @@ Description of engine/stats.txt and enemies in enemies/
 
 **power\_filter** | `list(power_id)` | Only these powers are allowed to hit this entity.
 
+**categories** | `list(string)` | Categories that this entity belongs to.
+
 
 
 ***
@@ -1966,8 +1968,6 @@ Description of enemies in enemies/
 **animations** | `filename` | Filename of an animation definition.
 
 **suppress\_hp** | `bool` | Hides the enemy HP bar for this creature.
-
-**categories** | `list(string)` | Categories that this enemy belongs to.
 
 **flee\_duration** | `duration` | The minimum amount of time that this creature will flee. They may flee longer than the specified time.
 
