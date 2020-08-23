@@ -911,7 +911,7 @@ Description about the class and it usage, items/items.txt...
 
 **disable\_slots** | `list(predefined_string)` | A comma separated list of equip slot types to disable when this item is equipped.
 
-**quest\_item** | `bool` | If true, this item is a quest item and can not be dropped, stashed, or sold.
+**quest\_item** | `bool` | If true, this item is a quest item and can not be dropped or sold. The item also can't be stashed, unless the no\_stash property is set to something other than "all".
 
 **no\_stash** | `["ignore", "private", "shared", "all"]` | If not set to 'ignore', this item will not be able to be put in the corresponding stash.
 
