@@ -915,6 +915,8 @@ Description about the class and it usage, items/items.txt...
 
 **no\_stash** | `["ignore", "private", "shared", "all"]` | If not set to 'ignore', this item will not be able to be put in the corresponding stash.
 
+**item.script** | `filename` | Loads and executes a script file when the item is activated from the player's inventory.
+
 
 
 ***
@@ -1320,6 +1322,8 @@ Description of menus/minimap.txt
 **color\_npc** | `color, int : Color, Alpha` | Color used for NPCs.
 
 **color\_teleport** | `color, int : Color, Alpha` | Color used for intermap teleports.
+
+**button\_config** | `point` | Position of the 'Configuration' button. The button will be hidden if not defined.
 
 
 
