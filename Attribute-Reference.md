@@ -511,7 +511,7 @@ Description of events in maps/ and npcs/
 
 **event.reward\_currency** | `int` | Reward hero with specified amount of currency.
 
-**event.reward\_item(list(item\_id)** | `Reward hero with a specified item. Quantity can be specified by appending " : Q" to the item_id, where Q is an integer. To maintain backwards compatibility, the quantity must be defined for at least the first item in the list in order to use this syntax.` | 
+**event.reward\_item** | `(list(item_id)` | Reward hero with a specified item. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer. To maintain backwards compatibility, the quantity must be defined for at least the first item in the list in order to use this syntax.
 
 **event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x. NOTE  This syntax is maintained for backwards compatibility. It is recommended to use the above syntax instead.
 
@@ -1895,6 +1895,8 @@ Description of engine/stats.txt and enemies in enemies/
 
 **categories** | `list(string)` | Categories that this entity belongs to.
 
+**melee\_range** | `float` | Determines the distance from the caster that some powers will be placed. For AI entities, it also means the minimum distance from target required to use melee powers.
+
 
 
 ***
@@ -1960,8 +1962,6 @@ Description of enemies in enemies/
 **power** | `["melee", "ranged", "beacon", "on_hit", "on_death", "on_half_dead", "on_join_combat", "on_debuff"], power_id, int : State, Power, Chance` | A power that has a chance of being triggered in a certain state.
 
 **passive\_powers** | `list(power_id)` | A list of passive powers this creature has.
-
-**melee\_range** | `float` | Minimum distance from target required to use melee powers.
 
 **threat\_range** | `float, float : Engage distance, Stop distance` | The first value is the radius of the area this creature will be able to start chasing the hero. The second, optional, value is the radius at which this creature will stop pursuing their target and defaults to double the first value.
 
