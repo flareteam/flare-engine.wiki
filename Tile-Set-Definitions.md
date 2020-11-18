@@ -4,15 +4,12 @@ There are five types of lines which look like this:
 
     # cave/mines tile set
     img=tileset_cave.png
-    transparency=255,0,255
     tile=16,0,0,64,32,32,16
     animation=16;0,0,3;64,0,3;128,0,3
 
 **Comments** begin with a # symbol. These should be on a line by themselves.
 
 **img** refers to a tile set image. All the tiles for a single tile set are packed into one image. A tilesetdef file should only have one img entry. The path of this file is assumed to be mods/[mod-name]/images/tilesets/
-
-**transparency** notifies the engine that this RGB color is the transparency color key. If omitted, the engine assumes by default that the tile set has alpha transparency (or no transparency).
 
 **tile** specifies where one tile is on the image. The data is as follows:
 
