@@ -961,6 +961,8 @@ Definition of a item sets, items/sets.txt...
 
 
 
+
+
 ***
 #### Map
 Description of maps/
@@ -2170,6 +2172,24 @@ Description of "type" in powers/effects.txt
 
 
 
+
+
+
+***
+#### ItemManager
+Description of "bonus" attribute in items/items.txt
+
+**speed** | Movement speed. A value of 100 is 100% speed (aka normal speed).
+
+**attack\_speed** | Attack animation speed. A value of 100 is 100% speed (aka normal speed).
+
+**${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, avoidance, xp\_gain
+
+**${DAMAGE\_TYPE}** | Increases a damage min or max, where ${DAMAGE\_TYPE} is any 'min' or 'max' value found in engine/damage\_types.txt. Example: dmg\_melee\_min
+
+**${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
+
+**${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
 
 
 
