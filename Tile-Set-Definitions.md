@@ -26,7 +26,7 @@ There are five types of lines which look like this:
 
     animation=[index],[left_x],[top_y],[duration];[left_x],[top_y],[duration]
 
-The block of `[left_x],[top_y],[duration]` can be repeated. These x,y values represent the top corner of the new frame of animation. The frame size and display offset are assumed to be the same as the base tile (specified in the matching tile= line). Duration is how long to display this animation frame in seconds or milliseconds (e.g. `1s` or `1000ms`). A 0 duration on a frame will cause the animation to stop on that frame; otherwise the animation will loop.
+The `index` property refers to the index of the tile you want to animate. The block of `[left_x],[top_y],[duration]` can be repeated. These x,y values represent the top corner of the new frame of animation. The frame size and display offset are assumed to be the same as the base tile (specified in the matching tile= line). Duration is how long to display this animation frame in seconds or milliseconds (e.g. `1s` or `1000ms`). A 0 duration on a frame will cause the animation to stop on that frame; otherwise the animation will loop.
 
 ## Using Tile Sets
 
