@@ -443,7 +443,7 @@ Description of events in maps/ and npcs/
 
 **event.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
-**event.activate** | `["on_trigger", "on_load", "on_leave", "on_mapexit", "on_clear", "static"]` | Set the state in which the event will be activated (map events only).
+**event.activate** | `["on_trigger", "on_load", "on_leave", "on_mapexit", "on_clear", "static"]` | Set the state in which the event will be activated (map events only). on\_trigger = the player is standing in the event area or the player interacts with the hotspot. on\_mapexit = as the player leaves the map. on\_leave = as the player steps outside of an event area they were previously inside of. on\_load = as the player enters a map. on\_clear = all of the enemies on a map have been defeated. static = constantly, every frame.
 
 **event.location** | `rectangle` | Defines the location area for the event.
 
@@ -546,6 +546,8 @@ Description of events in maps/ and npcs/
 **event.respec** | `["xp", "stats", "powers"], bool : Respec mode, Ignore class defaults` | Resets various aspects of the character's progression. Resetting "xp" also resets "stats". Resetting "stats" also resets "powers".
 
 **event.show\_on\_minimap** | `bool` | If true, this event will be shown on the minimap if it is the appropriate type (e.g. an intermap teleport).
+
+**event.parallax\_layers** | `filename` | Filename of a parallax layers definition to load.
 
 
 
