@@ -187,6 +187,8 @@ Description of engine/misc.txt
 
 **save\_oncutscene** | `bool` | Saves the game when triggering any cutscene via an Event.
 
+**save\_onstash** | `[bool, "private", "shared"]` | Saves the game when changing the contents of a stash. The default is true (i.e. save when using both stash types). Use caution with the values "private" and false, since not saving shared stashes exposes an item duplication exploit.
+
 **save\_anywhere** | `bool` | Saves the game when using a button.
 
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
@@ -443,7 +445,7 @@ Description of events in maps/ and npcs/
 
 **event.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
-**event.activate** | `["on_trigger", "on_load", "on_leave", "on_mapexit", "on_clear", "static"]` | Set the state in which the event will be activated (map events only). on\_trigger = the player is standing in the event area or the player interacts with the hotspot. on\_mapexit = as the player leaves the map. on\_leave = as the player steps outside of an event area they were previously inside of. on\_load = as the player enters a map. on\_clear = all of the enemies on a map have been defeated. static = constantly, every frame.
+**event.activate** | `["on_trigger", "on_interact", "on_load", "on_leave", "on_mapexit", "on_clear", "static"]` | Set the state in which the event will be activated (map events only). on\_trigger = the player is standing in the event area or the player interacts with the hotspot. on\_interact = the player ineracts with the hotspot. on\_mapexit = as the player leaves the map. on\_leave = as the player steps outside of an event area they were previously inside of. on\_load = as the player enters a map. on\_clear = all of the enemies on a map have been defeated. static = constantly, every frame.
 
 **event.location** | `rectangle` | Defines the location area for the event.
 
@@ -1401,19 +1403,27 @@ Description of powers/trees/
 
 **power.position** | `point` | Position of this power icon; relative to MenuPowers "pos".
 
-**power.requires\_primary** | `predefined_string, int : Primary stat name, Required value` | Power requires this primary stat to be at least the specificed value.
-
 **power.requires\_point** | `bool` | Power requires a power point to unlock.
+
+**power.requires\_primary** | `predefined_string, int : Primary stat name, Required value` | Power requires this primary stat to be at least the specificed value.
 
 **power.requires\_level** | `int` | Power requires at least this level for the hero.
 
 **power.requires\_power** | `power_id` | Power requires another power id.
 
-**power.visible\_requires\_status** | `repeatable(string)` | Hide the power if we don't have this campaign status.
+**power.requires\_status** | `repeatable(string)` | Power requires this campaign status.
 
-**power.visible\_requires\_not\_status** | `repeatable(string)` | Hide the power if we have this campaign status.
+**power.requires\_not\_status** | `repeatable(string)` | Power requires not having this campaign status.
+
+**power.visible\_requires\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the power if we don't have this campaign status.
+
+**power.visible\_requires\_not\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the power if we have this campaign status.
 
 **power.upgrades** | `list(power_id)` | A list of upgrade power ids that this power slot can upgrade to. Each of these powers should have a matching upgrade section.
+
+**power.visible** | `bool` | Controls whether or not a power is visible or hidden regardless of unlocked state. Defaults to true.
+
+**power.visible\_when\_locked** | `bool` | Controls whether or not a power is visible or hidden when the power is locked. Defaults to true.
 
 **upgrade.id** | `int` | A power id from powers/powers.txt for this upgrade.
 
@@ -1425,9 +1435,17 @@ Description of powers/trees/
 
 **upgrade.requires\_power** | `int` | Upgrade requires another power id.
 
-**upgrade.visible\_requires\_status** | `repeatable(string)` | Hide the upgrade if we don't have this campaign status.
+**upgrade.requires\_status** | `repeatable(string)` | Upgrade requires this campaign status.
 
-**upgrade.visible\_requires\_not\_status** | `repeatable(string)` | Hide the upgrade if we have this campaign status.
+**upgrade.requires\_not\_status** | `repeatable(string)` | Upgrade requires not having this campaign status.
+
+**upgrade.visible\_requires\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the upgrade if we don't have this campaign status.
+
+**upgrade.visible\_requires\_not\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the upgrade if we have this campaign status.
+
+**upgrade.visible** | `bool` | Controls whether or not a power is visible or hidden regardless of unlocked state. Defaults to true.
+
+**upgrade.visible\_when\_locked** | `bool` | Controls whether or not a power is visible or hidden when the power is locked. Defaults to true.
 
 
 
@@ -1446,6 +1464,10 @@ Description of menus/stash.txt
 **label\_title** | `label` | Position of the "Stash" label.
 
 **currency** | `label` | Position of the label displaying the amount of currency stored in the stash.
+
+**tab.name** | `["Private", "Shared", string]` | The displayed name of this tab. It is also used to determine the filename of the stash file that the engine will create. 'Private' and 'Shared' will use their legacy filenames for compatibility.
+
+**tab.is\_private** | `bool` | If true, this stash will not be shared across other saves.
 
 
 
