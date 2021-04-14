@@ -1591,13 +1591,13 @@ Description of NPCs in npcs/
 
 **dialog.portrait\_you** | `repeatable(filename)` | Filename of a portrait to display for the player during this dialog.
 
+**dialog.take\_a\_party** | `bool` | Start/stop taking a party with player.
+
 **dialog.response** | `repeatable(string)` | A dialog ID to present as a selectable response. This key must precede the dialog text line.
 
 **dialog.response\_only** | `bool` | If true, this dialog topic will only appear when explicitly referenced with the "response" key.
 
 **name** | `string` | NPC's name.
-
-**gfx** | `filename` | Filename of an animation definition.
 
 **direction** | `direction` | The direction to use for this NPC's stance animation.
 
