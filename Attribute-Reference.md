@@ -1115,7 +1115,7 @@ Description of books in books/
 
 **button.text** | `string` | Optional text label for the button.
 
-**book.${EVENT\_COMPONENT}** | `Event components to execute when the button is clicked. See the definitions in EventManager for possible attributes.` | 
+**button.${EVENT\_COMPONENT}** | `Event components to execute when the button is clicked. See the definitions in EventManager for possible attributes.` | 
 
 **event\_open.${EVENT\_COMPONENT}** | `Event components to execute when the book is opened. See the definitions in EventManager for possible attributes.` | 
 
