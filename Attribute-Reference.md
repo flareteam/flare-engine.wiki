@@ -1091,7 +1091,7 @@ Description of books in books/
 
 **image.image** | `filename` | Filename of the image.
 
-**image\_icon** | `icon_id` | Use an icon as the image instead of a file.
+**image.image\_icon** | `icon_id` | Use an icon as the image instead of a file.
 
 **image.requires\_status** | `list(string)` | Image requires these campaign statuses in order to be visible.
 
@@ -1101,7 +1101,7 @@ Description of books in books/
 
 **text.text\_font** | `color, string : Font color, Font style` | Font color and style.
 
-**text.shadow** | `bool` | If true, the text will have a black shadow like the text labels in various menus.
+**text.text\_shadow** | `bool` | If true, the text will have a black shadow like the text labels in various menus.
 
 **text.text** | `string` | The text to be displayed.
 
