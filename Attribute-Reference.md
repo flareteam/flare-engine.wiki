@@ -605,7 +605,7 @@ Description of cutscenes in cutscenes/
 
 **caption\_background** | `color, int : Color, Alpha` | Color (RGBA) of the caption area background.
 
-**vscroll\_speed** | `float` | The speed at which elements will scroll in 'vscroll' scenes.
+**vscroll\_speed** | `float` | The speed at which elements will scroll in 'vscroll' scenes. Defaults to 0.5.
 
 **menu\_backgrounds** | `bool` | This cutscene will use a random fullscreen background image, like the title screen does
 
@@ -1423,7 +1423,9 @@ Description of powers/trees/
 
 **power.visible** | `bool` | Controls whether or not a power is visible or hidden regardless of unlocked state. Defaults to true.
 
-**power.visible\_when\_locked** | `bool` | Controls whether or not a power is visible or hidden when the power is locked. Defaults to true.
+**power.visible\_check\_locked** | `bool` | When set to true, the power will be hidden if it is locked. Defaults to false.
+
+**power.visible\_check\_status** | `bool` | When set to true, the power will be hidden if its status requirements are not met. Defaults to false.
 
 **upgrade.id** | `int` | A power id from powers/powers.txt for this upgrade.
 
@@ -1445,7 +1447,9 @@ Description of powers/trees/
 
 **upgrade.visible** | `bool` | Controls whether or not a power is visible or hidden regardless of unlocked state. Defaults to true.
 
-**upgrade.visible\_when\_locked** | `bool` | Controls whether or not a power is visible or hidden when the power is locked. Defaults to true.
+**upgrade.visible\_check\_locked** | `bool` | When set to true, the power will be hidden if it is locked. Defaults to false.
+
+**upgrade.visible\_check\_status** | `bool` | When set to true, the power will be hidden if its status requirements are not met. Defaults to false.
 
 
 
