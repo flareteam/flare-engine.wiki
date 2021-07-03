@@ -1,3 +1,7 @@
+## Transifex
+
+Our preferred method of handling translations is through [Transifex](https://www.transifex.com/flareorg/). However, you're more than welcome to edit the local files and submit them via pull request or [email](mailto:jajdorkster@gmail.com).
+
 ## Translation file locations
 
 The main engine translation file is at:
