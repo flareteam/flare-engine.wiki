@@ -13,3 +13,7 @@ To acquire the game data, we'll use the Windows release:
 - [Flare 1.11 for Windows zip bundle](https://sourceforge.net/projects/flare-game/files/Windows/flare-game_v1.11.zip/download) (131.5 MB)
 
 Once you've extracted the contents of the Windows zip, copy the contents of the `mods/` directory to the previously mentioned directory. If done correctly, Flare should now be able to launch without error.
+
+## Log file
+
+If you encounter any issues, the log file can be located at `../config/flare_log.txt` relative to the `mods/` directory. So if you copied to mods to `/sdcard/Flare/mods/`, then the log file will be located at `/sdcard/Flare/config/flare_log.txt`.
