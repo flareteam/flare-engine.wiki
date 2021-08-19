@@ -76,3 +76,5 @@ id=1
 gfx=sword
 icon=1
 ```
+
+To start making a launchable game, see the [Flare Starter Pack](https://github.com/dorkster/flare-starter-pack), and follow the [Creating a Map in Tiled](https://github.com/flareteam/flare-engine/wiki/Creating-a-Map-in-Tiled) tutorial.
