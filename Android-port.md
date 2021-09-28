@@ -1,6 +1,7 @@
 ## Download
 
-- [**1.12 APK**](https://github.com/flareteam/flare-game/releases/download/v1.12/flare-engine-android-v1.12.apk) (5.6 MB)
+- [**1.12 APK**](https://github.com/flareteam/flare-game/releases/download/v1.12/flare-engine-android-v1.12.apk) (5.6 MB) 
+- [**1.12.12 APK (Testing)**](https://sourceforge.net/projects/flare-game/files/Android/Testing/flare-engine-android-v1.12.12.apk/download)
 
 ## Installing game data
 
