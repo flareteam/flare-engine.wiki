@@ -203,6 +203,10 @@ Description of engine/misc.txt
 
 **combat\_aborts\_npc\_interact** | `bool` | If true, the NPC dialog and vendor menus will be closed if the player is attacked.
 
+**fogofwar** | `int` | Set the fog of war type. 0-disabled, 1-minimap, 2-tint, 3-overlay.
+
+**save\_fogofwar** | `bool` | If true, the fog of war layer keeps track of the progress.
+
 
 
 ***
@@ -562,6 +566,30 @@ Description of events in maps/ and npcs/
 Description of maps/random/lists/
 
 **map** | `filename, int, int : Map file, X, Y` | Adds a map and optional spawn position to the random list of maps to teleport to.
+
+
+
+***
+#### FogOfWar
+Description of engine/fow\_mask.txt
+
+**header.radius** | `int` | Fog of war mask radius, also how far the player can see.
+
+**header.bits\_per\_tile** | `int` | How may bits(subdivisions) a tile is made of. In powers of two. Example  if it is set to 4 then the tile will be subdivided in 4, let's say North, South, East, West.
+
+**header.color\_dark** | `color` | Tint color for dark tiles. Used by fog of war type 2-tint.
+
+**header.color\_fog** | `color` | Tint color for fog tiles. Used by fog of war type 2-tint.
+
+**header.tileset\_dark** | `filename` | Filename of a tileset definition to use for unvisited areas. Used by fog of war type 3-overlay.
+
+**header.tileset\_fog** | `filename` | Filename of a tileset definition to use for foggy areas. Used by fog of war type 3-overlay.
+
+**bits.bit** | `string, int : Name, Value` | A fog of war bit definition can have any name. Better to keep it simple and short. There must be a bit definition that has the value 0. Example  If we have 4 bits per tile then we define  bit=BIT\_0,0, bit=BIT\_N,1, bit=BIT\_W,2, bit=BIT\_S,3, bit=BIT\_E,4.
+
+**tiles.tile** | `string, repeatable(predefined_string) : Name, Bit definitions` | A fog of war tile definition can have any name. Better to keep it simple and short. There must be a tile definition that contains no bits and a tile definition that contains all bits. Example  A tile containing North and West bits will be tile=NW,BIT\_N,BIT\_W.
+
+**mask.data** | `raw` | The mask definition is a matrix (2\*radius+1 by 2\*radius+1) that contains fog of war tile definitions. All the margins of the matrix must be the tile definition that contains all bits.
 
 
 
@@ -991,6 +1019,10 @@ Description of maps/
 
 **background\_color** | `color, int : Color, alpha` | Background color for the map.
 
+**fogofwar** | `int` | Set the fog of war type. 0-disabled, 1-minimap, 2-tint, 3-overlay. Overrides engine settings.
+
+**save\_fogofwar** | `bool` | If true, the fog of war layer keeps track of the progress. Overrides engine settings.
+
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
 **tileheight** | `int` | Inherited from Tiled map file. Unused by engine.
@@ -1019,9 +1051,25 @@ Description of maps/
 
 **enemygroup.wander\_radius** | `int` | The radius (in tiles) that an enemy will wander around randomly; negates waypoints
 
-**enemygroup.requires\_status** | `list(string)` | Status required for loading enemies
+**enemygroup.requires\_status** | `list(string)` | Statuses required to be set for enemy group to load
 
-**enemygroup.requires\_not\_status** | `list(string)` | Status required to be missing for loading enemies
+**enemygroup.requires\_not\_status** | `list(string)` | Statuses required to be unset for enemy group to load
+
+**enemygroup.requires\_level** | `int` | Player level must be equal or greater to load enemy group
+
+**enemygroup.requires\_not\_level** | `int` | Player level must be lesser to load enemy group
+
+**enemygroup.requires\_currency** | `int` | Player currency must be equal or greater to load enemy group
+
+**enemygroup.requires\_not\_currency** | `int` | Player currency must be lesser to load enemy group
+
+**enemygroup.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load enemy group. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+
+**enemygroup.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load enemy group. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+
+**enemygroup.requires\_class** | `predefined_string` | Player base class required to load enemy group
+
+**enemygroup.requires\_not\_class** | `predefined_string` | Player base class not required to load enemy group
 
 **enemygroup.invincible\_requires\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are set.
 
@@ -1031,11 +1079,27 @@ Description of maps/
 
 **npc.filename** | `string` | Filename of an NPC definition.
 
-**npc.requires\_status** | `list(string)` | Status required for NPC load. There can be multiple states, separated by comma
-
-**npc.requires\_not\_status** | `list(string)` | Status required to be missing for NPC load. There can be multiple states, separated by comma
-
 **npc.location** | `point` | Location of NPC
+
+**npc.requires\_status** | `list(string)` | Statuses required to be set for NPC load
+
+**npc.requires\_not\_status** | `list(string)` | Statuses required to be unset for NPC load
+
+**npc.requires\_level** | `int` | Player level must be equal or greater to load NPC
+
+**npc.requires\_not\_level** | `int` | Player level must be lesser to load NPC
+
+**npc.requires\_currency** | `int` | Player currency must be equal or greater to load NPC
+
+**npc.requires\_not\_currency** | `int` | Player currency must be lesser to load NPC
+
+**npc.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load NPC. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+
+**npc.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load NPC. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+
+**npc.requires\_class** | `predefined_string` | Player base class required to load NPC
+
+**npc.requires\_not\_class** | `predefined_string` | Player base class not required to load NPC
 
 
 
@@ -2136,6 +2200,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
