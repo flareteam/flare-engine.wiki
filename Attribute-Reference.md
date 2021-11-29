@@ -157,7 +157,7 @@ Description of engine/misc.txt
 
 **save\_hpmp** | `bool` | When saving the game, keep the hero's current HP and MP.
 
-**corpse\_timeout** | `duration` | Duration that a corpse can exist on the map in 'ms' or 's'.
+**corpse\_timeout** | `duration` | Duration that a corpse can exist on the map in 'ms' or 's'. Use 0 to keep corpses indefinitely.
 
 **sell\_without\_vendor** | `bool` | Allows selling items when not at a vendor via CTRL-Click.
 
@@ -501,9 +501,9 @@ Description of events in maps/ and npcs/
 
 **event.requires\_not\_currency** | `int` | Event requires no more than this much currency
 
-**event.requires\_item** | `list(item_id)` | Event requires specific item (not equipped). Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**event.requires\_item** | `list(item_id)` | Event requires specific item (not equipped). Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**event.requires\_not\_item** | `list(item_id)` | Event requires not having a specific item (not equipped). Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**event.requires\_not\_item** | `list(item_id)` | Event requires not having a specific item (not equipped). Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
 **event.requires\_class** | `predefined_string` | Event requires this base class
 
@@ -515,15 +515,15 @@ Description of events in maps/ and npcs/
 
 **event.remove\_currency** | `int` | Removes specified amount of currency from hero inventory
 
-**event.remove\_item** | `list(item_id)` | Removes specified item from hero inventory. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**event.remove\_item** | `list(item_id)` | Removes specified item from hero inventory. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
 **event.reward\_xp** | `int` | Reward hero with specified amount of experience points.
 
 **event.reward\_currency** | `int` | Reward hero with specified amount of currency.
 
-**event.reward\_item** | `(list(item_id)` | Reward hero with a specified item. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer. To maintain backwards compatibility, the quantity must be defined for at least the first item in the list in order to use this syntax.
+**event.reward\_item** | `(list(item_id)` | Reward hero with a specified item. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer. To maintain backwards compatibility, the quantity must be defined for at least the first item in the list in order to use this syntax.
 
-**event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x. NOTE  This syntax is maintained for backwards compatibility. It is recommended to use the above syntax instead.
+**event.reward\_item** | `item_id, int : Item, Quantity` | Reward hero with y number of item x. NOTE: This syntax is maintained for backwards compatibility. It is recommended to use the above syntax instead.
 
 **event.reward\_loot** | `list(loot)` | Reward hero with random loot.
 
@@ -575,7 +575,7 @@ Description of engine/fow\_mask.txt
 
 **header.radius** | `int` | Fog of war mask radius, also how far the player can see.
 
-**header.bits\_per\_tile** | `int` | How may bits(subdivisions) a tile is made of. In powers of two. Example  if it is set to 4 then the tile will be subdivided in 4, let's say North, South, East, West.
+**header.bits\_per\_tile** | `int` | How may bits(subdivisions) a tile is made of. In powers of two. Example: if it is set to 4 then the tile will be subdivided in 4, let's say North, South, East, West.
 
 **header.color\_dark** | `color` | Tint color for dark tiles. Used by fog of war type 2-tint.
 
@@ -585,9 +585,9 @@ Description of engine/fow\_mask.txt
 
 **header.tileset\_fog** | `filename` | Filename of a tileset definition to use for foggy areas. Used by fog of war type 3-overlay.
 
-**bits.bit** | `string, int : Name, Value` | A fog of war bit definition can have any name. Better to keep it simple and short. There must be a bit definition that has the value 0. Example  If we have 4 bits per tile then we define  bit=BIT\_0,0, bit=BIT\_N,1, bit=BIT\_W,2, bit=BIT\_S,3, bit=BIT\_E,4.
+**bits.bit** | `string, int : Name, Value` | A fog of war bit definition can have any name. Better to keep it simple and short. There must be a bit definition that has the value 0. Example: If we have 4 bits per tile then we define: bit=BIT\_0,0, bit=BIT\_N,1, bit=BIT\_W,2, bit=BIT\_S,3, bit=BIT\_E,4.
 
-**tiles.tile** | `string, repeatable(predefined_string) : Name, Bit definitions` | A fog of war tile definition can have any name. Better to keep it simple and short. There must be a tile definition that contains no bits and a tile definition that contains all bits. Example  A tile containing North and West bits will be tile=NW,BIT\_N,BIT\_W.
+**tiles.tile** | `string, repeatable(predefined_string) : Name, Bit definitions` | A fog of war tile definition can have any name. Better to keep it simple and short. There must be a tile definition that contains no bits and a tile definition that contains all bits. Example: A tile containing North and West bits will be tile=NW,BIT\_N,BIT\_W.
 
 **mask.data** | `raw` | The mask definition is a matrix (2\*radius+1 by 2\*radius+1) that contains fog of war tile definitions. All the margins of the matrix must be the tile definition that contains all bits.
 
@@ -597,35 +597,35 @@ Description of engine/fow\_mask.txt
 #### FontEngine: Font colors
 Description of engine/font\_colors.txt
 
-**menu\_normal** | `color` | Basic menu text color. Recommended  white.
+**menu\_normal** | `color` | Basic menu text color. Recommended: white.
 
-**menu\_bonus** | `color` | Positive menu text color. Recommended  green.
+**menu\_bonus** | `color` | Positive menu text color. Recommended: green.
 
-**menu\_penalty** | `color` | Negative menu text color. Recommended  red.
+**menu\_penalty** | `color` | Negative menu text color. Recommended: red.
 
-**widget\_normal** | `color` | Basic widget text color. Recommended  white.
+**widget\_normal** | `color` | Basic widget text color. Recommended: white.
 
-**widget\_disabled** | `color` | Disabled widget text color. Recommended  grey.
+**widget\_disabled** | `color` | Disabled widget text color. Recommended: grey.
 
-**combat\_givedmg** | `color` | Enemy damage text color. Recommended  white.
+**combat\_givedmg** | `color` | Enemy damage text color. Recommended: white.
 
-**combat\_takedmg** | `color` | Player damage text color. Recommended  red.
+**combat\_takedmg** | `color` | Player damage text color. Recommended: red.
 
-**combat\_crit** | `color` | Enemy critical damage text color. Recommended  yellow.
+**combat\_crit** | `color` | Enemy critical damage text color. Recommended: yellow.
 
-**combat\_buff** | `color` | Healing/buff text color. Recommended  green.
+**combat\_buff** | `color` | Healing/buff text color. Recommended: green.
 
-**combat\_miss** | `color` | Missed attack text color. Recommended  grey.
+**combat\_miss** | `color` | Missed attack text color. Recommended: grey.
 
-**requirements\_not\_met** | `color` | Unmet requirements text color. Recommended  red.
+**requirements\_not\_met** | `color` | Unmet requirements text color. Recommended: red.
 
-**item\_bonus** | `color` | Item bonus text color. Recommended  green.
+**item\_bonus** | `color` | Item bonus text color. Recommended: green.
 
-**item\_penalty** | `color` | Item penalty text color. Recommended  red.
+**item\_penalty** | `color` | Item penalty text color. Recommended: red.
 
-**item\_flavor** | `color` | Item flavor text color. Recommended  grey.
+**item\_flavor** | `color` | Item flavor text color. Recommended: grey.
 
-**hardcore\_color\_name** | `color` | Permadeath save slot player name color. Recommended  red.
+**hardcore\_color\_name** | `color` | Permadeath save slot player name color. Recommended: red.
 
 
 
@@ -645,7 +645,7 @@ Description of cutscenes in cutscenes/
 
 **scene.caption** | `string` | A caption that will be shown.
 
-**scene.image** | `filename, int : Filename, Scaling type` | Filename of an image that will be shown. The scaling type is a value between 0-2, corresponding to  none, fit height, fit screen.
+**scene.image** | `filename, int : Filename, Scaling type` | Filename of an image that will be shown. The scaling type is a value between 0-2, corresponding to: none, fit height, fit screen.
 
 **scene.pause** | `duration` | Pause before next component in 'ms' or 's'. A value of '-1' may be used to pause indefinitely.
 
@@ -855,6 +855,8 @@ Description of engine/default\_keybindings.txt. Use **-1** for no binding. Keybo
 
 **default.main2** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Main2".
 
+**default.swap** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Equipment swap".
+
 **default.character** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Character".
 
 **default.inventory** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Inventory".
@@ -917,7 +919,7 @@ Description about the class and it usage, items/items.txt...
 
 **requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus** | `repeatable(predefined_string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example  bonus=hp, 50
+**bonus** | `repeatable(predefined_string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example: bonus=hp, 50
 
 **bonus\_power\_level** | `repeatable(power_id, int) : Base power, Bonus levels` | Grants bonus levels to a given base power.
 
@@ -1063,9 +1065,9 @@ Description of maps/
 
 **enemygroup.requires\_not\_currency** | `int` | Player currency must be lesser to load enemy group
 
-**enemygroup.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load enemy group. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**enemygroup.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load enemy group. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**enemygroup.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load enemy group. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**enemygroup.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load enemy group. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
 **enemygroup.requires\_class** | `predefined_string` | Player base class required to load enemy group
 
@@ -1093,9 +1095,9 @@ Description of maps/
 
 **npc.requires\_not\_currency** | `int` | Player currency must be lesser to load NPC
 
-**npc.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load NPC. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**npc.requires\_item** | `list(item_id)` | Item required to exist in player inventory to load NPC. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**npc.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load NPC. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**npc.requires\_not\_item** | `list(item_id)` | Item required to not exist in player inventory to load NPC. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
 **npc.requires\_class** | `predefined_string` | Player base class required to load NPC
 
@@ -1345,7 +1347,15 @@ Description of menus/inventory.txt
 
 **close** | `point` | Position of the close button.
 
-**equipment\_slot** | `repeatable(int, int, string) : X, Y, Slot Type` | Position and item type of an equipment slot.
+**set\_button** | `int, int, int, filename : ID, Widget X, Widget Y, Image file` | Set number, position and image filename for an equipment swap set button.
+
+**set\_previous** | `int, int, filename : Widget X, Widget Y, Image file` | Position and image filename for an equipment swap set previous button.
+
+**set\_next** | `int, int, filename : Widget X, Widget Y, Image file` | Position and image filename for an equipment swap set next button.
+
+**label\_equipment\_set** | `label` | Label showing the active equipment set.
+
+**equipment\_slot** | `repeatable(int, int, string, int) : X, Y, Slot Type, Equipment set` | Position, item type and equipment set number of an equipment slot. Equipment set number is "0" for shared items."
 
 **carried\_area** | `point` | Position of the first normal inventory slot.
 
@@ -1427,7 +1437,7 @@ Description of menus/movement\_type.txt
 #### MenuNumPicker
 Description of menus/num\_picker.txt
 
-**label\_title** | `label` | Position of the "Enter amount " text.
+**label\_title** | `label` | Position of the "Enter amount:" text.
 
 **confirm** | `point` | Position of the "OK" button.
 
@@ -1627,7 +1637,7 @@ Description of mod settings.txt
 
 **version** | `version` | The version number of this mod.
 
-**requires** | `list(string)` | A comma-separated list of the mods that are required in order to use this mod. The dependency version requirements can also be specified and separated by colons (e.g. fantasycore 0.1 2.0).
+**requires** | `list(string)` | A comma-separated list of the mods that are required in order to use this mod. The dependency version requirements can also be specified and separated by colons (e.g. fantasycore:0.1:2.0).
 
 **game** | `string` | The game which this mod belongs to (e.g. flare-game).
 
@@ -1685,9 +1695,9 @@ Description of NPCs in npcs/
 
 **vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
 
-**constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met. Quantity can be specified by appending " Q" to the item\_id, where Q is an integer.
+**status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
 **random\_stock** | `list(loot)` | Use a loot table to add random items to the stock; either a filename or an inline definition.
 
