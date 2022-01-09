@@ -415,6 +415,8 @@ Description of engine/widget\_settings.txt
 
 **misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
 
+**misc.selection\_rect\_corner\_size** | `int` | Size of the corners on the selection rectangle shown when navigating widgets. Set to 0 to drawn the entire rectangle instead.
+
 **misc.colorblind\_highlight\_offset** | `int, int : X offset, Y offset` | The pixel offset of the '*' marker on highlighted icons in colorblind mode.
 
 **tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
@@ -558,6 +560,8 @@ Description of events in maps/ and npcs/
 **event.show\_on\_minimap** | `bool` | If true, this event will be shown on the minimap if it is the appropriate type (e.g. an intermap teleport).
 
 **event.parallax\_layers** | `filename` | Filename of a parallax layers definition to load.
+
+**event.random\_status** | `repeatable(["append", "clear", "roll", "set", "unset"], list(string)) : Action, Statuses (append action only)` | Used to randomly pick a status from a list, and then set or unset it. Statuses are added to the list with the "append" action. The "roll" action will randomly pick from the list and set it as the current random status. The "set" and "unset" commands will function like set\_status and unset\_status, with the parameter being the current random status. Lastly, the "clear" action will empty the pool of random statuses. It is recommended to clear the list before you use it, as well as after you're done to prevent unintended side-effects.
 
 
 
@@ -817,71 +821,77 @@ Description of engine/icons.txt
 
 ***
 #### InputState: Default Keybindings
-Description of engine/default\_keybindings.txt. Use **-1** for no binding. Keyboard values can be any of the key names listed in the [SDL docs](https://wiki.libsdl.org/SDL\_Keycode). Mouse values are in the format **mouse\_0**. Joystick buttons are in the format **joy\_0**. Joystick axis are in the format **axis\_0-** or **axis\_0+**.
+Description of engine/default\_keybindings.txt. Use a bind value of '-1' to clear all bindings for an action. Type may be any of the follwing: 0 = Keyboard, 1 = Mouse, 2 = Gamepad button, 3 = Gamepad Axis. Human-readable key and gamepad mapping names may be used by prefixing the bind with "SDL:" (e.g. "SDL:space" or "SDL:leftstick"). If using the "SDL:" prefix for a gamepad axis, add ":-" to the end of the bind to get the negative direction (e.g. "SDL:leftx:-").
 
-**default.cancel** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Cancel".
+**default.cancel** | `[int, string], int : Bind, Type` | Bindings for "Cancel".
 
-**default.accept** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Accept".
+**default.accept** | `[int, string], int : Bind, Type` | Bindings for "Accept".
 
-**default.up** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Up".
+**default.up** | `[int, string], int : Bind, Type` | Bindings for "Up".
 
-**default.down** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Down".
+**default.down** | `[int, string], int : Bind, Type` | Bindings for "Down".
 
-**default.left** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Left".
+**default.left** | `[int, string], int : Bind, Type` | Bindings for "Left".
 
-**default.right** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Right".
+**default.right** | `[int, string], int : Bind, Type` | Bindings for "Right".
 
-**default.bar1** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar1".
+**default.bar1** | `[int, string], int : Bind, Type` | Bindings for "Bar1".
 
-**default.bar2** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar2".
+**default.bar2** | `[int, string], int : Bind, Type` | Bindings for "Bar2".
 
-**default.bar3** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar3".
+**default.bar3** | `[int, string], int : Bind, Type` | Bindings for "Bar3".
 
-**default.bar4** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar4".
+**default.bar4** | `[int, string], int : Bind, Type` | Bindings for "Bar4".
 
-**default.bar5** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar5".
+**default.bar5** | `[int, string], int : Bind, Type` | Bindings for "Bar5".
 
-**default.bar6** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar6".
+**default.bar6** | `[int, string], int : Bind, Type` | Bindings for "Bar6".
 
-**default.bar7** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar7".
+**default.bar7** | `[int, string], int : Bind, Type` | Bindings for "Bar7".
 
-**default.bar8** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar8".
+**default.bar8** | `[int, string], int : Bind, Type` | Bindings for "Bar8".
 
-**default.bar9** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar9".
+**default.bar9** | `[int, string], int : Bind, Type` | Bindings for "Bar9".
 
-**default.bar0** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Bar0".
+**default.bar0** | `[int, string], int : Bind, Type` | Bindings for "Bar0".
 
-**default.main1** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Main1".
+**default.main1** | `[int, string], int : Bind, Type` | Bindings for "Main1".
 
-**default.main2** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Main2".
+**default.main2** | `[int, string], int : Bind, Type` | Bindings for "Main2".
 
-**default.swap** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Equipment swap".
+**default.character** | `[int, string], int : Bind, Type` | Bindings for "Character".
 
-**default.character** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Character".
+**default.inventory** | `[int, string], int : Bind, Type` | Bindings for "Inventory".
 
-**default.inventory** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Inventory".
+**default.powers** | `[int, string], int : Bind, Type` | Bindings for "Powers".
 
-**default.powers** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Powers".
+**default.log** | `[int, string], int : Bind, Type` | Bindings for "Log".
 
-**default.log** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Log".
+**default.equipment\_swap** | `[int, string], int : Bind, Type` | Bindings for "Equipment Swap".
 
-**default.ctrl** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Ctrl".
+**default.minimap\_mode** | `[int, string], int : Bind, Type` | Bindings for "Mini-map Mode".
 
-**default.shift** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Shift".
+**default.loot\_tooltip\_mode** | `[int, string], int : Bind, Type` | Bindings for "Loot Tooltip Mode".
 
-**default.alt** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Alt".
+**default.actionbar** | `[int, string], int : Bind, Type` | Bindings for "Action Bar".
 
-**default.delete** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Delete".
+**default.menu\_page\_next** | `[int, string], int : Bind, Type` | Bindings for "Menu: Next Page".
 
-**default.actionbar** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Accept".
+**default.menu\_page\_prev** | `[int, string], int : Bind, Type` | Bindings for "Menu: Previous Page".
 
-**default.actionbar\_back** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Left".
+**default.menu\_activate** | `[int, string], int : Bind, Type` | Bindings for "Menu: Activate".
 
-**default.actionbar\_forward** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Right".
+**default.pause** | `[int, string], int : Bind, Type` | Bindings for "Pause".
 
-**default.actionbar\_use** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Actionbar Use".
+**default.aim\_up** | `[int, string], int : Bind, Type` | Bindings for "Aim Up".
 
-**default.developer\_menu** | `string, string, string : Keyboard/mouse 1, Keyboard/mouse 2, Joystick` | Bindings for "Developer Menu".
+**default.aim\_down** | `[int, string], int : Bind, Type` | Bindings for "Aim Down".
+
+**default.aim\_left** | `[int, string], int : Bind, Type` | Bindings for "Aim Left".
+
+**default.aim\_right** | `[int, string], int : Bind, Type` | Bindings for "Aim Right".
+
+**default.developer\_menu** | `[int, string], int : Bind, Type` | Bindings for "Developer Menu".
 
 
 
