@@ -2045,7 +2045,7 @@ Description of sound effect properties in engine/stats.txt, enemies/..., and npc
 #### StatBlock: Render layers
 Description of 'render\_layers' section in engine/stats.txt, enemies/..., and npcs/...
 
-**layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the layer order of slots for a given direction.
+**render\_layers.layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the layer order of slots for a given direction.
 
 
 
@@ -2053,7 +2053,7 @@ Description of 'render\_layers' section in engine/stats.txt, enemies/..., and np
 #### StatBlock: Animation slots
 Description of 'animation\_slots' section in enemies/... and npcs/...
 
-**slot** | `string, filename : Slot name, Animation filename` | Assigns an animation to one of the slots defined in the render\_layers section.
+**animation\_slots.slot** | `string, filename : Slot name, Animation filename` | Assigns an animation to one of the slots defined in the render\_layers section.
 
 
 
