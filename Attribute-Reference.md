@@ -94,14 +94,6 @@ Description of items/step\_sounds.txt
 
 
 ***
-#### Avatar: Hero layers
-Description of engine/hero\_layers.txt
-
-**layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the hero avatar sprite layer
-
-
-
-***
 #### CombatText
 Description of engine/combat\_text.txt
 
@@ -1113,6 +1105,8 @@ Description of maps/
 
 **npc.requires\_not\_class** | `predefined_string` | Player base class not required to load NPC
 
+**npc.direction** | `direction` | Direction that NPC will initially face.
+
 
 
 ***
@@ -1164,8 +1158,6 @@ Description of menus/activeeffects.txt
 Description of books in books/
 
 **close** | `point` | Position of the close button.
-
-**background** | `filename` | Filename for the background image.
 
 **image.image\_pos** | `point` | Position of the image.
 
@@ -1284,6 +1276,18 @@ Description of menus/config.txt
 
 
 ***
+#### MenuConfirm
+Description of menus/confirm.txt
+
+**close** | `point` | Position of the close button.
+
+**label\_title** | `label` | Position of the title text.
+
+**action\_list** | `point` | Position of the action selector widget.
+
+
+
+***
 #### Menu
 Description of menus in menus/
 
@@ -1294,6 +1298,8 @@ Description of menus in menus/
 **soundfx\_open** | `filename` | Filename of a sound to play when opening this menu.
 
 **soundfx\_close** | `filename` | Filename of a sound to play when closing this menu.
+
+**background** | `filename` | Filename of the background image for this menu.
 
 
 
@@ -1400,8 +1406,6 @@ Description of menus/minimap.txt
 **map\_pos** | `rectangle` | Position and dimensions of the map.
 
 **text\_pos** | `label` | Position of the text label with the map name.
-
-**background** | `filename` | Optional background image.
 
 **color\_wall** | `color, int : Color, Alpha` | Color used for walls.
 
@@ -2038,6 +2042,14 @@ Description of heroes in engine/avatar/ and enemies in enemies/
 
 
 ***
+#### StatBlock: Render layers
+Description of heroes in engine/avatar/ and enemies in enemies/
+
+**layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the layer order of slots for a given direction.
+
+
+
+***
 #### StatBlock: Enemies
 Description of enemies in enemies/
 
@@ -2147,8 +2159,6 @@ Description of tilesets in tilesets/
 
 
 Below are some strings that are used in various attributes.
-
-
 
 
 
@@ -2308,6 +2318,10 @@ Description of "bonus" attribute in items/items.txt
 **${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
+
+
 
 
 
