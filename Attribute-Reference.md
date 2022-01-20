@@ -1997,7 +1997,7 @@ Description of engine/font\_settings.txt
 
 ***
 #### StatBlock: Core stats
-Description of engine/stats.txt and enemies in enemies/
+Description of engine/stats.txt, enemies/..., and npcs/...
 
 **speed** | `float` | Movement speed
 
@@ -2023,7 +2023,7 @@ Description of engine/stats.txt and enemies in enemies/
 
 ***
 #### StatBlock: Sound effects
-Description of heroes in engine/avatar/ and enemies in enemies/
+Description of sound effect properties in engine/stats.txt, enemies/..., and npcs/...
 
 **sfx\_attack** | `repeatable(predefined_string, filename) : Animation name, Sound file` | Filename of sound effect for the specified attack animation.
 
@@ -2043,9 +2043,17 @@ Description of heroes in engine/avatar/ and enemies in enemies/
 
 ***
 #### StatBlock: Render layers
-Description of heroes in engine/avatar/ and enemies in enemies/
+Description of 'render\_layers' section in engine/stats.txt, enemies/..., and npcs/...
 
 **layer** | `direction, list(string) : Direction, Layer name(s)` | Defines the layer order of slots for a given direction.
+
+
+
+***
+#### StatBlock: Animation slots
+Description of 'animation\_slots' section in enemies/... and npcs/...
+
+**slot** | `string, filename : Slot name, Animation filename` | Assigns an animation to one of the slots defined in the render\_layers section.
 
 
 
@@ -2318,6 +2326,8 @@ Description of "bonus" attribute in items/items.txt
 **${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
 
 
 
