@@ -377,9 +377,11 @@ Description of engine/loot.txt
 
 **currency\_name** | `string` | Define the name of currency in game
 
-**vendor\_ratio** | `int` | Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
+**vendor\_ratio\_buy** | `float` | Global multiplier for item prices on the "Buy" tab of vendors. Defaults to 1.0.
 
-**vendor\_ratio\_buyback** | `int` | Percentage of item buying price to use as the buying price for previously sold items.
+**vendor\_ratio\_sell** | `float` | Global multiplier for the currency gained when selling an item and the price of items on the "Sell" tab of vendors. Defaults to 0.25.
+
+**vendor\_ratio\_sell\_old** | `float` | Global multiplier for item prices on the "Sell" tab of vendors after the player has left the map or quit the game. Falls back to the value of vendor\_ratio\_sell by default.
 
 **sfx\_loot** | `filename` | Filename of a sound effect to play for dropping loot.
 
@@ -388,6 +390,10 @@ Description of engine/loot.txt
 **drop\_radius** | `int` | The distance (in tiles) away from the origin that loot can drop
 
 **hide\_radius** | `float` | If an entity is within this radius relative to a piece of loot, the label will be hidden unless highlighted with the cursor.
+
+**vendor\_ratio** | `int` | (Deprecated in v1.12.85; use 'vendor\_ratio\_sell' instead) Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
+
+**vendor\_ratio\_buyback** | `int` | (Deprecated in v1.12.85; use 'vendor\_ratio\_sell\_old' instead) Percentage of item buying price to use as the buying price for previously sold items.
 
 
 
@@ -1693,31 +1699,37 @@ Description of NPCs in npcs/
 
 **dialog.response\_only** | `bool` | If true, this dialog topic will only appear when explicitly referenced with the "response" key.
 
-**name** | `string` | NPC's name.
+**npc.name** | `string` | NPC's name.
 
-**direction** | `direction` | The direction to use for this NPC's stance animation.
+**npc.direction** | `direction` | The direction to use for this NPC's stance animation.
 
-**show\_on\_minimap** | `bool` | If true, this NPC will be shown on the minimap. The default is true.
+**npc.show\_on\_minimap** | `bool` | If true, this NPC will be shown on the minimap. The default is true.
 
-**talker** | `bool` | Allows this NPC to be talked to.
+**npc.talker** | `bool` | Allows this NPC to be talked to.
 
-**portrait** | `filename` | Filename of the default portrait image.
+**npc.portrait** | `filename` | Filename of the default portrait image.
 
-**vendor** | `bool` | Allows this NPC to buy/sell items.
+**npc.vendor** | `bool` | Allows this NPC to buy/sell items.
 
-**vendor\_requires\_status** | `list(string)` | The player must have these statuses in order to use this NPC as a vendor.
+**npc.vendor\_requires\_status** | `list(string)` | The player must have these statuses in order to use this NPC as a vendor.
 
-**vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
+**npc.vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
 
-**constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
+**npc.constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
+**npc.status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor will have for sale if the required status is met. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
-**random\_stock** | `list(loot)` | Use a loot table to add random items to the stock; either a filename or an inline definition.
+**npc.random\_stock** | `list(loot)` | Use a loot table to add random items to the stock; either a filename or an inline definition.
 
-**random\_stock\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of random items this npc can have.
+**npc.random\_stock\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of random items this npc can have.
 
-**vox\_intro** | `repeatable(filename)` | Filename of a sound file to play when initially interacting with the NPC.
+**npc.vendor\_ratio\_buy** | `float` | NPC-specific version of vendor\_ratio\_buy from engine/loot.txt. Uses the global setting when set to 0.
+
+**npc.vendor\_ratio\_sell** | `float` | NPC-specific version of vendor\_ratio\_sell from engine/loot.txt. Uses the global setting when set to 0.
+
+**npc.vendor\_ratio\_sell\_old** | `float` | NPC-specific version of vendor\_ratio\_sell\_old from engine/loot.txt. Uses the global setting when set to 0.
+
+**npc.vox\_intro** | `repeatable(filename)` | Filename of a sound file to play when initially interacting with the NPC.
 
 
 
