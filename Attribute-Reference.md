@@ -363,6 +363,8 @@ Description of engine/tooltips.txt
 
 **tooltip\_background\_border** | `int` | The pixel size of the border in "images/menus/tooltips.png".
 
+**tooltip\_visible\_max** | `int` | The maximum number of floating tooltips on screen at once. Defaults to 3.
+
 
 
 ***
