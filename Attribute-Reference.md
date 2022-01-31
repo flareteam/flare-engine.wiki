@@ -53,6 +53,8 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `raw`, This is plain text, including line breaks. It is used only for map layer data.
 
+`stat_id`, a string that can be any of the following: A base stat (e.g. `hp` or `avoidance`); A min or max damage type from `engine/damage_types.txt` (e.g. `dmg_melee_min` or `dmg_ment_max`); An elemental resistance from `engine/elements.txt`. To use an element as a resistance, `_resist` is appened to the element id (e.g. `fire_resist`)
+
 ***
 #### AnimationSet
 Description of animations in animations/
@@ -255,7 +257,7 @@ Description of engine/combat.txt
 #### EngineSettings: Elements
 Description of engine/elements.txt
 
-**element.id** | `string` | An identifier for this element.
+**element.id** | `string` | An identifier for this element. When used as a resistance, "\_resist" is appended to the id. For example, if the id is "fire", the resist id is "fire\_resist".
 
 **element.name** | `string` | The displayed name of this element.
 
@@ -929,7 +931,7 @@ Description about the class and it usage, items/items.txt...
 
 **requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus** | `repeatable(predefined_string, int) : Stat name, Value` | Adds a bonus to the item by stat name, example: bonus=hp, 50
+**bonus** | `repeatable(stat_id, int) : Stat ID, Value` | Adds a bonus to the item by stat ID, example: bonus=hp, 50
 
 **bonus\_power\_level** | `repeatable(power_id, int) : Base power, Bonus levels` | Grants bonus levels to a given base power.
 
@@ -1003,7 +1005,7 @@ Definition of a item sets, items/sets.txt...
 
 **color** | `color` | A specific of color for the set.
 
-**bonus** | `repeatable(int, string, int) : Required set item count, Stat name, Value` | Bonus to append to items in the set.
+**bonus** | `repeatable(int, stat_id, int) : Required set item count, Stat ID, Value` | Bonus to append to items in the set.
 
 **bonus\_power\_level** | `repeatable(int, power_id, int) : Required set item count, Base power, Bonus levels` | Grants bonus levels to a given base power.
 
@@ -1235,7 +1237,7 @@ Description of menus/character.txt
 
 **show\_resists** | `bool` | Hide the elemental "Resistance" stats in the statlist if set to false.
 
-**show\_stat** | `predefined_string, bool : Stat name / Damage type, Visible` | Hide the matching stat or damage type min/max in the statlist if set to false.
+**show\_stat** | `stat_id, bool : Stat ID, Visible` | Hide the matching stat ID in the statlist if set to false.
 
 **name\_max\_width** | `int` | The maxiumum width, in pixels, that the character name can occupy until it is abbreviated.
 
@@ -2019,13 +2021,13 @@ Description of engine/stats.txt, enemies/..., and npcs/...
 
 **cooldown\_hit** | `duration` | Duration of cooldown after being hit in 'ms' or 's'.
 
-**stat** | `string, int : Stat name, Value` | The starting value for this stat.
+**stat** | `stat_id, int : Stat ID, Value` | The starting value for this stat.
 
-**stat\_per\_level** | `predefined_string, int : Stat name, Value` | The value for this stat added per level.
+**stat\_per\_level** | `stat_id, int : Stat ID, Value` | The value for this stat added per level.
 
-**stat\_per\_primary** | `predefined_string, predefined_string, int : Primary Stat, Stat name, Value` | The value for this stat added for every point allocated to this primary stat.
+**stat\_per\_primary** | `predefined_string, stat_id, int : Primary Stat, Stat ID, Value` | The value for this stat added for every point allocated to this primary stat.
 
-**vulnerable** | `predefined_string, int : Element, Value` | Percentage weakness to this element.
+**vulnerable** | `predefined_string, int : Element, Value` | (Deprecated in v1.12.91; use a '...\_resist' value with 'stat' instead) Percentage weakness to this element.
 
 **power\_filter** | `list(power_id)` | Only these powers are allowed to hit this entity.
 
@@ -2241,11 +2243,7 @@ Description of "type" in powers/effects.txt
 
 **knockback** | Pushes the target away from the source caster. Speed is the given value divided by the framerate cap.
 
-**${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, avoidance, xp\_gain
-
-**${DAMAGE\_TYPE}** | Increases a damage min or max, where ${DAMAGE\_TYPE} is any 'min' or 'max' value found in engine/damage\_types.txt. Example: dmg\_melee\_min
-
-**${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
+**${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
 
@@ -2333,11 +2331,7 @@ Description of "bonus" attribute in items/items.txt
 
 **attack\_speed** | Attack animation speed. A value of 100 is 100% speed (aka normal speed).
 
-**${STATNAME}** | Increases ${STATNAME}, where ${STATNAME} is any of the base stats. Examples: hp, avoidance, xp\_gain
-
-**${DAMAGE\_TYPE}** | Increases a damage min or max, where ${DAMAGE\_TYPE} is any 'min' or 'max' value found in engine/damage\_types.txt. Example: dmg\_melee\_min
-
-**${ELEMENT}\_resist** | Increase Resistance % to ${ELEMENT}, where ${ELEMENT} is any found in engine/elements.txt. Example: fire\_resist
+**${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
 
@@ -2417,7 +2411,7 @@ Description of "bonus" attribute in items/items.txt
 
 ***
 #### Stats
-Description of the base stats, aka "stat name" or ${STATNAME}
+Description of the base stats which may be used wherever a stat\_id is required.
 
 **hp** | Hit points
 
