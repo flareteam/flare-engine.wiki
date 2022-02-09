@@ -1,6 +1,6 @@
 ## Download
 
-- [**1.13 APK**](https://github.com/flareteam/flare-game/releases/download/v1.13/flare-engine-android-v1.13.apk) (17 MB) 
+- [**1.13.04 APK**](https://github.com/flareteam/flare-game/releases/download/v1.13.04/flare-engine-android-v1.13.04.apk) (17 MB) 
 
 ## Installing game data
 
@@ -8,7 +8,7 @@ Flare's Android port is fully functional, but has one major caveat: the game dat
 
 To acquire the game data, we'll use the Windows release:
 
-[**Flare 1.13 for Windows zip bundle**](https://github.com/flareteam/flare-game/releases/download/v1.13/flare-win-v1.13.zip) (136 MB)
+[**Flare 1.13.04 for Windows zip bundle**](https://github.com/flareteam/flare-game/releases/download/v1.13.04/flare-win-v1.13.04.zip) (136 MB)
 
 Once you've extracted the contents of the Windows zip, copy the contents of the `mods/` directory to the previously mentioned directory. If done correctly, Flare should now be able to launch without error.
 
