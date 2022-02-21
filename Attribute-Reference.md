@@ -1341,6 +1341,8 @@ Description of menus/enemy.txt
 
 **bar\_fill\_size** | `int, int : Width, Height` | Size of the bar's fill graphics. If not defined, the width/height of bar\_pos is used.
 
+**bar\_gfx** | `filename` | Filename of the image to use for the "fill" of the bar.
+
 
 
 ***
