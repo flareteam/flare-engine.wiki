@@ -1014,6 +1014,24 @@ Definition of a item sets, items/sets.txt...
 
 
 ***
+#### LootManger
+Description of loot tables in loot/
+
+**loot** | `loot` | Compact form of defining a loot table entry.
+
+**status\_loot** | `string, loot : Required status, Loot definition` | Compact form of defining a loot table entry with a required campaign status.
+
+**loot.id** | `[item_id, "currency"]` | The ID of the loot item. "currency" will use the item ID defined as currency\_id in engine/misc.txt.
+
+**loot.chance** | `[float, "fixed"]` | The chance that the item will drop. "fixed" will drop the item no matter what before the random items are picked. This is different than setting a chance of 100, in which the item could be replaced with another random item.
+
+**loot.quantity** | `int, int : Min quantity, Max quantity (optional)` | The quantity of item in the dropped loot stack.
+
+**loot.requires\_status** | `string` | A single campaign status that is required for the item to be able to drop.
+
+
+
+***
 #### Map
 Description of maps/
 
@@ -1088,6 +1106,8 @@ Description of maps/
 **enemygroup.invincible\_requires\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are set.
 
 **enemygroup.invincible\_requires\_not\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are not set.
+
+**enemygroup.spawn\_level** | `["default", "fixed", "level", "stat"], int, int, predefined_string : Mode, Enemy Level, Ratio, Primary stat` | The level of spawned creatures. The need for the last three parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode only requires the enemy level as a parameter. The "stat" and "level" modes also require the ratio as a parameter. The ratio adjusts the scaling of the entity level. For example, spawn\_level=stat,1,2,physical will set the spawned entity level to 1/2 the player's Physical stat. Only the "stat" mode requires the last parameter, which is simply the ID of the primary stat that should be used for scaling.
 
 **npc.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
@@ -1935,9 +1955,9 @@ Description of powers/powers.txt
 
 **power.target\_neighbor** | `int` | Target is changed to an adjacent tile within a radius.
 
-**power.spawn\_limit** | `["unlimited", "fixed", "stat"], int, int, predefined_string : Mode, Enemy Level, Player ratio, Player primary stat` | The maximum number of creatures that can be spawned and alive from this power. The need for the last three parameters depends on the mode being used. The "unlimited" mode requires no parameters and will remove any spawn limit requirements. The "fixed" mode takes one parameter as the spawn limit. The "stat" mode also requires the player ratio and player primary stat ID as parameters. The player ratio adjusts the scaling of the spawn limit. For example, spawn\_limit=stat,1,2,physical will set the spawn limit to 1/2 the player's Physical stat.
+**power.spawn\_limit** | `["unlimited", "fixed", "stat"], int, float, predefined_string : Mode, Entity Level, Ratio, Primary stat` | The maximum number of creatures that can be spawned and alive from this power. The need for the last three parameters depends on the mode being used. The "unlimited" mode requires no parameters and will remove any spawn limit requirements. The "fixed" mode takes one parameter as the spawn limit. The "stat" mode also requires the ratio and primary stat ID as parameters. The ratio adjusts the scaling of the spawn limit. For example, spawn\_limit=stat,1,2,physical will set the spawn limit to 1/2 the summoner's Physical stat.
 
-**power.spawn\_level** | `["default", "fixed", "level", "stat"], int, int, predefined_string : Mode, Enemy Level, Player ratio, Player primary stat` | The level of spawned creatures. The need for the last three parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode only requires the enemy level as a parameter. The "stat" and "level" modes also require the player ratio as a parameter. The player ratio adjusts the scaling of the enemy level. For example, spawn\_level=stat,1,2,physical will set the spawned entity level to 1/2 the player's Physical stat. Only the "stat" mode requires the last parameter, which is simply the ID of the primary stat that should be used for scaling.
+**power.spawn\_level** | `["default", "fixed", "level", "stat"], int, float, predefined_string : Mode, Entity Level, Ratio, Primary stat` | The level of spawned creatures. The need for the last three parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode only requires the entity level as a parameter. The "stat" and "level" modes also require the ratio as a parameter. The ratio adjusts the scaling of the entity level. For example, spawn\_level=stat,1,2,physical will set the spawned entity level to 1/2 the summoner's Physical stat. Only the "stat" mode requires the last parameter, which is simply the ID of the primary stat that should be used for scaling.
 
 **power.target\_party** | `bool` | Hazard will only affect party members.
 
@@ -2336,6 +2356,8 @@ Description of "bonus" attribute in items/items.txt
 **${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
 
 
 
