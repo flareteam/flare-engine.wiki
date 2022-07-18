@@ -101,7 +101,7 @@ Description of engine/combat\_text.txt
 
 **duration** | `duration` | Duration of the combat text in 'ms' or 's'.
 
-**speed** | `int` | Motion speed of the combat text.
+**speed** | `float` | Motion speed of the combat text.
 
 **offset** | `int` | The vertical offset for the combat text's starting position.
 
@@ -163,7 +163,7 @@ Description of engine/misc.txt
 
 **sound\_falloff** | `int` | The maximum radius in tiles that any single sound is audible.
 
-**party\_exp\_percentage** | `int` | The percentage of XP given to allies.
+**party\_exp\_percentage** | `float` | The percentage of XP given to allies.
 
 **enable\_ally\_collision** | `bool` | Allows allies to block the player's path.
 
@@ -201,6 +201,8 @@ Description of engine/misc.txt
 
 **save\_fogofwar** | `bool` | If true, the fog of war layer keeps track of the progress.
 
+**mouse\_move\_deadzone** | `float, float : Deadzone while moving, Deadzone while not moving` | Adds a deadzone circle around the player to prevent erratic behavior when using mouse movement. Ideally, the deadzone when moving should be less than the deadzone when not moving. Defaults are 0.25 and 0.75 respectively.
+
 
 
 ***
@@ -237,19 +239,19 @@ Description of engine/gameplay.txt
 #### EngineSettings: Combat
 Description of engine/combat.txt
 
-**absorb\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
+**absorb\_percent** | `float, float : Minimum, Maximum` | Limits the percentage of damage that can be absorbed. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
 
-**resist\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be resisted. A max value less than 100 will ensure that the target always takes at least 1 damage from elemental attacks.
+**resist\_percent** | `float, float : Minimum, Maximum` | Limits the percentage of damage that can be resisted. A max value less than 100 will ensure that the target always takes at least 1 damage from elemental attacks.
 
-**block\_percent** | `int, int : Minimum, Maximum` | Limits the percentage of damage that can be absorbed when the target is in the 'block' animation state. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
+**block\_percent** | `float, float : Minimum, Maximum` | Limits the percentage of damage that can be absorbed when the target is in the 'block' animation state. A max value less than 100 will ensure that the target always takes at least 1 damage from non-elemental attacks.
 
-**avoidance\_percent** | `int, int : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
+**avoidance\_percent** | `float, float : Minimum, Maximum` | Limits the percentage chance that damage will be avoided.
 
-**miss\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
+**miss\_damage\_percent** | `float, float : Minimum, Maximum` | The percentage of damage dealt when a miss occurs.
 
-**crit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when a critical hit occurs.
+**crit\_damage\_percent** | `float, float : Minimum, Maximum` | The percentage of damage dealt when a critical hit occurs.
 
-**overhit\_damage\_percent** | `int, int : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
+**overhit\_damage\_percent** | `float, float : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
 
 
 
@@ -341,11 +343,11 @@ Description of engine/death\_penalty.txt
 
 **permadeath** | `bool` | Force permadeath for all new saves.
 
-**currency** | `int` | Remove this percentage of currency.
+**currency** | `float` | Remove this percentage of currency.
 
-**xp\_total** | `int` | Remove this percentage of total XP.
+**xp\_total** | `float` | Remove this percentage of total XP.
 
-**xp\_current\_level** | `int` | Remove this percentage of the XP gained since the last level.
+**xp\_current\_level** | `float` | Remove this percentage of the XP gained since the last level.
 
 **random\_item** | `bool` | Removes a random item from the player's inventory.
 
@@ -452,6 +454,28 @@ Description of engine/xp\_table.txt
 
 
 ***
+#### EngineSettings: Number Format
+Description of engine/number\_format.txt
+
+**player\_statbar** | `int` | Number of digits after the decimal place to display for values in the player's statbars (HP/MP).
+
+**enemy\_statbar** | `int` | Number of digits after the decimal place to display for values in the enemy HP statbar.
+
+**combat\_text** | `int` | Number of digits after the decimal place to display for values in combat text.
+
+**character\_menu** | `int` | Number of digits after the decimal place to display for values in the 'Character' menu.
+
+**item\_tooltips** | `int` | Number of digits after the decimal place to display for values in item tooltips.
+
+**power\_tooltips** | `int` | Number of digits after the decimal place to display for values in power tooltips (except durations).
+
+**durations** | `int` | Number of digits after the decimal place to display for durations.
+
+**death\_penalty** | `int` | Number of digits after the decimal place to display for death penalty messages.
+
+
+
+***
 #### EventManager
 Description of events in maps/ and npcs/
 
@@ -473,7 +497,7 @@ Description of events in maps/ and npcs/
 
 **event.power\_path** | `int, int, ["hero", point] : Source X, Source Y, Destination` | Path that an event power will take.
 
-**event.power\_damage** | `int, int : Min, Max` | Range of power damage
+**event.power\_damage** | `float, float : Min, Max` | Range of power damage
 
 **event.intermap** | `filename, int, int : Map file, X, Y` | Jump to specific map at location specified.
 
@@ -555,7 +579,7 @@ Description of events in maps/ and npcs/
 
 **event.script** | `filename` | Loads and executes an Event from a file.
 
-**event.chance\_exec** | `int` | Percentage chance that this event will execute when triggered.
+**event.chance\_exec** | `float` | Percentage chance that this event will execute when triggered.
 
 **event.respec** | `["xp", "stats", "powers"], bool : Respec mode, Ignore class defaults` | Resets various aspects of the character's progression. Resetting "xp" also resets "stats". Resetting "stats" also resets "powers".
 
@@ -869,7 +893,9 @@ Description of engine/default\_keybindings.txt. Use a bind value of '-1' to clea
 
 **default.log** | `[int, string], int : Bind, Type` | Bindings for "Log".
 
-**default.equipment\_swap** | `[int, string], int : Bind, Type` | Bindings for "Equipment Swap".
+**default.equipment\_swap** | `[int, string], int : Bind, Type` | Bindings for "Next Equip Set".
+
+**default.equipment\_swap\_prev** | `[int, string], int : Bind, Type` | Bindings for "Previous Equip Set".
 
 **default.minimap\_mode** | `[int, string], int : Bind, Type` | Bindings for "Mini-map Mode".
 
@@ -921,9 +947,9 @@ Description about the class and it usage, items/items.txt...
 
 **equip\_flags** | `list(predefined_string)` | A comma separated list of flags to set when this item is equipped. See engine/equip\_flags.txt.
 
-**dmg** | `predefined_string, int, int : Damage type, Min, Max` | Defines the item's base damage type and range. Max may be ommitted and will default to Min.
+**dmg** | `predefined_string, float, float : Damage type, Min, Max` | Defines the item's base damage type and range. Max may be ommitted and will default to Min.
 
-**abs** | `int, int : Min, Max` | Defines the item absorb value, if only min is specified the absorb value is fixed.
+**abs** | `float, float : Min, Max` | Defines the item absorb value, if only min is specified the absorb value is fixed.
 
 **requires\_level** | `int` | The hero's level must match or exceed this value in order to equip this item.
 
@@ -931,7 +957,7 @@ Description about the class and it usage, items/items.txt...
 
 **requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus** | `repeatable(stat_id, int) : Stat ID, Value` | Adds a bonus to the item by stat ID, example: bonus=hp, 50
+**bonus** | `repeatable(stat_id, float) : Stat ID, Value` | Adds a bonus to the item by stat ID, example: bonus=hp,50
 
 **bonus\_power\_level** | `repeatable(power_id, int) : Base power, Bonus levels` | Grants bonus levels to a given base power.
 
@@ -965,7 +991,7 @@ Description about the class and it usage, items/items.txt...
 
 **no\_stash** | `["ignore", "private", "shared", "all"]` | If not set to 'ignore', this item will not be able to be put in the corresponding stash.
 
-**item.script** | `filename` | Loads and executes a script file when the item is activated from the player's inventory.
+**script** | `filename` | Loads and executes a script file when the item is activated from the player's inventory.
 
 
 
@@ -1005,7 +1031,7 @@ Definition of a item sets, items/sets.txt...
 
 **color** | `color` | A specific of color for the set.
 
-**bonus** | `repeatable(int, stat_id, int) : Required set item count, Stat ID, Value` | Bonus to append to items in the set.
+**bonus** | `repeatable(int, stat_id, float) : Required set item count, Stat ID, Value` | Bonus to append to items in the set.
 
 **bonus\_power\_level** | `repeatable(int, power_id, int) : Required set item count, Base power, Bonus levels` | Grants bonus levels to a given base power.
 
@@ -1075,7 +1101,7 @@ Description of maps/
 
 **enemygroup.number** | `int, int : Min, Max` | Defines the range of enemies in group. If only one number is given, it's the exact amount.
 
-**enemygroup.chance** | `int` | Percentage of chance
+**enemygroup.chance** | `float` | Initial percentage chance that this enemy group will be able to spawn enemies.
 
 **enemygroup.direction** | `direction` | Direction that enemies will initially face.
 
@@ -1827,9 +1853,9 @@ Description of powers/powers.txt
 
 **power.requires\_flags** | `list(predefined_string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
 
-**power.requires\_mp** | `int` | Restrict power usage to a specified MP level.
+**power.requires\_mp** | `float` | Restrict power usage to a specified MP level.
 
-**power.requires\_hp** | `int` | Restrict power usage to a specified HP level.
+**power.requires\_hp** | `float` | Restrict power usage to a specified HP level.
 
 **power.sacrifice** | `bool` | If the power has requires\_hp, allow it to kill the caster.
 
@@ -1847,7 +1873,7 @@ Description of powers/powers.txt
 
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
-**power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "ignore"], int , ["percent", "not_percent", "ignore"], int : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
+**power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "ignore"], float , ["percent", "not_percent", "ignore"], float : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
 
 **power.animation** | `filename` | The filename of the power animation.
 
@@ -1873,7 +1899,7 @@ Description of powers/powers.txt
 
 **power.charge\_speed** | `float` | Moves the caster at this speed in the direction they are facing until the state animation is finished.
 
-**power.attack\_speed** | `int` | Changes attack animation speed for this Power. A value of 100 is 100% speed (aka normal speed).
+**power.attack\_speed** | `float` | Changes attack animation speed for this Power. A value of 100 is 100% speed (aka normal speed).
 
 **power.use\_hazard** | `bool` | Power uses hazard.
 
@@ -1881,7 +1907,7 @@ Description of powers/powers.txt
 
 **power.no\_aggro** | `bool` | If true, the Hazard won't put its target in a combat state.
 
-**power.radius** | `float` | Radius in pixels
+**power.radius** | `float` | Radius in map units
 
 **power.base\_damage** | `predefined_string : Damage type ID` | Determines which damage stat will be used to calculate damage.
 
@@ -1911,13 +1937,13 @@ Description of powers/powers.txt
 
 **power.target\_range** | `float` | The distance from the caster that the power can be activated
 
-**power.hp\_steal** | `int` | Percentage of damage to steal into HP
+**power.hp\_steal** | `float` | Percentage of damage to steal into HP
 
-**power.mp\_steal** | `int` | Percentage of damage to steal into MP
+**power.mp\_steal** | `float` | Percentage of damage to steal into MP
 
-**power.missile\_angle** | `int` | Angle of missile
+**power.missile\_angle** | `float` | Angle of missile
 
-**power.angle\_variance** | `int` | Percentage of variance added to missile angle
+**power.angle\_variance** | `float` | Percentage of variance added to missile angle
 
 **power.speed\_variance** | `float` | Percentage of variance added to missile speed
 
@@ -1939,11 +1965,11 @@ Description of powers/powers.txt
 
 **power.buff\_party\_power\_id** | `power_id` | Only party members that were spawned with this power ID are affected by "buff\_party=true". Setting this to 0 will affect all party members.
 
-**power.post\_effect** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to target. Duration is in 'ms' or 's'.
+**power.post\_effect** | `predefined_string, float, duration , float : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to target. Duration is in 'ms' or 's'.
 
-**power.post\_effect\_src** | `predefined_string, int, duration , int : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to caster. Duration is in 'ms' or 's'.
+**power.post\_effect\_src** | `predefined_string, float, duration , float : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to caster. Duration is in 'ms' or 's'.
 
-**power.pre\_power** | `power_id, int : Power, Chance to cast` | Trigger a power immediately when casting this one.
+**power.pre\_power** | `power_id, float : Power, Chance to cast` | Trigger a power immediately when casting this one.
 
 **power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage. For 'block' type powers, this power will be triggered when the blocker takes damage.
 
@@ -1963,11 +1989,11 @@ Description of powers/powers.txt
 
 **power.target\_categories** | `list(predefined_string)` | Hazard will only affect enemies in these categories.
 
-**power.modifier\_accuracy** | `["multiply", "add", "absolute"], int : Mode, Value` | Changes this power's accuracy.
+**power.modifier\_accuracy** | `["multiply", "add", "absolute"], float : Mode, Value` | Changes this power's accuracy.
 
-**power.modifier\_damage** | `["multiply", "add", "absolute"], int, int : Mode, Min, Max` | Changes this power's damage. The "Max" value is ignored, except in the case of "absolute" modifiers.
+**power.modifier\_damage** | `["multiply", "add", "absolute"], float, float : Mode, Min, Max` | Changes this power's damage. The "Max" value is ignored, except in the case of "absolute" modifiers.
 
-**power.modifier\_critical** | `["multiply", "add", "absolute"], int : Mode, Value` | Changes the chance that this power will land a critical hit.
+**power.modifier\_critical** | `["multiply", "add", "absolute"], float : Mode, Value` | Changes the chance that this power will land a critical hit.
 
 **power.target\_movement\_normal** | `bool` | Power can affect entities with normal movement (aka walking on ground)
 
@@ -2039,17 +2065,17 @@ Description of engine/stats.txt, enemies/..., and npcs/...
 
 **speed** | `float` | Movement speed
 
-**cooldown** | `int` | Cooldown between attacks in 'ms' or 's'.
+**cooldown** | `duration` | Cooldown between attacks in 'ms' or 's'.
 
 **cooldown\_hit** | `duration` | Duration of cooldown after being hit in 'ms' or 's'.
 
-**stat** | `stat_id, int : Stat ID, Value` | The starting value for this stat.
+**stat** | `stat_id, float : Stat ID, Value` | The starting value for this stat.
 
-**stat\_per\_level** | `stat_id, int : Stat ID, Value` | The value for this stat added per level.
+**stat\_per\_level** | `stat_id, float : Stat ID, Value` | The value for this stat added per level.
 
-**stat\_per\_primary** | `predefined_string, stat_id, int : Primary Stat, Stat ID, Value` | The value for this stat added for every point allocated to this primary stat.
+**stat\_per\_primary** | `predefined_string, stat_id, float : Primary Stat, Stat ID, Value` | The value for this stat added for every point allocated to this primary stat.
 
-**vulnerable** | `predefined_string, int : Element, Value` | (Deprecated in v1.12.91; use a '...\_resist' value with 'stat' instead) Percentage weakness to this element.
+**vulnerable** | `predefined_string, float : Element, Value` | (Deprecated in v1.12.91; use a '...\_resist' value with 'stat' instead) Percentage weakness to this element.
 
 **power\_filter** | `list(power_id)` | Only these powers are allowed to hit this entity.
 
@@ -2109,6 +2135,8 @@ Description of enemies in enemies/
 
 **xp** | `int` | XP awarded upon death.
 
+**xp\_scaling** | `filename` | XP multiplier table file. See: "XPScaling".
+
 **loot** | `repeatable(loot)` | Possible loot that can be dropped on death.
 
 **loot\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of loot this creature can drop. Overrides the global drop\_max setting.
@@ -2131,9 +2159,9 @@ Description of enemies in enemies/
 
 **turn\_delay** | `duration` | Duration it takes for this creature to turn and face their target in 'ms' or 's'.
 
-**chance\_pursue** | `int` | Percentage change that the creature will chase their target.
+**chance\_pursue** | `float` | Percentage change that the creature will chase their target.
 
-**chance\_flee** | `int` | Percentage chance that the creature will run away from their target.
+**chance\_flee** | `float` | Percentage chance that the creature will run away from their target.
 
 **power** | `["melee", "ranged", "beacon", "on_hit", "on_death", "on_half_dead", "on_join_combat", "on_debuff"], power_id, int : State, Power, Chance` | A power that has a chance of being triggered in a certain state.
 
@@ -2200,6 +2228,16 @@ Description of tilesets in tilesets/
 **tileset.animation** | `list(int, int, int, duration) : Tile index, X, Y, duration` | An animation for a tile. Durations are in 'ms' or 's'.
 
 
+
+***
+#### XPScaling
+Description of enemies/xp\_scaling/
+
+**absolute.level** | `int, float : Level, Multiplier` | The multiplier that will be applied to the rewarded XP when an enemy is at a specific level. If the enemy's level is outside the defined scaling levels, the min or max level is used (whichever is closer).
+
+**relative.level** | `int, float : Level, Multiplier` | The multiplier that will be applied to the rewarded XP when an enemy's level is X levels apart from the player's level. If the enemy's level is outside the defined scaling levels, the min or max level is used (whichever is closer).
+
+
 ***
 ### Predefined Strings
 
@@ -2237,23 +2275,7 @@ Description of "type" in powers/effects.txt
 
 **attack\_speed** | Changes attack speed. A magnitude of 100 is 100% speed (aka normal speed).
 
-**immunity** | Applies all immunity effects. Magnitude is ignored.
-
-**immunity\_damage** | Removes and prevents damage over time. Magnitude is ignored.
-
-**immunity\_slow** | Removes and prevents slow effects. Magnitude is ignored.
-
-**immunity\_stun** | Removes and prevents stun effects. Magnitude is ignored.
-
-**immunity\_hp\_steal** | Prevents HP stealing. Magnitude is ignored.
-
-**immunity\_mp\_steal** | Prevents MP stealing. Magnitude is ignored.
-
-**immunity\_knockback** | Removes and prevents knockback effects. Magnitude is ignored.
-
-**immunity\_damage\_reflect** | Prevents damage reflection. Magnitude is ignored.
-
-**immunity\_stat\_debuff** | Prevents stat value altering effects that have a magnitude less than 0. Magnitude is ignored.
+**resist\_all** | Applies a bonus to all of the non-elemental resistance stats.
 
 **stun** | Can't move or attack. Being attacked breaks stun.
 
@@ -2272,6 +2294,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
@@ -2473,9 +2497,23 @@ Description of the base stats which may be used wherever a stat\_id is required.
 
 **mp\_steal** | Percentage of MP stolen when damaging a target
 
-**hp\_percent** | Base HP altered by percentage
+**resist\_damage\_over\_time** | Percentage chance that damage-over-time effects will be negated
 
-**mp\_percent** | Base MP altered by percentage
+**resist\_slow** | Percentage chance that slow effects will be negated
+
+**resist\_stun** | Percentage chance that stun effects will be negated
+
+**resist\_knockback** | Percentage chance that knockback effects will be negated
+
+**resist\_stat\_debuff** | Percentage chance that stat debuff effects will be negated
+
+**resist\_damage\_reflect** | Percentage chance that damage reflection will be negated
+
+**resist\_hp\_steal** | Percentage chance that HP steal will be negated
+
+**resist\_mp\_steal** | Percentage chance that MP steal will be negated
+
+
 
 
 
