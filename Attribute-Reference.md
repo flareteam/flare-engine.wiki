@@ -253,6 +253,8 @@ Description of engine/combat.txt
 
 **overhit\_damage\_percent** | `float, float : Minimum, Maximum` | The percentage of damage dealt when an overhit occurs.
 
+**resource\_round\_method** | `[none, round, floor, ceil]` | Rounds the numbers for most combat events that affect HP/MP. For example: damage taken, HP healed, MP consumed. Defaults to 'round'.
+
 
 
 ***
@@ -476,6 +478,52 @@ Description of engine/number\_format.txt
 
 
 ***
+#### EngineSettings: Resource Stats
+Description of engine/resource\_stats.txt
+
+**resource\_stat.stat\_base** | `string` | The identifier used for the base ("Max") stat.
+
+**resource\_stat.stat\_regen** | `string` | The identifier used for the regeneration stat.
+
+**resource\_stat.stat\_steal** | `string` | The identifier used for steal stat.
+
+**resource\_stat.stat\_resist\_steal** | `string` | The identifier used for the resistance to steal stat.
+
+**resource\_stat.stat\_heal** | `string` | The identifier used for heal-over-time effects.
+
+**resource\_stat.stat\_heal\_percent** | `string` | The identifier used for percentage-based heal-over-time effects.
+
+**resource\_stat.menu\_filename** | `filename` | The MenuStatBar definition file to use for displaying this stat.
+
+**resource\_stat.text\_base** | `string` | The printed name of the base ("Max") stat as seen in-game.
+
+**resource\_stat.text\_base\_desc** | `string` | The printed description of the base ("Max") stat as seen in-game.
+
+**resource\_stat.text\_regen** | `string` | The name of the regeneration stat as seen in-game.
+
+**resource\_stat.text\_regen\_desc** | `string` | The description of the regeneration stat as seen in-game.
+
+**resource\_stat.text\_steal** | `string` | The name of the steal stat as seen in-game.
+
+**resource\_stat.text\_steal\_desc** | `string` | The description of the steal stat as seen in-game.
+
+**resource\_stat.text\_resist\_steal** | `string` | The name of the resistance to steal stat as seen in-game.
+
+**resource\_stat.text\_resist\_steal\_desc** | `string` | The description of the resistance to steal stat as seen in-game.
+
+**resource\_stat.text\_combat\_heal** | `string` | The name of the stat in combat text as seen during heal-over-time.
+
+**resource\_stat.text\_log\_restore** | `string` | The text in the player's log when this stat is restored via EventManager's 'restore' property.
+
+**resource\_stat.text\_log\_low** | `string` | The text in the player's log when trying to use a Power that requires more than the available amount of this resource.
+
+**resource\_stat.text\_tooltip\_heal** | `string` | The text in Power tooltips used for heal-over-time Effects.
+
+**resource\_stat.text\_tooltip\_cost** | `string` | The text in Power tooltips that describes the casting cost of this resource.
+
+
+
+***
 #### EventManager
 Description of events in maps/ and npcs/
 
@@ -557,7 +605,7 @@ Description of events in maps/ and npcs/
 
 **event.reward\_loot\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of loot that reward\_loot can give the hero. Defaults to 1.
 
-**event.restore** | `["hp", "mp", "hpmp", "status", "all"]` | Restore the hero's HP, MP, and/or status.
+**event.restore** | `list(["hp", "mp", "hpmp", "status", "all", predefined_string])` | Restore the hero's HP, MP, and/or status. Resource stat base IDs are also valid.
 
 **event.power** | `power_id` | Specify power coupled with event.
 
@@ -1645,6 +1693,8 @@ Description of menus/hp.txt, menus/mp.txt, menus/xp.txt
 
 **bar\_fill\_size** | `int, int : Width, Height` | Size of the bar's fill graphics. If not defined, the width/height of bar\_pos is used.
 
+**enabled** | `bool` | Determines if the bar will be rendered. Disable the bar completely by setting this to false.
+
 
 
 ***
@@ -1853,9 +1903,11 @@ Description of powers/powers.txt
 
 **power.requires\_flags** | `list(predefined_string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
 
-**power.requires\_mp** | `float` | Restrict power usage to a specified MP level.
+**power.requires\_mp** | `float` | Require an amount of MP to use the power. The amount will be consumed on usage.
 
-**power.requires\_hp** | `float` | Restrict power usage to a specified HP level.
+**power.requires\_hp** | `float` | Require an amount of HP to use the power. The amount will be consumed on usage.
+
+**power.requires\_resource\_stat** | `repeatable(predefined_string, float) : Resource stat ID, Required amount` | Requires an amount of a given resource to use the power. The amount will be consumed on usage.
 
 **power.sacrifice** | `bool` | If the power has requires\_hp, allow it to kill the caster.
 
@@ -1874,6 +1926,10 @@ Description of powers/powers.txt
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
 **power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "ignore"], float , ["percent", "not_percent", "ignore"], float : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
+
+**power.requires\_resource\_stat\_state** | `predefined_string, ["percent", "not_percent", "ignore"], float : Resource stat ID, State, Percentage value` | Power can only be used when the resource stat matches the specified state. See 'requires\_resource\_stat\_state\_mode' for combining multiple resource states and, optionally, HP/MP state.
+
+**power.requires\_resource\_stat\_state\_mode** | `["all", "any", "any_hpmp"]` | Determines how required resource state is handled for multiple resources. "all" means that HP/MP state AND all resource stat states must pass. "any" means that HP/MP state must pass AND at least one resource stat state must pass. "any\_hpmp" means that HP/MP state OR at least one resource stat state is required to pass.
 
 **power.animation** | `filename` | The filename of the power animation.
 
@@ -1940,6 +1996,8 @@ Description of powers/powers.txt
 **power.hp\_steal** | `float` | Percentage of damage to steal into HP
 
 **power.mp\_steal** | `float` | Percentage of damage to steal into MP
+
+**power.resource\_steal** | `repeatable(predefined_string, float) : Resource stat ID, Steal amount` | Percentage of damage to steal into the specified resource
 
 **power.missile\_angle** | `float` | Angle of missile
 
@@ -2294,6 +2352,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
