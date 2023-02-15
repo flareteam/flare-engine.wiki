@@ -36,6 +36,8 @@ Now do the same, but with the `tileset.png` located in the starter pack's `tiled
 
 Before we get on with painting our map and placing objects, I highly recommend loading the `objecttypes.xml` file. To do this, go to `View -> Object Types Editor`. In the dialog that opens, go to `File -> Import Object Types...` and select the `objecttypes.xml` file in the starter pack's `tiled` directory. This will make it much easier to edit objects such as events and enemies by displaying all the possible properties they have.
 
+**Note for users of Tiled 1.9.2 and newer**: The 'Object Types Editor' has been renamed to the 'Custom Types Editor'. Use the 'Import' button in the top-right, and then ensure that 'Object Types XML' (as opposed to 'Custom Types files') is selected in the file filter.
+
 ![Object types](https://image.ibb.co/fmNQ7b/Screenshot_2017_11_13_18_00_14.png)
 
 ## Painting the Map
