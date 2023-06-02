@@ -1,6 +1,6 @@
 ## Transifex
 
-Our preferred method of handling translations is through [Transifex](https://app.transifex.com/flareorg/). However, you're more than welcome to edit the local files and submit them via pull request or [email](mailto:jajdorkster@gmail.com).
+Our preferred method of handling translations is through [Transifex](https://explore.transifex.com/flareorg/). However, you're more than welcome to edit the local files and submit them via pull request or [email](mailto:jajdorkster@gmail.com).
 
 ## Translation file locations
 
