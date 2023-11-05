@@ -1,6 +1,6 @@
 ## Download
 
-- [**1.14 APK**](https://github.com/flareteam/flare-game/releases/download/v1.14/flare-engine-android-v1.14.apk) (13.1 MB) 
+- [**1.14 APK**](https://github.com/flareteam/flare-game/releases/download/v1.14/flare-engine-android-v1.14.apk) (11.1 MB) 
 
 ## Installing game data
 
