@@ -6,6 +6,8 @@
 
 Flare's Android port is fully functional, but has one major caveat: the game data must be manually installed. Attempting to launch Flare without any game data will pop up an error that displays two paths where Flare is looking for the data. We're interested in the **first path**, so make a note of it.
 
+**NOTE**: The will initially try to use `Android/data/org.flare.app/files/` on your device's internal storage. If you can't write to this directory (common for newer versions of Android), create a `Flare` directory on your device's internal storage and launch the game. It will create the `mods` subdirectory that you can then copy the data to. Future versions of the engine will automatically create and use the `Flare` directory (see https://github.com/flareteam/flare-engine/issues/1870).
+
 To acquire the game data, we'll use the Windows release:
 
 [**Flare 1.14 for Windows zip bundle**](https://github.com/flareteam/flare-game/releases/download/v1.14/flare-win-v1.14.zip) (141 MB)
