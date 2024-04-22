@@ -55,6 +55,8 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `stat_id`, a string that can be any of the following: A base stat (e.g. `hp` or `avoidance`); A min or max damage type from `engine/damage_types.txt` (e.g. `dmg_melee_min` or `dmg_ment_max`); An elemental resistance from `engine/elements.txt`. To use an element as a resistance, `_resist` is appened to the element id (e.g. `fire_resist`)
 
+`level_scaled_value`, a string representing a key/value pair that is delimited by a colon (':'). The first half represents the scaling method, and can be one of the following values: `base`, `player_level`, `item_level`, or a primary stat ID. The second half is the value, which is a float. For convenience, it is possible to specify only the value part to define the 'base' value (e.g. `price=10` is the same as `price=base:10`). Level scaling assumes level 1 is included in the base. So a level 5 item with `price=item_level:1` would equate to 4, not 5.
+
 ***
 #### AnimationSet
 Description of animations in animations/
@@ -185,7 +187,7 @@ Description of engine/misc.txt
 
 **save\_onstash** | `[bool, "private", "shared"]` | Saves the game when changing the contents of a stash. The default is true (i.e. save when using both stash types). Use caution with the values "private" and false, since not saving shared stashes exposes an item duplication exploit.
 
-**save\_anywhere** | `bool` | Saves the game when using a button.
+**save\_anywhere** | `bool` | Enables saving the game with a button in the pause menu.
 
 **camera\_speed** | `float` | Modifies how fast the camera moves to recenter on the player. Larger values mean a slower camera. Default value is 10.
 
@@ -402,6 +404,8 @@ Description of engine/loot.txt
 **vendor\_ratio** | `int` | (Deprecated in v1.12.85; use 'vendor\_ratio\_sell' instead) Percentage of item buying price to use as selling price. Also used as the buyback price until the player leaves the map.
 
 **vendor\_ratio\_buyback** | `int` | (Deprecated in v1.12.85; use 'vendor\_ratio\_sell\_old' instead) Percentage of item buying price to use as the buying price for previously sold items.
+
+**extended\_items\_offset** | `item_id` | Sets the starting item ID that extended items will be stored at. The default value, 0, will place extended items at the directly after the last item ID defined in items/items.txt.
 
 
 
@@ -957,7 +961,7 @@ Description of engine/default\_keybindings.txt. Use a bind value of '-1' to clea
 
 **default.menu\_activate** | `[int, string], int : Bind, Type` | Bindings for "Menu: Activate".
 
-**default.pause** | `[int, string], int : Bind, Type` | Bindings for "Pause".
+**default.pause** | `[int, string], int : Bind, Type` | Bindings for "Pause Game".
 
 **default.aim\_up** | `[int, string], int : Bind, Type` | Bindings for "Aim Up".
 
@@ -969,11 +973,17 @@ Description of engine/default\_keybindings.txt. Use a bind value of '-1' to clea
 
 **default.developer\_menu** | `[int, string], int : Bind, Type` | Bindings for "Developer Menu".
 
+**default.developer\_cmd\_1** | `[int, string], int : Bind, Type` | Bindings for "Developer Command 1".
+
+**default.developer\_cmd\_2** | `[int, string], int : Bind, Type` | Bindings for "Developer Command 2".
+
+**default.developer\_cmd\_3** | `[int, string], int : Bind, Type` | Bindings for "Developer Command 3".
+
 
 
 ***
 #### ItemManager: Items
-Description about the class and it usage, items/items.txt...
+Description of Items in items/items.txt.
 
 **id** | `item_id` | An uniq id of the item used as reference from other classes.
 
@@ -981,7 +991,7 @@ Description about the class and it usage, items/items.txt...
 
 **flavor** | `string` | A description of the item.
 
-**level** | `int` | The item's level. Has no gameplay impact. (Deprecated?)
+**level** | `int` | The item's level.
 
 **icon** | `icon_id` | An id for the icon to display for this item.
 
@@ -999,15 +1009,15 @@ Description about the class and it usage, items/items.txt...
 
 **abs** | `float, float : Min, Max` | Defines the item absorb value, if only min is specified the absorb value is fixed.
 
-**requires\_level** | `int` | The hero's level must match or exceed this value in order to equip this item.
+**requires\_level** | `list(level_scaled_value)` | The hero's level must match or exceed this value in order to equip this item.
 
-**requires\_stat** | `repeatable(predefined_string, int) : Primary stat name, Value` | Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
+**requires\_stat** | `repeatable(predefined_string, list(level_scaled_value)) : Primary stat name, Value` | Make item require specific stat level ex. requires\_stat=physical,6 will require hero to have level 6 in physical stats
 
 **requires\_class** | `predefined_string` | The hero's base class (engine/classes.txt) must match for this item to be equipped.
 
-**bonus** | `repeatable(stat_id, float) : Stat ID, Value` | Adds a bonus to the item by stat ID, example: bonus=hp,50
+**bonus** | `repeatable(stat_id, list(level_scaled_value)) : Stat ID, Value` | Adds a bonus to the item by stat ID, example: bonus=hp,50
 
-**bonus\_power\_level** | `repeatable(power_id, int) : Base power, Bonus levels` | Grants bonus levels to a given base power.
+**bonus\_power\_level** | `repeatable(power_id, list(level_scaled_value)) : Base power, Bonus levels` | Grants bonus levels to a given base power.
 
 **soundfx** | `filename` | Sound effect filename to play for the specific item.
 
@@ -1017,15 +1027,15 @@ Description about the class and it usage, items/items.txt...
 
 **power** | `power_id` | Adds a specific power to the item which makes it usable as a power and can be placed in action bar.
 
-**replace\_power** | `repeatable(int, int) : Old power, New power` | Replaces the old power id with the new power id in the action bar when equipped.
+**replace\_power** | `repeatable(power_id, power_id) : Old power, New power` | Replaces the old power id with the new power id in the action bar when equipped.
 
 **power\_desc** | `string` | A string describing the additional power.
 
-**price** | `int` | The amount of currency the item costs, if set to 0 the item cannot be sold.
+**price** | `list(level_scaled_value)` | The amount of currency the item costs, if set to 0 the item cannot be sold.
 
-**price\_per\_level** | `int` | Additional price for each player level above 1
+**price\_per\_level** | `int` | (Deprecated in v1.14.17; Use 'price=player\_level:{value}' instead). Additional price for each player level above 1
 
-**price\_sell** | `int` | The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor\_ratio.
+**price\_sell** | `list(level_scaled_value)` | The amount of currency the item is sold for, if set to 0 the sell prices is prices*vendor\_ratio.
 
 **max\_quantity** | `int` | Max item count per stack.
 
@@ -1040,6 +1050,10 @@ Description about the class and it usage, items/items.txt...
 **no\_stash** | `["ignore", "private", "shared", "all"]` | If not set to 'ignore', this item will not be able to be put in the corresponding stash.
 
 **script** | `filename` | Loads and executes a script file when the item is activated from the player's inventory.
+
+**loot\_drops\_max** | `int` | The number of instances of this item that can drop during a single loot event.
+
+**randomizer\_def** | `filename` | Randomizer definition file for this item. See "ItemManager: Randomizer Definition".
 
 
 
@@ -1079,9 +1093,29 @@ Definition of a item sets, items/sets.txt...
 
 **color** | `color` | A specific of color for the set.
 
-**bonus** | `repeatable(int, stat_id, float) : Required set item count, Stat ID, Value` | Bonus to append to items in the set.
+**bonus** | `repeatable(int, stat_id, list(level_scaled_value)) : Required set item count, Stat ID, Value` | Bonus to append to items in the set.
 
-**bonus\_power\_level** | `repeatable(int, power_id, int) : Required set item count, Base power, Bonus levels` | Grants bonus levels to a given base power.
+**bonus\_power\_level** | `repeatable(int, power_id, list(level_scaled_value)) : Required set item count, Base power, Bonus levels` | Grants bonus levels to a given base power.
+
+
+
+***
+#### ItemManager: Randomizer Definition
+Description of item randomizer configuration in items/random/...
+
+**option.chance** | `float` | Percent chance that this option will be picked when generating an item.
+
+**option.quality** | `predefined_string` | The quality ID that will be assigned to the item.
+
+**option.bonus\_count** | `int, int : Minimum count, Maximum count` | The range used to determine the number of bonuses for the item.
+
+**option.level\_src** | `["base", "hero"]` | Determines how option.level\_range will be applied. If "base", the source item's level will be used. If "hero", the player's current level will be used.
+
+**option.level\_range** | `int, int : Minimum level, Maximum level` | The range used to determine the item level. The resulting item level is relative, depending on the value of option.level\_src.
+
+**bonuses.bonus** | `repeatable(stat_id, list(level_scaled_value)) : Stat ID, Value` | Adds a bonus to the item by stat ID. The level\_scaled\_value here is extended for randomization to also support the maximum value and the step. These additional values are delimited by colons. Example: bonus=hp,base:50:100:1
+
+**bonuses.bonus\_power\_level** | `repeatable(power_id, list(level_scaled_value)) : Base power, Bonus levels` | Grants bonus levels to a given base power. The level\_scaled\_value here is extended for randomization to also support the maximum value and the step. These additional values are delimited by colons. Example: bonus=1,base:1:5:1
 
 
 
@@ -1210,6 +1244,10 @@ Description of maps/
 **npc.requires\_not\_class** | `predefined_string` | Player base class not required to load NPC
 
 **npc.direction** | `direction` | Direction that NPC will initially face.
+
+**npc.waypoints** | `list(point)` | NPC waypoints; negates wander\_radius
+
+**npc.wander\_radius** | `int` | The radius (in tiles) that an NPC will wander around randomly; negates waypoints
 
 
 
@@ -1529,6 +1567,8 @@ Description of menus/minimap.txt
 
 **button\_config** | `point` | Position of the 'Configuration' button. The button will be hidden if not defined.
 
+**default\_zoom\_level** | `int` | Zoom level of the map when viewed at "1x". By default, this is 1, which equates to each tile being 1 pixel tall.
+
 
 
 ***
@@ -1595,7 +1635,7 @@ Description of powers/trees/
 
 **tab.background** | `filename` | Filename of the background image for this tab's power tree
 
-**power.id** | `int` | A power id from powers/powers.txt for this slot.
+**power.id** | `power_id` | A power id from powers/powers.txt for this slot.
 
 **power.tab** | `int` | Tab index to place this power on, starting from 0.
 
@@ -1625,7 +1665,7 @@ Description of powers/trees/
 
 **power.visible\_check\_status** | `bool` | When set to true, the power will be hidden if its status requirements are not met. Defaults to false.
 
-**upgrade.id** | `int` | A power id from powers/powers.txt for this upgrade.
+**upgrade.id** | `power_id` | A power id from powers/powers.txt for this upgrade.
 
 **upgrade.requires\_primary** | `predefined_string, int : Primary stat name, Required value` | Upgrade requires this primary stat to be at least the specificed value.
 
@@ -2027,11 +2067,11 @@ Description of powers/powers.txt
 
 **power.post\_effect\_src** | `predefined_string, float, duration , float : Effect ID, Magnitude, Duration, Chance to apply` | Post effect to apply to caster. Duration is in 'ms' or 's'.
 
-**power.pre\_power** | `power_id, float : Power, Chance to cast` | Trigger a power immediately when casting this one.
+**power.pre\_power** | `repeatable(power_id, float) : Power, Chance to cast` | Trigger a power immediately when casting this one.
 
-**power.post\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard did damage. For 'block' type powers, this power will be triggered when the blocker takes damage.
+**power.post\_power** | `repeatable(power_id, int) : Power, Chance to cast` | Trigger a power if the hazard did damage. For 'block' type powers, this power will be triggered when the blocker takes damage.
 
-**power.wall\_power** | `power_id, int : Power, Chance to cast` | Trigger a power if the hazard hit a wall.
+**power.wall\_power** | `repeatable(power_id, int) : Power, Chance to cast` | Trigger a power if the hazard hit a wall.
 
 **power.wall\_reflect** | `bool` | Moving power will bounce off walls and keep going
 
@@ -2065,7 +2105,7 @@ Description of powers/powers.txt
 
 **power.remove\_effect** | `repeatable(predefined_string, int) : Effect ID, Number of Effect instances` | Removes a number of instances of a specific Effect ID. Omitting the number of instances, or setting it to zero, will remove all instances/stacks.
 
-**power.replace\_by\_effect** | `repeatable(int, predefined_string, int) : Power ID, Effect ID, Number of Effect instances` | If the caster has at least the number of instances of the Effect ID, the defined Power ID will be cast instead.
+**power.replace\_by\_effect** | `repeatable(power_id, predefined_string, int) : Power ID, Effect ID, Number of Effect instances` | If the caster has at least the number of instances of the Effect ID, the defined Power ID will be cast instead.
 
 **power.requires\_corpse** | `["consume", bool]` | If true, a corpse must be targeted for this power to be used. If "consume", then the corpse is also consumed on Power use.
 
@@ -2203,9 +2243,9 @@ Description of enemies in enemies/
 
 **convert\_status** | `string` | Campaign status to set upon being converted to a player ally.
 
-**first\_defeat\_loot** | `item_id` | Drops this item upon first death.
+**first\_defeat\_loot** | `item_id` | Drops this item upon first death (requires defeat\_status to be set).
 
-**quest\_loot** | `string, string, item_id : Required status, Required not status, Item` | Drops this item when campaign status is met.
+**quest\_loot** | `string, string, item_id : Required status, Required not status, Item` | Drops this item when campaign status is met. Can't drop at the same time as first\_defeat\_loot.
 
 **flying** | `bool` | Creature can move over gaps/water.
 
@@ -2352,6 +2392,8 @@ Description of "type" in powers/effects.txt
 **shield** | Create a damage absorbing barrier based on Mental damage stat. Duration is ignored.
 
 **heal** | Restore HP based on Mental damage stat.
+
+
 
 
 
