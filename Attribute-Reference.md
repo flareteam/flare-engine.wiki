@@ -109,6 +109,8 @@ Description of engine/combat\_text.txt
 
 **fade\_duration** | `duration` | How long the combat text will spend fading out in 'ms' or 's'.
 
+**font** | `predefined_string` | The font to use for combat text.
+
 
 
 ***
@@ -260,16 +262,6 @@ Description of engine/combat.txt
 
 
 ***
-#### EngineSettings: Elements
-Description of engine/elements.txt
-
-**element.id** | `string` | An identifier for this element. When used as a resistance, "\_resist" is appended to the id. For example, if the id is "fire", the resist id is "fire\_resist".
-
-**element.name** | `string` | The displayed name of this element.
-
-
-
-***
 #### EngineSettings: Equip flags
 Description of engine/equip\_flags.txt
 
@@ -327,15 +319,25 @@ Description of engine/damage\_types.txt
 
 **damage\_type.name** | `string` | The displayed name for the value of this damage type.
 
-**damage\_type.name\_min** | `string` | The displayed name for the minimum value of this damage type.
-
-**damage\_type.name\_max** | `string` | The displayed name for the maximum value of this damage type.
+**damage\_type.name\_short** | `string` | An optional, shorter displayed name for this damage type. Used for labels for 'Resist Damage' stats. If left blank, 'name' will be used instead.
 
 **damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
 
 **damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type.
 
 **damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type.
+
+**damage\_type.elemental** | `bool` | If true, this damage type will be flagged as elemental. Elemental damage will be additionally applied to Powers with non-elemental base damage.
+
+
+
+***
+#### EngineSettings: Elements
+(Deprecated in v1.14.85, use engine/damage\_types.txt instead) Description of engine/elements.txt
+
+**element.id** | `string` | An identifier for this element. When used as a resistance, "\_resist" is appended to the id. For example, if the id is "fire", the resist id is "fire\_resist".
+
+**element.name** | `string` | The displayed name of this element.
 
 
 
@@ -627,7 +629,7 @@ Description of events in maps/ and npcs/
 
 **event.save\_game** | `bool` | If true, the game is saved when the event is triggered. The respawn position is set to where the player is standing.
 
-**event.book** | `filename` | Opens a book by filename.
+**event.book** | `["close", filename]` | Opens a book by filename. 'close' can be used in place of the filename to close an already open book.
 
 **event.script** | `filename` | Loads and executes an Event from a file.
 
@@ -1285,6 +1287,8 @@ Description of menus/actionbar.txt
 
 **tooltip\_length** | `["short", "long_menu", "long_all"]` | The length of power descriptions in tooltips. 'short' will display only the power name. 'long\_menu' (the default setting) will display full tooltips, but only for powers that are in the Powers menu. 'long\_all' will display full tooltips for all powers.
 
+**powers\_overlap\_slots** | `bool` | When true, the power icon is drawn on top of the empty slot graphic for any given slot. If false, the empty slot graphic will only be drawn if there's not a power in the slot. The default value is false.
+
 
 
 ***
@@ -1367,7 +1371,7 @@ Description of menus/character.txt
 
 **unspent** | `label` | Position of the label showing the number of unspent stat points.
 
-**show\_resists** | `bool` | Hide the elemental "Resistance" stats in the statlist if set to false.
+**show\_resists** | `bool` | Hide the "Resist Damage" stats in the statlist if set to false.
 
 **show\_stat** | `stat_id, bool : Stat ID, Visible` | Hide the matching stat ID in the statlist if set to false.
 
@@ -1391,6 +1395,8 @@ Description of menus/config.txt
 
 **tab\_offset** | `point` | Offset for the row of tabs.
 
+**background\_offset** | `point` | Offset of the background image. Defaults to a calculated value based on the tab height.
+
 **activemods** | `int, int, int, int : Label X, Label Y, Widget X, Widget Y` | Position of the "Active Mods" list box relative to the frame.
 
 **activemods\_height** | `int` | Number of visible rows for the "Active Mods" list box.
@@ -1406,6 +1412,8 @@ Description of menus/config.txt
 **activemods\_deactivate** | `point` | Position of the "Disable" button relative to the frame.
 
 **inactivemods\_activate** | `point` | Position of the "Enable" button relative to the frame.
+
+**inactivemods\_filter** | `point` | Position of the game filter widget for inactive mods.
 
 **scrollpane** | `rectangle` | Position of the keybinding scrollbox relative to the frame.
 
@@ -1528,6 +1536,10 @@ Description of menus/inventory.txt
 **currency** | `label` | Position of the label that displays the total currency being carried.
 
 **help** | `rectangle` | A mouse-over area that displays some help text for inventory shortcuts.
+
+**preview\_enabled** | `bool` | When enabled, the player is drawn in the inventory menu as they appear in the game world. Disabled by default.
+
+**preview\_pos** | `point` | Position of the preview image. The character is drawn so that this point should lie between their feet, or thereabouts.
 
 
 
@@ -2029,7 +2041,7 @@ Description of powers/powers.txt
 
 **power.trait\_crits\_impaired** | `int` | Increases critical hit percentage for slowed/immobile targets
 
-**power.trait\_elemental** | `predefined_string` | Damage done is elemental. See engine/elements.txt
+**power.trait\_elemental** | `predefined_string` | Converts all damage done to a given damage type (see engine/damage\_types.txt). Despite the name, this is not restricted to "elemental" damage types.
 
 **power.target\_range** | `float` | The distance from the caster that the power can be activated
 
@@ -2112,6 +2124,8 @@ Description of powers/powers.txt
 **power.target\_nearest** | `float` | Will automatically target the nearest enemy within the specified range.
 
 **power.disable\_equip\_slots** | `list(predefined_string)` | Passive powers only. A comma separated list of equip slot types to disable when this power is active.
+
+**power.post\_hazards\_skip\_target** | `bool` | When this power's hazard hits a target, this property determines if hazards spawned by post\_power can hit the same target.
 
 
 
