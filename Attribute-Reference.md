@@ -83,6 +83,8 @@ Description of animations in animations/
 
 **animation.active\_frame** | `[list(int), "all"]` | A list of frames marked as "active". Also, "all" can be used to mark all frames as active.
 
+**animation.active\_sub\_frame** | `["end", "start", "all"]` | Each frame of animation gets rendered for multiple "sub-frames" based on playback speed and the max\_fps setting. This property controls which of these sub-frames will trigger active frames. Defaults to "end".
+
 **animation.frame** | `int, int, int, int, int, int, int, int, string : Index, Direction, X, Y, Width, Height, X offset, Y offset, Image ID` | A single frame of a compressed animation. The image ID may be omitted, in which case the first available image will be used.
 
 
@@ -432,6 +434,8 @@ Description of engine/widget\_settings.txt
 **misc.colorblind\_highlight\_offset** | `int, int : X offset, Y offset` | The pixel offset of the '*' marker on highlighted icons in colorblind mode.
 
 **tab.padding** | `int, int : Left/right padding, Top padding` | The pixel padding around tabs. Controls how the left and right edges are drawn.
+
+**tab.text\_padding** | `int : Left/right padding` | The padding (in pixels) on the left and right sides of the tab's text label. In contrast to 'padding', this does not affect how the tab background is drawn.
 
 **slot.quantity\_label** | `label` | Setting for the slot quantity text.
 
@@ -1067,6 +1071,8 @@ Definition of a item types, items/types.txt...
 
 **type.name** | `string` | Item type name.
 
+**type.auto\_pickup** | `boolean` | Allows items of this type to be picked up automatically.
+
 
 
 ***
@@ -1451,6 +1457,8 @@ Description of menus in menus/
 
 **background** | `filename` | Filename of the background image for this menu.
 
+**enabled** | `bool` | Used to toggle the ability to open this menu. Only used for Character, Inventory, Powers, and Log menus.
+
 
 
 ***
@@ -1634,6 +1642,8 @@ Description of menus/powers.txt
 **close** | `point` | Position of the close button.
 
 **tab\_area** | `rectangle` | Position and dimensions of the tree pages.
+
+**upgrade\_button\_offset** | `point` | X/Y offset of the upgrade button relative to each power icon. Defaults to (ICON\_SIZE, 0)
 
 
 
@@ -1947,7 +1957,7 @@ Description of powers/powers.txt
 
 **power.passive** | `bool` | If power is unlocked when the hero or enemy spawns it will be automatically activated.
 
-**power.passive\_trigger** | `["on_block", "on_hit", "on_halfdeath", "on_joincombat", "on_death"]` | This will only activate a passive power under a certain condition.
+**power.passive\_trigger** | `["on_block", "on_hit", "on_halfdeath", "on_joincombat", "on_death", "on_active_power"]` | This will only activate a passive power under a certain condition.
 
 **power.meta\_power** | `bool` | If true, this power can not be used on it's own. Instead, it should be replaced via an item with a replace\_power entry.
 
@@ -1977,9 +1987,9 @@ Description of powers/powers.txt
 
 **power.cooldown** | `duration` | Specify the duration for cooldown of the power in 'ms' or 's'.
 
-**power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "ignore"], float , ["percent", "not_percent", "ignore"], float : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
+**power.requires\_hpmp\_state** | `["all", "any"], ["percent", "not_percent", "percent_exact", "ignore"], float , ["percent", "not_percent", "percent_exact", "ignore"], float : Mode, HP state, HP Percentage value, MP state, MP Percentage value` | Power can only be used when HP/MP matches the specified state. In 'all' mode, both HP and MP must meet the requirements, where as only one must in 'any' mode. To check a single stat, use 'all' mode and set the 'ignore' state for the other stat.
 
-**power.requires\_resource\_stat\_state** | `predefined_string, ["percent", "not_percent", "ignore"], float : Resource stat ID, State, Percentage value` | Power can only be used when the resource stat matches the specified state. See 'requires\_resource\_stat\_state\_mode' for combining multiple resource states and, optionally, HP/MP state.
+**power.requires\_resource\_stat\_state** | `predefined_string, ["percent", "not_percent", "percent_exact", "ignore"], float : Resource stat ID, State, Percentage value` | Power can only be used when the resource stat matches the specified state. See 'requires\_resource\_stat\_state\_mode' for combining multiple resource states and, optionally, HP/MP state.
 
 **power.requires\_resource\_stat\_state\_mode** | `["all", "any", "any_hpmp"]` | Determines how required resource state is handled for multiple resources. "all" means that HP/MP state AND all resource stat states must pass. "any" means that HP/MP state must pass AND at least one resource stat state must pass. "any\_hpmp" means that HP/MP state OR at least one resource stat state is required to pass.
 
@@ -1991,9 +2001,9 @@ Description of powers/powers.txt
 
 **power.directional** | `bool` | The animation sprite sheet contains 8 directions, one per row.
 
-**power.visual\_random** | `int` | The animation sprite sheet contains rows of random options
+**power.visual\_option** | `int` | If the power is not directional, this option determines which direction should be used for the animation.
 
-**power.visual\_option** | `int` | The animation sprite sheet containers rows of similar effects, use a specific option. If using visual\_random, this serves as an offset for the lowest random index.
+**power.visual\_random** | `int` | If the power is not directional, this option determines which direction should be used for the animation. The resulting direction is random in the range of (visual\_option, visual\_option + visual\_random).
 
 **power.aim\_assist** | `bool` | If true, power targeting will be offset vertically by the number of pixels set with "aim\_assist" in engine/misc.txt.
 
@@ -2126,6 +2136,10 @@ Description of powers/powers.txt
 **power.disable\_equip\_slots** | `list(predefined_string)` | Passive powers only. A comma separated list of equip slot types to disable when this power is active.
 
 **power.post\_hazards\_skip\_target** | `bool` | When this power's hazard hits a target, this property determines if hazards spawned by post\_power can hit the same target.
+
+**power.can\_trigger\_passives** | `bool` | If true, this power can trigger passive powers that have passive\_trigger=on\_active\_power.
+
+**power.passive\_effects\_persist** | `bool` | If true, post effects from this passive power will not be removed if the passive power is deactivated.
 
 
 
