@@ -64,7 +64,7 @@ Let's make the map more interesting by first adding an enemy spawner. Select the
 - **number** = `1,2`
 - **wander_radius** = `2`
 
-<img width="1328" height="675" alt="Screenshot_2017-11-13_18-39-05" src="https://github.com/user-attachments/assets/373940ee-7d66-4f24-a6d6-aba11896d36d" />
+<img alt="Screenshot_2017-11-13_18-39-05" src="https://github.com/user-attachments/assets/373940ee-7d66-4f24-a6d6-aba11896d36d" />
 
 Now let's create an event. Select the `event` layer and create a 1x1 rectangle object over our button from earlier. Like before, edit the "Type", but this time set it to `event`. Set the following properties:
 
@@ -75,7 +75,7 @@ Now let's create an event. Select the `event` layer and create a 1x1 rectangle o
 - **repeat** = `true`
 - **tooltip** = `Button`
 
-<img width="1308" height="638" alt="Screenshot_2017-11-13_18-57-01" src="https://github.com/user-attachments/assets/b9d06752-6d0b-4225-8b65-a9a8e606313f" />
+<img alt="Screenshot_2017-11-13_18-57-01" src="https://github.com/user-attachments/assets/b9d06752-6d0b-4225-8b65-a9a8e606313f" />
 
 ## Export the Map
 
