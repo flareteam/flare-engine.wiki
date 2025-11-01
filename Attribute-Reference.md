@@ -209,6 +209,8 @@ Description of engine/misc.txt
 
 **mouse\_move\_deadzone** | `float, float : Deadzone while moving, Deadzone while not moving` | Adds a deadzone circle around the player to prevent erratic behavior when using mouse movement. Ideally, the deadzone when moving should be less than the deadzone when not moving. Defaults are 0.25 and 0.75 respectively.
 
+**passive\_trigger\_effect\_stacking** | `bool` | For backwards compatibility. Allows adding multiple of the same effect from a power with the same passive trigger. False by default.
+
 
 
 ***
@@ -261,6 +263,8 @@ Description of engine/combat.txt
 
 **resource\_round\_method** | `[none, round, floor, ceil]` | Rounds the numbers for most combat events that affect HP/MP. For example: damage taken, HP healed, MP consumed. Defaults to 'round'.
 
+**offscreen\_enemy\_encounters** | `bool` | If true, enemies can enter combat even if they are off-screen. Defaults to false.
+
 
 
 ***
@@ -294,6 +298,8 @@ Description of engine/classes.txt
 **currency** | `int` | The amount of currency this class will start with.
 
 **equipment** | `list(item_id)` | A list of items that are equipped when starting with this class.
+
+**equipment\_set** | `int, list(item_id) : Equipment set ID, Item IDs` | A list of items that are equipped to the specified equipment set when starting with this class.
 
 **carried** | `list(item_id)` | A list of items that are placed in the normal inventorty when starting with this class.
 
@@ -454,6 +460,10 @@ Description of engine/widget\_settings.txt
 **horizontal\_list.text\_width** | `int` | The pixel width of the text area that displays the currently selected item. Default is 150 pixels;
 
 **scrollbar.bg\_color** | `color, int : Color, Alpha` | The background color for the entire scrollbar.
+
+**log.padding** | `int` | The padding in pixels of the log text area.
+
+**sound.activate** | `filename` | The sound effect file to play when certain widgets are activated/clicked.
 
 
 
@@ -818,6 +828,8 @@ Description of menus/gamenew.txt
 **show\_classlist** | `bool` | Allows hiding the class list.
 
 **show\_randomize** | `bool` | Toggles the visibility of the "Randomize" button.
+
+**show\_permadeath** | `bool` | Toggles the visibility of the "Permadeath?" checkbox.
 
 **random\_option** | `bool` | Initially picks a random character option (aka portrait/name).
 
@@ -1465,15 +1477,13 @@ Description of menus in menus/
 #### MenuDevConsole
 Description of menus/devconsole.txt
 
-**close** | `point` | Position of the close button.
+**font** | `predefined_string` | Regular font to use. Defaults to "font\_regular".
 
-**label\_title** | `label` | Position of the "Developer Console" label.
+**font\_bold** | `predefined_string` | Regular font to use. Defaults to "font\_bold".
 
-**confirm** | `point` | Position of the "Execute" button.
+**color\_background** | `color, alpha` | Background fill color for menu.
 
-**input** | `point` | Position of the command entry widget.
-
-**history** | `rectangle` | Position and dimensions of the command history.
+**color\_resize\_handle** | `color, alpha` | Fill color for resize handle at the bottom of the menu.
 
 
 
@@ -1588,28 +1598,6 @@ Description of menus/minimap.txt
 **button\_config** | `point` | Position of the 'Configuration' button. The button will be hidden if not defined.
 
 **default\_zoom\_level** | `int` | Zoom level of the map when viewed at "1x". By default, this is 1, which equates to each tile being 1 pixel tall.
-
-
-
-***
-#### MenuMovementType
-Description of menus/movement\_type.txt
-
-**label\_title** | `label` | Position of the "Select a Movement Type" text.
-
-**label\_config\_hint** | `label` | Position of the "Can be changed later in the Configuration menu" text.
-
-**button\_keyboard** | `point` | Position of the "Keyboard" button.
-
-**button\_mouse** | `point` | Position of the "Mouse" button.
-
-**button\_joystick** | `point` | Position of the "Joystick" button.
-
-**icon\_keyboard** | `point` | Position of the keyboard icon.
-
-**icon\_mouse** | `point` | Position of the mouse icon.
-
-**icon\_joystick** | `point` | Position of the joystick icon.
 
 
 
@@ -1785,7 +1773,7 @@ Description of menus/talker.txt
 
 **topic\_color\_hover** | `color` | The color for topic text when highlighted.
 
-**topic\_color\_normal** | `color` | The color for topic text when clicked.
+**topic\_color\_pressed** | `color` | The color for topic text when clicked.
 
 **trade\_color\_normal** | `color` | The normal color for the "Trade" text.
 
@@ -2094,6 +2082,8 @@ Description of powers/powers.txt
 **power.post\_power** | `repeatable(power_id, int) : Power, Chance to cast` | Trigger a power if the hazard did damage. For 'block' type powers, this power will be triggered when the blocker takes damage.
 
 **power.wall\_power** | `repeatable(power_id, int) : Power, Chance to cast` | Trigger a power if the hazard hit a wall.
+
+**power.expire\_power** | `repeatable(power_id, int) : Power, Chance to cast` | Trigger a power when the hazard's lifespan expires.
 
 **power.wall\_reflect** | `bool` | Moving power will bounce off walls and keep going
 
@@ -2510,8 +2500,6 @@ Description of "bonus" attribute in items/items.txt
 **${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
-
-
 
 
 
