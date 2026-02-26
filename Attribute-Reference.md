@@ -55,7 +55,7 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `stat_id`, a string that can be any of the following: A base stat (e.g. `hp` or `avoidance`); A min or max damage type from `engine/damage_types.txt` (e.g. `dmg_melee_min` or `dmg_ment_max`); An elemental resistance from `engine/elements.txt`. To use an element as a resistance, `_resist` is appened to the element id (e.g. `fire_resist`)
 
-`level_scaled_value`, a string representing a key/value pair that is delimited by a colon (':'). The first half represents the scaling method, and can be one of the following values: `base`, `player_level`, `item_level`, or a primary stat ID. The second half is the value, which is a float. For convenience, it is possible to specify only the value part to define the 'base' value (e.g. `price=10` is the same as `price=base:10`). Level scaling assumes level 1 is included in the base. So a level 5 item with `price=item_level:1` would equate to 4, not 5.
+`level_scaled_value`, a string representing a key/value pair that is delimited by a colon (':'). The first half represents the scaling method, and can be one of the following values: `base`, `player_level`, `item_level`, or a primary stat ID. The second half is the value, which is a float. For convenience, it is possible to specify only the value part to define the 'base' value (e.g. `price=10` is the same as `price=base:10`). Level scaling assumes level 1 is included in the base. So a level 5 item with `price=item_level:1` would equate to 4, not 5. Additionally, the result can be rounded and/or clamped. To round, use `round:true`. To set the minimum to, for example, 0, use `min:0`. Likewise, `max:1` would set the maximum to 1.
 
 ***
 #### AnimationSet
@@ -207,9 +207,13 @@ Description of engine/misc.txt
 
 **save\_fogofwar** | `bool` | If true, the fog of war layer keeps track of the progress.
 
+**mouse\_move\_enabled** | `bool` | If true, enables the use of the "Move hero using mouse" input option. Defaults to true.
+
 **mouse\_move\_deadzone** | `float, float : Deadzone while moving, Deadzone while not moving` | Adds a deadzone circle around the player to prevent erratic behavior when using mouse movement. Ideally, the deadzone when moving should be less than the deadzone when not moving. Defaults are 0.25 and 0.75 respectively.
 
 **passive\_trigger\_effect\_stacking** | `bool` | For backwards compatibility. Allows adding multiple of the same effect from a power with the same passive trigger. False by default.
+
+**fade\_wall\_alpha** | `int` | The minimum opacity which walls will be faded to when covering the player, ranging from 0-255. Use 255 to disable this feature.
 
 
 
@@ -563,11 +567,9 @@ Description of events in maps/ and npcs/
 
 **event.tooltip** | `string` | Tooltip for event
 
-**event.power\_path** | `int, int, ["hero", point] : Source X, Source Y, Destination` | Path that an event power will take.
+**event.intermap** | `filename, int, int, string : Map file, X, Y, Spawn point ID` | Jump to specific map. X/Y (optional) can be used to specifiy the spawn position. Alternatively, use position (-1, -1) and an ID to use the location of an intermap\_id event as the spawn point.
 
-**event.power\_damage** | `float, float : Min, Max` | Range of power damage
-
-**event.intermap** | `filename, int, int : Map file, X, Y` | Jump to specific map at location specified.
+**event.intermap\_id** | `string` | Identifier used to specify an alternate spawn point for intermap events.
 
 **event.intermap\_random** | `filename` | Pick a random map from a map list file and teleport to it.
 
@@ -575,7 +577,7 @@ Description of events in maps/ and npcs/
 
 **event.mapmod** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Modify map tiles
 
-**event.soundfx** | `filename, int, int, bool : Sound file, X, Y, loop` | Filename of a sound to play. Optionally, it can be played at a specific location and/or looped.
+**event.soundfx** | `filename, int, int, bool : Sound file, X, Y, loop` | Filename of a sound to play. Optionally, it can be played at a specific location and/or looped. Note: Sounds attached to 'on\_load' events will loop by default.
 
 **event.loot** | `list(loot)` | Add loot to the event.
 
@@ -605,6 +607,10 @@ Description of events in maps/ and npcs/
 
 **event.requires\_not\_class** | `predefined_string` | Event requires not this base class
 
+**event.requires\_tile** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Event requires tile at this layer and X/Y to match the ID
+
+**event.requires\_not\_tile** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Event requires tile at this layer and X/Y to not match the ID
+
 **event.set\_status** | `list(string)` | Sets specified statuses
 
 **event.unset\_status** | `list(string)` | Unsets specified statuses
@@ -629,7 +635,17 @@ Description of events in maps/ and npcs/
 
 **event.power** | `power_id` | Specify power coupled with event.
 
+**event.power\_path** | `int, int, ["hero", point] : Source X, Source Y, Destination` | Path that an event power will take.
+
+**event.power\_damage** | `float, float : Min, Max` | Range of power damage
+
+**event.power\_stats** | `filename` | Entity stat file to use for this event's power spawner.
+
+**event.power\_level** | `["default", "fixed", "source_level", "source_stat", "hero_level", "hero_stat"], float, predefined_string : Mode, Multiplier, Primary stat` | Level of this event's power spawner. The need for the last two parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode sets the multiplier as the enemy level. The level modes multiply with the target's level. The stat modes multiply by one of the target's primary stats. The stat is defined with the last parameter, which is simply the ID of the primary stat that should be used for scaling. Because the map has no level/stats of its own, the source modes use the hero's level/stats.
+
 **event.spawn** | `list(predefined_string, int, int) : Enemy category, X, Y` | Spawn an enemy from this category at location
+
+**event.spawn\_level** | `["default", "fixed", "source_level", "source_stat", "hero_level", "hero_stat"], float, predefined_string : Mode, Multiplier, Primary stat` | Level of the spawned entities. The need for the last two parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode sets the multiplier as the entity level. The level modes multiply with the target's level. The stat modes multiply by one of the target's primary stats. The stat is defined with the last parameter, which is simply the ID of the primary stat that should be used for scaling. Because the map has no level/stats of its own, the source modes use the hero's level/stats.
 
 **event.stash** | `bool` | If true, the Stash menu if opened.
 
@@ -656,6 +672,12 @@ Description of events in maps/ and npcs/
 **event.parallax\_layers** | `filename` | Filename of a parallax layers definition to load.
 
 **event.random\_status** | `repeatable(["append", "clear", "roll", "set", "unset"], list(string)) : Action, Statuses (append action only)` | Used to randomly pick a status from a list, and then set or unset it. Statuses are added to the list with the "append" action. The "roll" action will randomly pick from the list and set it as the current random status. The "set" and "unset" commands will function like set\_status and unset\_status, with the parameter being the current random status. Lastly, the "clear" action will empty the pool of random statuses. It is recommended to clear the list before you use it, as well as after you're done to prevent unintended side-effects.
+
+**event.procgen\_filename** | `filename` | Filename of procedural map generation rules file.
+
+**event.procgen\_link** | `["north", "south", "west", "east"]` | Only used in maps with the procgen\_type of "links". Defines a region to be used as a link. The tiles and objects in this region will replace the matching region of the target chunk that has the specified link.
+
+**event.procgen\_door\_level** | `int` | Event will only be active on a specific door level. For procedural generation chunks only.
 
 
 
@@ -981,6 +1003,8 @@ Description of engine/default\_keybindings.txt. Use a bind value of '-1' to clea
 
 **default.pause** | `[int, string], int : Bind, Type` | Bindings for "Pause Game".
 
+**default.cycle\_menus** | `[int, string], int : Bind, Type` | Bindings for "Cycle Menus".
+
 **default.aim\_up** | `[int, string], int : Bind, Type` | Bindings for "Aim Up".
 
 **default.aim\_down** | `[int, string], int : Bind, Type` | Bindings for "Aim Down".
@@ -1025,7 +1049,15 @@ Description of Items in items/items.txt.
 
 **dmg** | `predefined_string, float, float : Damage type, Min, Max` | Defines the item's base damage type and range. Max may be ommitted and will default to Min.
 
+**dmg\_min** | `predefined_string, level_scaled_value : Damage type, Min` | Same as the 'min' component of the 'dmg' property, but supports level-scaled syntax.
+
+**dmg\_max** | `predefined_string, level_scaled_value : Damage type, Max` | Same as the 'max' component of the 'dmg' property, but supports level-scaled syntax.
+
 **abs** | `float, float : Min, Max` | Defines the item absorb value, if only min is specified the absorb value is fixed.
+
+**abs\_min** | `level_scaled_value` | Same as the 'min' component of the 'abs' property, but supports level-scaled syntax.
+
+**abs\_max** | `level_scaled_value` | Same as the 'max' component of the 'abs' property, but supports level-scaled syntax.
 
 **requires\_level** | `list(level_scaled_value)` | The hero's level must match or exceed this value in order to equip this item.
 
@@ -1157,6 +1189,10 @@ Description of loot tables in loot/
 
 **loot.requires\_status** | `string` | A single campaign status that is required for the item to be able to drop.
 
+**loot.requires\_level** | `int, int : Min player level, Max player level` | The player's level must be in this range for the item to drop.
+
+**loot.quantity\_per\_level** | `int, int : Min quantity, Max quantity` | Multiplied by the player level minus one and added on top of 'quantity'.
+
 
 
 ***
@@ -1186,6 +1222,12 @@ Description of maps/
 **tilewidth** | `int` | Inherited from Tiled map file. Unused by engine.
 
 **tileheight** | `int` | Inherited from Tiled map file. Unused by engine.
+
+**procgen\_type** | `["links", "normal", "start", "end", "key", "door_north_south", "door_west_east"]` | Defines the type of chunk this map is when used in procedural map generation.
+
+**procgen\_unique\_status** | `string` | Sets this campaign status once this map is placed as a chunk during procedural generation. Once the status is set, the chunk will no longer be eligible to be placed.
+
+**procgen\_reset\_status** | `string` | If the map contains a procgen region, it will be regenerated if this campaign status is set.
 
 **layer.type** | `string` | Map layer type.
 
@@ -1235,11 +1277,11 @@ Description of maps/
 
 **enemygroup.invincible\_requires\_not\_status** | `list(string)` | Enemies in this group are invincible to hero attacks when these statuses are not set.
 
-**enemygroup.spawn\_level** | `["default", "fixed", "level", "stat"], int, int, predefined_string : Mode, Enemy Level, Ratio, Primary stat` | The level of spawned creatures. The need for the last three parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode only requires the enemy level as a parameter. The "stat" and "level" modes also require the ratio as a parameter. The ratio adjusts the scaling of the entity level. For example, spawn\_level=stat,1,2,physical will set the spawned entity level to 1/2 the player's Physical stat. Only the "stat" mode requires the last parameter, which is simply the ID of the primary stat that should be used for scaling.
+**enemygroup.spawn\_level** | `["default", "fixed", "source_level", "source_stat", "hero_level", "hero_stat"], float, predefined_string : Mode, Multiplier, Primary stat` | The level of spawned creatures. The need for the last two parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode sets the multiplier as the enemy level. The level modes multiply with the target's level. The stat modes multiply by one of the target's primary stats. The stat is defined with the last parameter, which is simply the ID of the primary stat that should be used for scaling. Because the map has no level/stats of its own, the source modes use the hero's level/stats.
 
 **npc.type** | `string` | (IGNORED BY ENGINE) The "type" field, as used by Tiled and other mapping tools.
 
-**npc.filename** | `string` | Filename of an NPC definition.
+**npc.filename** | `filename` | Filename of an NPC definition.
 
 **npc.location** | `point` | Location of NPC
 
@@ -1268,6 +1310,30 @@ Description of maps/
 **npc.waypoints** | `list(point)` | NPC waypoints; negates wander\_radius
 
 **npc.wander\_radius** | `int` | The radius (in tiles) that an NPC will wander around randomly; negates waypoints
+
+
+
+***
+#### Map: Procedural generation rules
+Description of maps/procgen\_rules
+
+**settings.doors\_max** | `int` | Maximum number of door chunks that can be placed in this region.
+
+**settings.main\_path\_length\_min** | `int` | Minimum length of the 'main' path (start chunk to end chunk).
+
+**settings.main\_path\_length\_max** | `int` | Maximum length of the 'main' path (start chunk to end chunk).
+
+**settings.main\_path\_attempts\_max** | `int` | Maximum number of attempts to generate the main path to match the min/max constraints.
+
+**settings.branch\_length\_min** | `int` | Minimum number of steps taken when creating a branch off the main path.
+
+**settings.branch\_length\_max** | `int` | Maximum number of steps taken when creating a branch off the main path.
+
+**settings.branches\_per\_door\_level\_max** | `int` | Maximum number of branches that can be created between each 'door level'. A door level is defined as the set of chunks between a set of 2 door chunks (start and end chunks count as doors here).
+
+**settings.door\_spacing\_min** | `int` | The minimum number of chunk length of each door level.
+
+**chunks.filename** | `repeatable(filename)` | Map chunk file.
 
 
 
@@ -1306,6 +1372,8 @@ Description of menus/actionbar.txt
 **tooltip\_length** | `["short", "long_menu", "long_all"]` | The length of power descriptions in tooltips. 'short' will display only the power name. 'long\_menu' (the default setting) will display full tooltips, but only for powers that are in the Powers menu. 'long\_all' will display full tooltips for all powers.
 
 **powers\_overlap\_slots** | `bool` | When true, the power icon is drawn on top of the empty slot graphic for any given slot. If false, the empty slot graphic will only be drawn if there's not a power in the slot. The default value is false.
+
+**enable\_gamepad\_nav** | `bool` | When true, the actionbar can be interacted with via the next/prev/activate menu bindings. Defaults to true.
 
 
 
@@ -2093,7 +2161,7 @@ Description of powers/powers.txt
 
 **power.spawn\_limit** | `["unlimited", "fixed", "stat"], int, float, predefined_string : Mode, Entity Level, Ratio, Primary stat` | The maximum number of creatures that can be spawned and alive from this power. The need for the last three parameters depends on the mode being used. The "unlimited" mode requires no parameters and will remove any spawn limit requirements. The "fixed" mode takes one parameter as the spawn limit. The "stat" mode also requires the ratio and primary stat ID as parameters. The ratio adjusts the scaling of the spawn limit. For example, spawn\_limit=stat,1,2,physical will set the spawn limit to 1/2 the summoner's Physical stat.
 
-**power.spawn\_level** | `["default", "fixed", "level", "stat"], int, float, predefined_string : Mode, Entity Level, Ratio, Primary stat` | The level of spawned creatures. The need for the last three parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode only requires the entity level as a parameter. The "stat" and "level" modes also require the ratio as a parameter. The ratio adjusts the scaling of the entity level. For example, spawn\_level=stat,1,2,physical will set the spawned entity level to 1/2 the summoner's Physical stat. Only the "stat" mode requires the last parameter, which is simply the ID of the primary stat that should be used for scaling.
+**power.spawn\_level** | `["default", "fixed", "source_level", "source_stat", "hero_level", "hero_stat"], float, predefined_string : Mode, Multiplier, Primary stat` | The level of spawned creatures. The need for the last two parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode sets the multiplier as the enemy level. The level modes multiply with the target's level. The stat modes multiply by one of the target's primary stats. The stat is defined with the last parameter, which is simply the ID of the primary stat that should be used for scaling.
 
 **power.target\_party** | `bool` | Hazard will only affect party members.
 
@@ -2500,6 +2568,8 @@ Description of "bonus" attribute in items/items.txt
 **${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
 
 
 
