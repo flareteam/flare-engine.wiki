@@ -335,9 +335,11 @@ Description of engine/damage\_types.txt
 
 **damage\_type.description** | `string` | The description that will be displayed in the Character menu tooltips.
 
-**damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type.
+**damage\_type.min** | `string` | The identifier used as a Stat type and an Effect type, for the minimum damage of this type. If not defined, the ID is wrapped with 'dmg\_' and '\_min' (ex: 'fire' creates 'dmg\_fire\_min').
 
-**damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type.
+**damage\_type.max** | `string` | The identifier used as a Stat type and an Effect type, for the maximum damage of this type. If not defined, the ID is wrapped with 'dmg\_' and '\_max' (ex: 'fire' creates 'dmg\_fire\_max').
+
+**damage\_type.resist** | `string` | The identifier used as a Stat type and an Effect type, for the resistance to this type. If not defined, '\_resist' is appended to the ID (ex: 'fire' creates 'fire\_resist').
 
 **damage\_type.elemental** | `bool` | If true, this damage type will be flagged as elemental. Elemental damage will be additionally applied to Powers with non-elemental base damage.
 
@@ -577,6 +579,8 @@ Description of events in maps/ and npcs/
 
 **event.mapmod** | `list(predefined_string, int, int, int) : Layer, X, Y, Tile ID` | Modify map tiles
 
+**event.mapmod\_toggle** | `list(predefined_string, int, int, int, int) : Layer, X, Y, Tile ID A, Tile ID B` | Same as mapmod, except this will alternate between two tile IDs.
+
 **event.soundfx** | `filename, int, int, bool : Sound file, X, Y, loop` | Filename of a sound to play. Optionally, it can be played at a specific location and/or looped. Note: Sounds attached to 'on\_load' events will loop by default.
 
 **event.loot** | `list(loot)` | Add loot to the event.
@@ -813,6 +817,8 @@ Description of menus/gameload.txt
 
 **text\_trim\_boundary** | `int` | The position of the right-side boundary where text will be shortened with an ellipsis. Position is relative to game slot position.
 
+**show\_frame\_background** | `bool` | If true, the frame background image is drawn behind the menu.
+
 
 
 ***
@@ -849,6 +855,10 @@ Description of menus/gamenew.txt
 
 **show\_classlist** | `bool` | Allows hiding the class list.
 
+**class\_tip** | `int, int, alignment : X, Y, Alignment` | Position of the class description tooltip.
+
+**show\_class\_tip** | `bool` | When true, shows a persistent tooltip with the description of the selected class. Defaults to false.
+
 **show\_randomize** | `bool` | Toggles the visibility of the "Randomize" button.
 
 **show\_permadeath** | `bool` | Toggles the visibility of the "Permadeath?" checkbox.
@@ -856,6 +866,8 @@ Description of menus/gamenew.txt
 **random\_option** | `bool` | Initially picks a random character option (aka portrait/name).
 
 **random\_class** | `bool` | Initially picks a random character class.
+
+**show\_frame\_background** | `bool` | If true, the frame background image is drawn behind the menu.
 
 
 
@@ -1475,6 +1487,8 @@ Description of menus/config.txt
 
 **button\_cancel** | `int, int, alignment : X, Y, Alignment` | Position of the "Cancel" button. Not used in the pause menu.
 
+**show\_frame\_background** | `bool` | If true, the frame background image is drawn behind the menu. Not used in the pause menu.
+
 **listbox\_scrollbar\_offset** | `int` | Horizontal offset from the right of listboxes (mods, languages, etc) to place the scrollbar.
 
 **frame\_offset** | `point` | Offset for all the widgets contained under each tab.
@@ -1903,7 +1917,7 @@ Description of NPCs in npcs/
 
 **dialog.topic** | `string` | The name of this dialog topic. Displayed when picking a dialog tree.
 
-**dialog.group** | `string` | Dialog group.
+**dialog.group** | `string` | Adds this dialog node to the specified group and skips adding it to the dialog tree. For each group, one dialog node is selected at random and added to the dialog tree.
 
 **dialog.allow\_movement** | `bool` | Restrict the player's mvoement during dialog.
 
@@ -1981,6 +1995,8 @@ Description of powers/effects.txt
 
 **effect.attack\_speed\_anim** | `string` | If the type of Effect is attack\_speed, this defines the attack animation that will have its speed changed.
 
+**effect.ignore\_resist** | `bool` | If true, this effect will ignore the target's effect resistance stats (not to be confused with elemental/damage type resistances).
+
 
 
 ***
@@ -1999,7 +2015,9 @@ Description of powers/powers.txt
 
 **power.new\_state** | `predefined_string` | When power is used, hero or enemy will change to this state. Must be one of the states ["instant", user defined]
 
-**power.state\_duration** | `duration` | Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the last frame. Times shorter than the state animation length will have no effect.
+**power.state\_duration** | `duration` | Sets the length of time the caster is in their state animation. A time longer than the animation length will cause the animation to pause on the frame specified by state\_hold\_mode (active frame if not specified). Times shorter than the state animation length will have no effect.
+
+**power.state\_hold\_mode** | `["active_frame", "frame"], int : Mode, Frame (when using "frame" mode)` | Determines which frame will be held when using state\_duration.
 
 **power.prevent\_interrupt** | `bool` | Prevents the caster from being interrupted by a hit when casting this power.
 
@@ -2101,7 +2119,7 @@ Description of powers/powers.txt
 
 **power.movement\_type** | `["ground", "flying", "intangible"]` | For moving hazards (missile/repeater), this defines which parts of the map it can collide with. The default is "flying".
 
-**power.trait\_armor\_penetration** | `bool` | Ignores the target's Absorbtion stat
+**power.trait\_armor\_penetration** | `bool` | Ignores the target's Absorption stat
 
 **power.trait\_avoidance\_ignore** | `bool` | Ignores the target's Avoidance stat
 
