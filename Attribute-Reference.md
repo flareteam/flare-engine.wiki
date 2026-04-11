@@ -1784,6 +1784,20 @@ Description of powers/trees/
 
 
 ***
+#### MenuRegionTitle
+Description of menus/region\_title.txt
+
+**label\_title** | `label` | Position of the text displaying the map name.
+
+**hold\_duration** | `duration` | Duration that the text is shown in between the fade animations.
+
+**fade\_in\_duration** | `duration` | Duration of the "fade in" animation.
+
+**fade\_out\_duration** | `duration` | Duration of the "fade out" animation.
+
+
+
+***
 #### MenuStash
 Description of menus/stash.txt
 
@@ -2257,7 +2271,7 @@ Description of engine/font\_settings.txt
 
 **font.id** | `string` | An identifier used to reference this font.
 
-**font.style** | `repeatable(["default", predefined_string], filename, int, bool) : Language, Font file, Point size, Blending` | Filename, point size, and blend mode of the font to use for this language. Language can be "default" or a 2-letter region code.
+**font.style** | `repeatable(["default", predefined_string], filename, int, bool, bool, bool, bool, int, int) : Language, Font file, Point size, Blending, Bold, Italic, Underline, Shadow offset X, Shadow offset Y` | Filename, point size, blend mode, style (optional), and shadow offset (optional) of the font to use for this language. Language can be "default" or a 2-letter region code.
 
 
 
@@ -2586,6 +2600,8 @@ Description of "bonus" attribute in items/items.txt
 **${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
 
 
 
