@@ -1,5 +1,3 @@
-# Procedural Generation: Items
-
 Flare v1.15 introduces a way to create "infinite" items by mutating existing items. This page will cover the options that are available to modders.
 
 ## Level-scaled Values
