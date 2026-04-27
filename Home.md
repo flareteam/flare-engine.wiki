@@ -31,5 +31,5 @@
 * [Power Definitions](https://github.com/flareteam/flare-engine/wiki/Power-Definitions) - Explanation of powers.
 
 ### Items
-* [Randomized Items](https://github.com/flareteam/flare-engine/wiki/Randomized-Items) - Generating items with random quality, level, and bonuses.
+* [Procedural Generation: Items](https://github.com/flareteam/flare-engine/wiki/Procedural-Generation:-Items) - Generating items with random quality, level, and bonuses.
 * [Converting items to CSV](https://github.com/flareteam/flare-engine/wiki/Converting-items-to-CSV) - A possibly easier way of working with lots of items
