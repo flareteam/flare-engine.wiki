@@ -23,6 +23,7 @@
 ### Mapping
 * [Creating a Map in Tiled](https://github.com/flareteam/flare-engine/wiki/Creating-a-Map-in-Tiled) - A step-by-step guide to creating a map using the [flare-starter-pack](https://github.com/dorkster/flare-starter-pack).
 * [Tile Set Definitions](https://github.com/flareteam/flare-engine/wiki/Tile-Set-Definitions) - Explanation of the tilesetdef files.
+* [Procedural Generation: Maps](https://github.com/flareteam/flare-engine/wiki/Procedural-Generation:-Maps) - Generating random maps
 
 ### Animations
 * [Animation Definitions](https://github.com/flareteam/flare-engine/wiki/Animation-Definitions) - Explanation of animation definitions.
