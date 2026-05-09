@@ -1123,17 +1123,23 @@ Description of Items in items/items.txt.
 #### ItemManager: Types
 Definition of a item types, items/types.txt...
 
+**settings.sort\_order** | `list(predefined_string)` | Defines the order to be used when sorting items by type.
+
 **type.id** | `string` | Item type identifier.
 
 **type.name** | `string` | Item type name.
 
 **type.auto\_pickup** | `boolean` | Allows items of this type to be picked up automatically.
 
+**type.auto\_actionbar** | `boolean` | Flags items of this type to be automatically added to the actionbar (if the item has a power) when obtained. Defaults to false, except if the 'id' of this type is 'consumable'.
+
 
 
 ***
 #### ItemManager: Qualities
 Definition of a item qualities, items/types.txt...
+
+**settings.sort\_order** | `list(predefined_string)` | Defines the order to be used when sorting items by quality.
 
 **quality.id** | `string` | Item quality identifier.
 
@@ -1395,6 +1401,8 @@ Description of menus/activeeffects.txt
 
 **vertical** | `bool` | True is vertical orientation; False is horizontal orientation.
 
+**wrap\_before** | `bool` | Determines where to place icons when they need to wrap to fit on the screen. The default is false, which will place icons from top to bottom (or left to right if using the vertical orientation).
+
 
 
 ***
@@ -1641,6 +1649,10 @@ Description of menus/inventory.txt
 
 **preview\_pos** | `point` | Position of the preview image. The character is drawn so that this point should lie between their feet, or thereabouts.
 
+**sort\_enabled** | `bool` | Enables the button for sorting carried items. Defaults to false. The button image is expected to be located at 'images/menus/buttons/button\_sort.png'.
+
+**sort\_pos** | `point` | Position of the sort button.
+
 
 
 ***
@@ -1813,6 +1825,10 @@ Description of menus/stash.txt
 
 **currency** | `label` | Position of the label displaying the amount of currency stored in the stash.
 
+**sort\_enabled** | `bool` | Enables the button for sorting items in the active stash tab. Defaults to false. The button image is expected to be located at 'images/menus/buttons/button\_sort.png'.
+
+**sort\_pos** | `point` | Position of the sort button.
+
 **tab.name** | `["Private", "Shared", string]` | The displayed name of this tab. It is also used to determine the filename of the stash file that the engine will create. 'Private' and 'Shared' will use their legacy filenames for compatibility.
 
 **tab.is\_private** | `bool` | If true, this stash will not be shared across other saves.
@@ -1892,6 +1908,8 @@ Description of menus/vendor.txt
 **vendor\_rows** | `int` | The number of rows in the grid of slots.
 
 **label\_title** | `label` | The position of the text that displays the NPC's name.
+
+**sort\_stock\_buy** | `["none", "type", "quality", "level", "price", "id"]` | Sorts all vendors' "Buy" stock by the given metric.
 
 
 
