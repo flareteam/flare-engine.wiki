@@ -1,6 +1,8 @@
 ## Download
 
-- [**1.15 APK**](https://github.com/flareteam/flare-game/releases/download/v1.15/flare-engine-android-v1.15.apk) (10.4 MB) 
+- [**1.15 APK**](https://github.com/flareteam/flare-game/releases/download/v1.15/flare-engine-android-v1.15.apk) (10.4 MB)
+
+*Note for v1.15: If you do not have config data from a previous version, you will need to launch then game, go to the Configuration menu, and click Defaults. This bug has been [fixed](https://github.com/flareteam/flare-engine/commit/035ef4cbc3a1ba14b46f5d2f79c7ce185d44e0d8) for the next release version.*
 
 ## Installing game data
 
