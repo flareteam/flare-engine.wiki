@@ -85,6 +85,8 @@ Description of animations in animations/
 
 **animation.active\_sub\_frame** | `["end", "start", "all"]` | Each frame of animation gets rendered for multiple "sub-frames" based on playback speed and the max\_fps setting. This property controls which of these sub-frames will trigger active frames. Defaults to "end".
 
+**animation.image** | `predefined_string` | Uncompressed animations only. Sets the image to be used by its ID. For compressed animations, use the last parameter of the 'frame' property instead.
+
 **animation.frame** | `int, int, int, int, int, int, int, int, string : Index, Direction, X, Y, Width, Height, X offset, Y offset, Image ID` | A single frame of a compressed animation. The image ID may be omitted, in which case the first available image will be used.
 
 
@@ -214,6 +216,8 @@ Description of engine/misc.txt
 **passive\_trigger\_effect\_stacking** | `bool` | For backwards compatibility. Allows adding multiple of the same effect from a power with the same passive trigger. False by default.
 
 **fade\_wall\_alpha** | `int` | The minimum opacity which walls will be faded to when covering the player, ranging from 0-255. Use 255 to disable this feature.
+
+**raycast\_resolution** | `float` | Determines the number of steps used when testing line-of-sight and line-of-movement. A smaller value equates to more accurate results at the cost of performance. Defaults to 0.1.
 
 
 
@@ -1117,6 +1121,8 @@ Description of Items in items/items.txt.
 
 **randomizer\_def** | `filename` | Randomizer definition file for this item. See "ItemManager: Randomizer Definition".
 
+**crafting\_items** | `repeatable(list(item_id))` | A list of items that are required to craft this item from within the vendor menu. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
+
 
 
 ***
@@ -1591,6 +1597,8 @@ Description of menus/enemy.txt
 
 **bar\_gfx** | `filename` | Filename of the image to use for the "fill" of the bar.
 
+**timeout** | `duration` | The amount of time before the menu disappears when no enemy is targeted. Defaults to 10 seconds.
+
 
 
 ***
@@ -1726,6 +1734,10 @@ Description of menus/powers.txt
 **tab\_area** | `rectangle` | Position and dimensions of the tree pages.
 
 **upgrade\_button\_offset** | `point` | X/Y offset of the upgrade button relative to each power icon. Defaults to (ICON\_SIZE, 0)
+
+**tooltip\_text\_shield** | `string` | Text to use in place of "Magical Shield".
+
+**tooltip\_text\_heal** | `string` | Text to use in place of "Healing".
 
 
 
@@ -1911,6 +1923,8 @@ Description of menus/vendor.txt
 
 **sort\_stock\_buy** | `["none", "type", "quality", "level", "price", "id"]` | Sorts all vendors' "Buy" stock by the given metric.
 
+**sort\_stock\_craft** | `["none", "type", "quality", "level", "price", "id"]` | Sorts all vendors' "Craft" stock by the given metric.
+
 
 
 ***
@@ -1997,6 +2011,16 @@ Description of NPCs in npcs/
 
 **npc.vox\_intro** | `repeatable(filename)` | Filename of a sound file to play when initially interacting with the NPC.
 
+**npc.craft\_constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor can craft.
+
+**npc.craft\_status\_stock** | `repeatable(string, list(item_id)) : Required status, Item(s)` | A list of items this vendor can craft if the required status is met.
+
+**npc.craft\_random\_stock** | `list(loot)` | Use a loot table to add random items to the Craft stock; either a filename or an inline definition.
+
+**npc.craft\_random\_stock\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of random items this npc can have in their Craft stock.
+
+**npc.vendor\_tab\_enabled** | `repeatable(["buy", "sell", "craft"], bool) : Tab, Enabled` | Sets the enabled state of the specified vendor tab for this NPC. The "buy" and "sell" tabs are enabled by default.
+
 
 
 ***
@@ -2067,6 +2091,8 @@ Description of powers/powers.txt
 
 **power.meta\_power** | `bool` | If true, this power can not be used on it's own. Instead, it should be replaced via an item with a replace\_power entry.
 
+**power.meta\_power\_provides\_tooltip** | `bool` | If this power is a meta power and is replaced, this flag being true will cause the actionbar to use this meta power for its tooltip. Defaults to true.
+
 **power.no\_actionbar** | `bool` | If true, this power is prevented from being placed on the actionbar.
 
 **power.requires\_flags** | `list(predefined_string)` | A comma separated list of equip flags that are required to use this power. See engine/equip\_flags.txt
@@ -2135,7 +2161,7 @@ Description of powers/powers.txt
 
 **power.base\_damage** | `predefined_string : Damage type ID` | Determines which damage stat will be used to calculate damage.
 
-**power.starting\_pos** | `["source", "target", "melee"]` | Start position for hazard
+**power.starting\_pos** | `["source", "target", "melee", "melee_unlocked"]` | Start position for hazard.
 
 **power.relative\_pos** | `bool` | Hazard will move relative to the caster's position.
 
@@ -2250,6 +2276,8 @@ Description of powers/powers.txt
 **power.can\_trigger\_passives** | `bool` | If true, this power can trigger passive powers that have passive\_trigger=on\_active\_power.
 
 **power.passive\_effects\_persist** | `bool` | If true, post effects from this passive power will not be removed if the passive power is deactivated.
+
+**power.dispel** | `list(power_id)` | Removes any colliding hazards that match the specified Power IDs. Works best with multitarget=true.
 
 
 
@@ -2399,7 +2427,7 @@ Description of enemies in enemies/
 
 **chance\_flee** | `float` | Percentage chance that the creature will run away from their target.
 
-**power** | `["melee", "ranged", "beacon", "on_hit", "on_death", "on_half_dead", "on_join_combat", "on_debuff"], power_id, int : State, Power, Chance` | A power that has a chance of being triggered in a certain state.
+**power** | `["melee", "ranged", "beacon", "on_hit", "on_death", "on_half_dead", "on_join_combat", "on_debuff"], power_id, float : State, Power, Chance` | A power that has a chance of being triggered in a certain state.
 
 **passive\_powers** | `list(power_id)` | A list of passive powers this creature has.
 
@@ -2416,6 +2444,16 @@ Description of enemies in enemies/
 **flee\_duration** | `duration` | The minimum amount of time that this creature will flee. They may flee longer than the specified time.
 
 **flee\_cooldown** | `duration` | The amount of time this creature must wait before they can start fleeing again.
+
+**corpse\_has\_collision** | `bool` | If true, the entity will have collision after it dies. Defaults to false.
+
+**corpse\_has\_timeout** | `bool` | If true, the entity's corpse will fade out after the corpse\_timeout elapses (see EngineSettings: Misc). Defaults to true.
+
+**corpse\_render\_below** | `bool` | If true, the entity's corpse will be rendered on the bottom-most layer. Defaults to true.
+
+**cooldown\_los** | `duration` | If line-of-sight is broken for this amount of time, the entity will exit the combat state.
+
+**resting\_hp\_regen\_time** | `duration` | When not in combat, this is how much time it will take to regenerate HP from zero to max. Default is 5 seconds. Set to 0 to disable resting HP regen.
 
 
 
