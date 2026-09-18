@@ -273,6 +273,8 @@ Description of engine/combat.txt
 
 **offscreen\_enemy\_encounters** | `bool` | If true, enemies can enter combat even if they are off-screen. Defaults to false.
 
+**poise\_style** | `[chance, hp, absorb]` | Controls how the poise stat behaves. The default is "chance", which succeeds if a random roll is less than the target's poise value. The "hp" style succeeds if the ratio of damage taken to the target's maximum HP is less than or equal to the target's poise stat. The "absorb" style succeeds if the ratio of the target's calculated absorption to the damage taken is greater than the target's poise stat.
+
 
 
 ***
@@ -1086,6 +1088,10 @@ Description of Items in items/items.txt.
 **bonus\_power\_level** | `repeatable(power_id, list(level_scaled_value)) : Base power, Bonus levels` | Grants bonus levels to a given base power.
 
 **soundfx** | `filename` | Sound effect filename to play for the specific item.
+
+**soundfx\_craft** | `filename` | Sound effect filename to play when crafting this item in the Vendor menu's Craft tab.
+
+**soundfx\_craft\_override** | `boolean` | If false (the default), this item's soundfx\_craft will play in unison with the Vendor's soundfx\_craft. Otherwise, only this item's soundfx\_craft will play.
 
 **gfx** | `filename` | Filename of an animation set to display when the item is equipped.
 
@@ -1925,6 +1931,8 @@ Description of menus/vendor.txt
 
 **sort\_stock\_craft** | `["none", "type", "quality", "level", "price", "id"]` | Sorts all vendors' "Craft" stock by the given metric.
 
+**soundfx\_craft** | `filename` | Filename of the default sound to play when crafting an item on from the Craft tab.
+
 
 
 ***
@@ -2021,6 +2029,10 @@ Description of NPCs in npcs/
 
 **npc.vendor\_tab\_enabled** | `repeatable(["buy", "sell", "craft"], bool) : Tab, Enabled` | Sets the enabled state of the specified vendor tab for this NPC. The "buy" and "sell" tabs are enabled by default.
 
+**npc.vendor\_gamble\_buy** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Buy tab will be hidden until purchase.
+
+**npc.vendor\_gamble\_craft** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Craft tab will be hidden until purchase.
+
 
 
 ***
@@ -2052,6 +2064,8 @@ Description of powers/effects.txt
 **effect.attack\_speed\_anim** | `string` | If the type of Effect is attack\_speed, this defines the attack animation that will have its speed changed.
 
 **effect.ignore\_resist** | `bool` | If true, this effect will ignore the target's effect resistance stats (not to be confused with elemental/damage type resistances).
+
+**effect.damage\_type** | `predefined_string` | Only applies to damage and damage\_percent effects. The ID from engine/damage\_types.txt that defines what type damage this effect will do.
 
 
 
@@ -2147,7 +2161,9 @@ Description of powers/powers.txt
 
 **power.complete\_animation** | `bool` | For hazards; Play the entire animation, even if the hazard has hit a target.
 
-**power.charge\_speed** | `float` | Moves the caster at this speed in the direction they are facing until the state animation is finished.
+**power.charge\_speed** | `float` | Moves the caster at this speed in the direction they are facing for the duration specified by charge\_duration or until the state animation is finished (whichever is shorter).
+
+**power.charge\_duration** | `duration` | Defines how long the charge\_speed is applied. If set to 0, this property is ignored and the state animation is used to set the duration.
 
 **power.attack\_speed** | `float` | Changes attack animation speed for this Power. A value of 100 is 100% speed (aka normal speed).
 
@@ -2435,7 +2451,7 @@ Description of enemies in enemies/
 
 **flee\_range** | `float` | The radius at which this creature will start moving to a safe distance. Defaults to half of the threat\_range.
 
-**combat\_style** | `["default", "aggressive", "passive"]` | How the creature will enter combat. Default is within range of the hero; Aggressive is always in combat; Passive must be attacked to enter combat.
+**combat\_style** | `["default", "aggressive", "passive", "disabled"]` | How the creature will enter combat. Default is within range of the hero; Aggressive is always in combat; Passive must be attacked to enter combat. If the entity should never enter combat, set this to "disabled".
 
 **animations** | `filename` | Filename of an animation definition.
 
