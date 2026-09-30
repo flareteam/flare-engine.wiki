@@ -1987,6 +1987,8 @@ Description of NPCs in npcs/
 
 **dialog.response\_only** | `bool` | If true, this dialog topic will only appear when explicitly referenced with the "response" key.
 
+**dialog.visual\_effect** | `predefined_string` | This dialog node will trigger a visual effect by its ID.
+
 **npc.name** | `string` | NPC's name.
 
 **npc.direction** | `direction` | The direction to use for this NPC's stance animation.
@@ -2032,6 +2034,20 @@ Description of NPCs in npcs/
 **npc.vendor\_gamble\_buy** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Buy tab will be hidden until purchase.
 
 **npc.vendor\_gamble\_craft** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Craft tab will be hidden until purchase.
+
+**visual\_effect.id** | `string` | An identifer for this visual effect. Required.
+
+**visual\_effect.animation** | `filename` | The animation that will be played when this visual effect is triggered. Required.
+
+**visual\_effect.render\_above** | `boolean` | Determines if the animation is rendered above or below the NPC. Defaults to true.
+
+**visual\_effect.automatic** | `boolean` | Determines if the visual effect will be applied automatically without having to be triggered from a dialog node. Defaults to false.
+
+**visual\_effect.duration** | `duration` | Sets how long the visual effect will last.
+
+**visual\_effect.requires\_status** | `repeatable(list(predefined_string))` | A list of campaign statuses that are required to be set in order to trigger this visual effect.
+
+**visual\_effect.requires\_not\_status** | `repeatable(list(predefined_string))` | A list of campaign statuses that are required to be not set in order to trigger this visual effect.
 
 
 
