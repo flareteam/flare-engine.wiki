@@ -553,6 +553,8 @@ Description of engine/resource\_stats.txt
 
 **resource\_stat.text\_tooltip\_cost** | `string` | The text in Power tooltips that describes the casting cost of this resource.
 
+**resource\_stat.levelup\_restore** | `bool` | If true, this resource stat will be restored on level up. Defaults to true.
+
 
 
 ***
@@ -1091,7 +1093,7 @@ Description of Items in items/items.txt.
 
 **soundfx\_craft** | `filename` | Sound effect filename to play when crafting this item in the Vendor menu's Craft tab.
 
-**soundfx\_craft\_override** | `boolean` | If false (the default), this item's soundfx\_craft will play in unison with the Vendor's soundfx\_craft. Otherwise, only this item's soundfx\_craft will play.
+**soundfx\_craft\_override** | `bool` | If false (the default), this item's soundfx\_craft will play in unison with the Vendor's soundfx\_craft. Otherwise, only this item's soundfx\_craft will play.
 
 **gfx** | `filename` | Filename of an animation set to display when the item is equipped.
 
@@ -1141,9 +1143,9 @@ Definition of a item types, items/types.txt...
 
 **type.name** | `string` | Item type name.
 
-**type.auto\_pickup** | `boolean` | Allows items of this type to be picked up automatically.
+**type.auto\_pickup** | `bool` | Allows items of this type to be picked up automatically.
 
-**type.auto\_actionbar** | `boolean` | Flags items of this type to be automatically added to the actionbar (if the item has a power) when obtained. Defaults to false, except if the 'id' of this type is 'consumable'.
+**type.auto\_actionbar** | `bool` | Flags items of this type to be automatically added to the actionbar (if the item has a power) when obtained. Defaults to false, except if the 'id' of this type is 'consumable'.
 
 
 
@@ -1404,6 +1406,8 @@ Description of menus/actionbar.txt
 **powers\_overlap\_slots** | `bool` | When true, the power icon is drawn on top of the empty slot graphic for any given slot. If false, the empty slot graphic will only be drawn if there's not a power in the slot. The default value is false.
 
 **enable\_gamepad\_nav** | `bool` | When true, the actionbar can be interacted with via the next/prev/activate menu bindings. Defaults to true.
+
+**enable\_main2\_activate** | `bool` | Enables using MAIN2 on slots to activate powers. Defaults to true.
 
 
 
@@ -1875,6 +1879,8 @@ Description of menus/hp.txt, menus/mp.txt, menus/xp.txt
 
 **enabled** | `bool` | Determines if the bar will be rendered. Disable the bar completely by setting this to false.
 
+**visible\_when\_empty** | `bool` | Determines if the bar will be visible when the stat's value is zero. Defaults to true.
+
 
 
 ***
@@ -2031,17 +2037,17 @@ Description of NPCs in npcs/
 
 **npc.vendor\_tab\_enabled** | `repeatable(["buy", "sell", "craft"], bool) : Tab, Enabled` | Sets the enabled state of the specified vendor tab for this NPC. The "buy" and "sell" tabs are enabled by default.
 
-**npc.vendor\_gamble\_buy** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Buy tab will be hidden until purchase.
+**npc.vendor\_gamble\_buy** | `bool` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Buy tab will be hidden until purchase.
 
-**npc.vendor\_gamble\_craft** | `boolean` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Craft tab will be hidden until purchase.
+**npc.vendor\_gamble\_craft** | `bool` | If true (the default is false), the damage, absorb and bonuses for randomized items on the Craft tab will be hidden until purchase.
 
 **visual\_effect.id** | `string` | An identifer for this visual effect. Required.
 
 **visual\_effect.animation** | `filename` | The animation that will be played when this visual effect is triggered. Required.
 
-**visual\_effect.render\_above** | `boolean` | Determines if the animation is rendered above or below the NPC. Defaults to true.
+**visual\_effect.render\_above** | `bool` | Determines if the animation is rendered above or below the NPC. Defaults to true.
 
-**visual\_effect.automatic** | `boolean` | Determines if the visual effect will be applied automatically without having to be triggered from a dialog node. Defaults to false.
+**visual\_effect.automatic** | `bool` | Determines if the visual effect will be applied automatically without having to be triggered from a dialog node. Defaults to false.
 
 **visual\_effect.duration** | `duration` | Sets how long the visual effect will last.
 
@@ -2269,7 +2275,7 @@ Description of powers/powers.txt
 
 **power.spawn\_level** | `["default", "fixed", "source_level", "source_stat", "hero_level", "hero_stat"], float, predefined_string : Mode, Multiplier, Primary stat` | The level of spawned creatures. The need for the last two parameters depends on the mode being used. The "default" mode will just use the entity's normal level and doesn't require any additional parameters. The "fixed" mode sets the multiplier as the enemy level. The level modes multiply with the target's level. The stat modes multiply by one of the target's primary stats. The stat is defined with the last parameter, which is simply the ID of the primary stat that should be used for scaling.
 
-**power.spawn\_requires\_unlocked\_power** | `boolean` | Defaults to true. When set to false, spawns won't be killed when the spawning power is locked.
+**power.spawn\_requires\_unlocked\_power** | `bool` | Defaults to true. When set to false, spawns won't be killed when the spawning power is locked.
 
 **power.target\_neighbor** | `int` | Target is changed to an adjacent tile within a radius.
 
@@ -2500,6 +2506,10 @@ Description of engine/stats.txt
 **stat\_points\_per\_level** | `int` | The amount of stat points awarded each level.
 
 **power\_points\_per\_level** | `int` | The amount of power points awarded each level.
+
+**levelup\_restore\_hp** | `bool` | If true, HP will be restored on level up. Defaults to true.
+
+**levelup\_restore\_mp** | `bool` | If true, MP will be restored on level up. Defaults to true.
 
 
 
