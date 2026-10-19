@@ -57,6 +57,20 @@ Attribute descriptions are in the following format: section.attributename, `valu
 
 `level_scaled_value`, a string representing a key/value pair that is delimited by a colon (':'). The first half represents the scaling method, and can be one of the following values: `base`, `player_level`, `item_level`, or a primary stat ID. The second half is the value, which is a float. For convenience, it is possible to specify only the value part to define the 'base' value (e.g. `price=10` is the same as `price=base:10`). Level scaling assumes level 1 is included in the base. So a level 5 item with `price=item_level:1` would equate to 4, not 5. Additionally, the result can be rounded and/or clamped. To round, use `round:true`. To set the minimum to, for example, 0, use `min:0`. Likewise, `max:1` would set the maximum to 1.
 
+`status`, a string expression for setting and checking campaign statuses. The simplest form is a plain identifier with no parentheses, which is treated as a boolean flag. The other form is an expression that uses the following rules:
+
+Format: `(<id><operator><integer>)`
+
+Operators (for setting status): `= + - * / %`
+
+Operators (for checking status): `== < > <= >= !=`
+
+Examples:
+
+- `set_status=my_boolean`
+- `set_status=(golbins_killed+1)`
+- `requires_status=(goblins_killed>0)`
+
 ***
 #### AnimationSet
 Description of animations in animations/
@@ -219,6 +233,8 @@ Description of engine/misc.txt
 
 **raycast\_resolution** | `float` | Determines the number of steps used when testing line-of-sight and line-of-movement. A smaller value equates to more accurate results at the cost of performance. Defaults to 0.1.
 
+**min\_fps** | `int` | Sets the minimum frame limit that can be selected in the Video options. It will not change the player's saved max\_fps setting if it is lower. If set to 0, this property will be ignored.
+
 
 
 ***
@@ -319,7 +335,7 @@ Description of engine/classes.txt
 
 **powers** | `list(power_id)` | A list of powers that are unlocked when starting this class.
 
-**campaign** | `list(string)` | A list of campaign statuses that are set when starting this class.
+**campaign** | `list(status)` | A list of campaign statuses that are set when starting this class.
 
 **power\_tree** | `string` | Power tree that will be loaded by MenuPowers
 
@@ -897,9 +913,9 @@ Description of engine/titles.txt
 
 **title.power** | `power_id` | Requires power.
 
-**title.requires\_status** | `list(string)` | Requires status.
+**title.requires\_status** | `list(status)` | Requires status.
 
-**title.requires\_not\_status** | `list(string)` | Requires not status.
+**title.requires\_not\_status** | `list(status)` | Requires not status.
 
 **title.primary\_stat** | `predefined_string, predefined_string : Primary stat, Lesser primary stat` | Required primary stat(s). The lesser stat is optional.
 
@@ -1113,7 +1129,7 @@ Description of Items in items/items.txt.
 
 **max\_quantity** | `int` | Max item count per stack.
 
-**pickup\_status** | `string` | Set a campaign status when item is picked up, this is used for quest items.
+**pickup\_status** | `list(status)` | Set campaign statuses when item is picked up. Typically used for quest items.
 
 **stepfx** | `predefined_string` | Sound effect when walking, this applies only to armors.
 
@@ -1219,7 +1235,7 @@ Description of loot tables in loot/
 
 **loot.quantity** | `int, int : Min quantity, Max quantity (optional)` | The quantity of item in the dropped loot stack.
 
-**loot.requires\_status** | `string` | A single campaign status that is required for the item to be able to drop.
+**loot.requires\_status** | `string` | A single campaign status that is required for the item to be able to drop. Status IDs only; status expressions are not supported here.
 
 **loot.requires\_level** | `int, int : Min player level, Max player level` | The player's level must be in this range for the item to drop.
 
@@ -1257,9 +1273,9 @@ Description of maps/
 
 **procgen\_type** | `["links", "normal", "start", "end", "key", "door_north_south", "door_west_east"]` | Defines the type of chunk this map is when used in procedural map generation.
 
-**procgen\_unique\_status** | `string` | Sets this campaign status once this map is placed as a chunk during procedural generation. Once the status is set, the chunk will no longer be eligible to be placed.
+**procgen\_unique\_status** | `status` | Sets this campaign status once this map is placed as a chunk during procedural generation. Once the status is set, the chunk will no longer be eligible to be placed.
 
-**procgen\_reset\_status** | `string` | If the map contains a procgen region, it will be regenerated if this campaign status is set.
+**procgen\_reset\_status** | `status` | If the map contains a procgen region, it will be regenerated if this campaign status is set.
 
 **layer.type** | `string` | Map layer type.
 
@@ -1433,9 +1449,9 @@ Description of books in books/
 
 **image.image\_icon** | `icon_id` | Use an icon as the image instead of a file.
 
-**image.requires\_status** | `list(string)` | Image requires these campaign statuses in order to be visible.
+**image.requires\_status** | `list(status)` | Image requires these campaign statuses in order to be visible.
 
-**image.requires\_not\_status** | `list(string)` | Image must not have any of these campaign statuses in order to be visible.
+**image.requires\_not\_status** | `list(status)` | Image must not have any of these campaign statuses in order to be visible.
 
 **text.text\_pos** | `int, int, int, ["left", "center", "right"] : X, Y, Width, Text justify` | Position of the text.
 
@@ -1445,9 +1461,9 @@ Description of books in books/
 
 **text.text** | `string` | The text to be displayed.
 
-**text.requires\_status** | `list(string)` | Text requires these campaign statuses in order to be visible.
+**text.requires\_status** | `list(status)` | Text requires these campaign statuses in order to be visible.
 
-**text.requires\_not\_status** | `list(string)` | Text must not have any of these campaign statuses in order to be visible.
+**text.requires\_not\_status** | `list(status)` | Text must not have any of these campaign statuses in order to be visible.
 
 **button.button\_pos** | `point` | Position of the button.
 
@@ -1775,13 +1791,13 @@ Description of powers/trees/
 
 **power.requires\_power** | `power_id` | Power requires another power id.
 
-**power.requires\_status** | `repeatable(string)` | Power requires this campaign status.
+**power.requires\_status** | `repeatable(status)` | Power requires this campaign status.
 
-**power.requires\_not\_status** | `repeatable(string)` | Power requires not having this campaign status.
+**power.requires\_not\_status** | `repeatable(status)` | Power requires not having this campaign status.
 
-**power.visible\_requires\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the power if we don't have this campaign status.
+**power.visible\_requires\_status** | `repeatable(status)` | (Deprecated as of v1.11.75) Hide the power if we don't have this campaign status.
 
-**power.visible\_requires\_not\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the power if we have this campaign status.
+**power.visible\_requires\_not\_status** | `repeatable(status)` | (Deprecated as of v1.11.75) Hide the power if we have this campaign status.
 
 **power.upgrades** | `list(power_id)` | A list of upgrade power ids that this power slot can upgrade to. Each of these powers should have a matching upgrade section.
 
@@ -1801,13 +1817,13 @@ Description of powers/trees/
 
 **upgrade.requires\_power** | `int` | Upgrade requires another power id.
 
-**upgrade.requires\_status** | `repeatable(string)` | Upgrade requires this campaign status.
+**upgrade.requires\_status** | `repeatable(status)` | Upgrade requires this campaign status.
 
-**upgrade.requires\_not\_status** | `repeatable(string)` | Upgrade requires not having this campaign status.
+**upgrade.requires\_not\_status** | `repeatable(status)` | Upgrade requires not having this campaign status.
 
-**upgrade.visible\_requires\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the upgrade if we don't have this campaign status.
+**upgrade.visible\_requires\_status** | `repeatable(status)` | (Deprecated as of v1.11.75) Hide the upgrade if we don't have this campaign status.
 
-**upgrade.visible\_requires\_not\_status** | `repeatable(string)` | (Deprecated as of v1.11.75) Hide the upgrade if we have this campaign status.
+**upgrade.visible\_requires\_not\_status** | `repeatable(status)` | (Deprecated as of v1.11.75) Hide the upgrade if we have this campaign status.
 
 **upgrade.visible** | `bool` | Controls whether or not a power is visible or hidden regardless of unlocked state. Defaults to true.
 
@@ -2007,9 +2023,9 @@ Description of NPCs in npcs/
 
 **npc.vendor** | `bool` | Allows this NPC to buy/sell items.
 
-**npc.vendor\_requires\_status** | `list(string)` | The player must have these statuses in order to use this NPC as a vendor.
+**npc.vendor\_requires\_status** | `list(status)` | The player must have these statuses in order to use this NPC as a vendor.
 
-**npc.vendor\_requires\_not\_status** | `list(string)` | The player must not have these statuses in order to use this NPC as a vendor.
+**npc.vendor\_requires\_not\_status** | `list(status)` | The player must not have these statuses in order to use this NPC as a vendor.
 
 **npc.constant\_stock** | `repeatable(list(item_id))` | A list of items this vendor has for sale. Quantity can be specified by appending ":Q" to the item\_id, where Q is an integer.
 
@@ -2051,9 +2067,9 @@ Description of NPCs in npcs/
 
 **visual\_effect.duration** | `duration` | Sets how long the visual effect will last.
 
-**visual\_effect.requires\_status** | `repeatable(list(predefined_string))` | A list of campaign statuses that are required to be set in order to trigger this visual effect.
+**visual\_effect.requires\_status** | `repeatable(list(status))` | A list of campaign statuses that are required to be set in order to trigger this visual effect.
 
-**visual\_effect.requires\_not\_status** | `repeatable(list(predefined_string))` | A list of campaign statuses that are required to be not set in order to trigger this visual effect.
+**visual\_effect.requires\_not\_status** | `repeatable(list(status))` | A list of campaign statuses that are required to be not set in order to trigger this visual effect.
 
 
 
@@ -2325,7 +2341,7 @@ Description of quest files in quests/
 
 **name** | `string` | A displayed name for this quest.
 
-**complete\_status** | `string` | If this status is set, the quest will be displayed as completed.
+**complete\_status** | `list(status)` | If this status is set, the quest will be displayed as completed.
 
 **quest.requires\_status** | `list(string)` | Quest requires this campaign status
 
@@ -2348,6 +2364,8 @@ Description of quest files in quests/
 **quest.requires\_not\_class** | `predefined_string` | Quest requires not this base class
 
 **quest.quest\_text** | `string` | Text that gets displayed in the Quest log when this quest is active.
+
+**quest.show\_status** | `string` | Displays the value of the given status ID after the quest text.
 
 
 
@@ -2443,13 +2461,13 @@ Description of enemies in enemies/
 
 **loot\_count** | `int, int : Min, Max` | Sets the minimum (and optionally, the maximum) amount of loot this creature can drop. Overrides the global drop\_max setting.
 
-**defeat\_status** | `string` | Campaign status to set upon death.
+**defeat\_status** | `status` | Campaign status to set upon death.
 
-**convert\_status** | `string` | Campaign status to set upon being converted to a player ally.
+**convert\_status** | `status` | Campaign status to set upon being converted to a player ally.
 
 **first\_defeat\_loot** | `item_id` | Drops this item upon first death (requires defeat\_status to be set).
 
-**quest\_loot** | `string, string, item_id : Required status, Required not status, Item` | Drops this item when campaign status is met. Can't drop at the same time as first\_defeat\_loot.
+**quest\_loot** | `status, status, item_id : Required status, Required not status, Item` | Drops this item when campaign status is met. Can't drop at the same time as first\_defeat\_loot.
 
 **flying** | `bool` | Creature can move over gaps/water.
 
