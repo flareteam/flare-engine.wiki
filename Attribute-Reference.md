@@ -411,6 +411,14 @@ Description of engine/tooltips.txt
 
 **tooltip\_visible\_max** | `int` | The maximum number of floating tooltips on screen at once. Defaults to 3.
 
+**prompt\_menus\_pos** | `point` | Base X and Y position for the input prompt tooltip shown in menus.
+
+**prompt\_menus\_align** | `alignment` | Position of the menu input prompt tooltip relative to screen edges.
+
+**prompt\_ingame\_pos** | `point` | Base X and Y position for the input prompt tooltip shown in game.
+
+**prompt\_ingame\_align** | `alignment` | Position of the in-game input prompt tooltip relative to screen edges.
+
 
 
 ***
@@ -462,6 +470,8 @@ Description of engine/tileset\_config.txt
 Description of engine/widget\_settings.txt
 
 **misc.selection\_rect\_color** | `color, int : Color, Alpha` | Color of the selection rectangle when navigating widgets without a mouse.
+
+**misc.selection\_rect\_active\_color** | `color, int : Color, Alpha` | Color of the activated selection rectangle when navigating widgets without a mouse.
 
 **misc.selection\_rect\_corner\_size** | `int` | Size of the corners on the selection rectangle shown when navigating widgets. Set to 0 to drawn the entire rectangle instead.
 
@@ -2380,6 +2390,14 @@ Description of engine/font\_settings.txt
 
 
 ***
+#### SDLFontEngine: Input prompt fonts
+Description of engine/input\_prompts.txt
+
+**input\_prompts.font** | `["keyboard_mouse", "xbox", "playstation", "nintendo_switch", "steam_deck", "steam_controller"], filename, float : Input type, Font filename, Font scaling factor` | Defines a font to use for input glyphs. The font size is inherited from the size of 'font\_regular', but can be scaled by a given factor. For example, the Kenney fonts we ship with the engine seem to look right with a scaling factor of 2. Note that the font file should be paired with a mapping file, with the filename being [basename]\_map.txt. See the mods/default/fonts/input/ for examples.
+
+
+
+***
 #### StatBlock: Core stats
 Description of engine/stats.txt, enemies/..., and npcs/...
 
@@ -2718,6 +2736,8 @@ Description of "bonus" attribute in items/items.txt
 **${STAT}** | Increases ${STAT}, where ${STAT} is any valid stat\_id.
 
 **${PRIMARYSTAT}** | Increases ${PRIMARYSTAT}, where ${PRIMARYSTAT} is any of the primary stats defined in engine/primary\_stats.txt. Example: physical
+
+
 
 
 
